@@ -1,5 +1,4 @@
-name: Auto Fetch News
-
+name: Auto Fetch News & Archive
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -20,12 +19,15 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run news fetcher
+      - name: Install dependencies
+        run: pip install feedparser requests beautifulsoup4 deep-translator
+
+      - name: Run news and rates fetcher
         run: python fetch_news.py
 
-      - name: Commit and push updated news
+      - name: Commit and push updated files
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add news.json rates.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update news automatically" && git push)
+          git add news.json rates.json archive/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update news, rates & daily archive" && git push)
