@@ -7,79 +7,96 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --primary: #0b4f32; --accent: #10b981; --bg: #f4f7f5; --card: #ffffff; --text: #1e293b; }
+    :root { --primary: #0b4f32; --accent: #10b981; --bg: #f4f7f5; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
+    body.dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: linear-gradient(135deg, #073823, var(--primary)); color: #fff; padding: 24px 16px; text-align: center; }
-    header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
-    header p { color: #d1fae5; font-size: 14px; }
-    nav { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; text-align: center; }
-    nav button { background: transparent; border: none; padding: 8px 16px; margin: 0 4px; font-size: 15px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; transition: 0.2s; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.25s, color 0.25s; }
+    .top-bar { background: #052e1c; color: #e2e8f0; font-size: 13px; padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .rates-strip { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 700; }
+    .rates-strip span b { color: #34d399; }
+    .clock-box { font-weight: 800; color: #fde047; direction: ltr; }
+    header { background: linear-gradient(135deg, #073823, var(--primary)); color: #fff; padding: 20px 16px; }
+    .header-inner { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    header h1 { font-size: 26px; font-weight: 800; }
+    header p { color: #d1fae5; font-size: 13px; }
+    .header-tools { display: flex; gap: 10px; align-items: center; }
+    .search-input { padding: 8px 14px; border-radius: 20px; border: none; width: 220px; font-size: 14px; outline: none; }
+    .dark-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 7px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    nav { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--border); }
+    nav button { background: transparent; border: none; padding: 7px 14px; margin: 0 3px; font-size: 14px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; }
     nav button.active, nav button:hover { background: var(--primary); color: #fff; }
-    .ticker { background: #fff; border-bottom: 2px solid var(--accent); display: flex; align-items: center; max-width: 1200px; margin: 16px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .ticker { background: var(--card); border-bottom: 2px solid var(--accent); display: flex; align-items: center; max-width: 1200px; margin: 16px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     .ticker-label { background: #dc2626; color: #fff; padding: 10px 16px; font-weight: 800; font-size: 14px; white-space: nowrap; }
-    .ticker-text { padding: 10px 16px; font-weight: 600; font-size: 14px; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ticker-text { padding: 10px 16px; font-weight: 600; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.2s; }
-    .card:hover { transform: translateY(-4px); }
-    .card img { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; }
+    .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 195px; object-fit: cover; background: #334155; }
     .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
-    .badge { display: inline-block; background: #d1fae5; color: var(--primary); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; align-self: flex-start; }
-    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
-    .card p { font-size: 14px; color: #475569; margin-bottom: 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+    .badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; align-self: flex-start; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
     .read-btn { background: var(--primary); color: #fff; border: none; padding: 7px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .meta { font-size: 12px; color: #64748b; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1000; padding: 16px; overflow-y: auto; }
-    .modal-content { background: #fff; max-width: 750px; margin: 30px auto; border-radius: 14px; overflow: hidden; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 1000; padding: 16px; overflow-y: auto; }
+    .modal-content { background: var(--card); color: var(--text); max-width: 780px; margin: 24px auto; border-radius: 14px; overflow: hidden; }
     .modal-header { padding: 14px 20px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; }
-    .close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
-    .modal-body { padding: 20px; }
-    .modal-body img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 10px; margin-bottom: 16px; }
-    .modal-body h2 { font-size: 22px; margin-bottom: 12px; color: #0f172a; }
-    .modal-body p { font-size: 16px; line-height: 1.85; color: #334155; margin-bottom: 20px; }
-    .source-box { background: #f0fdf4; border-right: 4px solid var(--primary); padding: 14px; border-radius: 8px; margin-bottom: 20px; }
-    .source-box a { color: var(--primary); font-weight: 800; text-decoration: none; }
-    .reactions { display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid #e2e8f0; padding-top: 14px; }
-    .react-btn { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 14px; }
-    footer { text-align: center; padding: 24px; color: #64748b; font-size: 14px; margin-top: 40px; border-top: 1px solid #e2e8f0; }
+    .close-btn { background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; }
+    .modal-body { padding: 22px; }
+    .modal-body img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; margin-bottom: 16px; }
+    .modal-body h2 { font-size: 22px; margin-bottom: 14px; }
+    .modal-body .article-text { font-size: 16.5px; line-height: 1.95; white-space: pre-line; margin-bottom: 22px; }
+    .source-box { background: rgba(16,185,129,0.1); border-right: 4px solid var(--primary); padding: 14px; border-radius: 8px; margin-bottom: 18px; }
+    .source-box a { color: var(--accent); font-weight: 800; text-decoration: none; }
+    .reactions { display: flex; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 14px; }
+    .react-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 14px; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 14px; margin-top: 40px; border-top: 1px solid var(--border); }
   </style>
 </head>
 <body>
+  <div class="top-bar">
+    <div class="rates-strip">
+      <span>💵 الدولار: <b id="rate-usd">جاري التحديث...</b></span>
+      <span>💶 اليورو: <b id="rate-eur">جاري التحديث...</b></span>
+      <span>🪙 الذهب (عيار 21): <b id="rate-gold">جاري التحديث...</b></span>
+    </div>
+    <div class="clock-box" id="live-clock">--:--:--</div>
+  </div>
   <header>
-    <h1>الغابة نيوز | Ghaba News</h1>
-    <p>مُجمّع الأخبار السياسية، الترندات العالمية، الاقتصاد، التكنولوجيا، وأغرب القصص حول العالم</p>
+    <div class="header-inner">
+      <div>
+        <h1>الغابة نيوز | Ghaba News</h1>
+        <p>مُجمّع الأخبار السياسية، الطب، الاقتصاد، التكنولوجيا، والترندات العالمية</p>
+      </div>
+      <div class="header-tools">
+        <input type="text" class="search-input" id="search-box" placeholder="🔍 ابحث في الأخبار..." oninput="searchNews(this.value)" />
+        <button class="dark-btn" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
+      </div>
+    </div>
   </header>
   <nav id="nav-bar">
     <button class="active" onclick="filterCategory('الكل', this)">الرئيسية</button>
     <button onclick="filterCategory('سياسة', this)">سياسة</button>
     <button onclick="filterCategory('عالمي', this)">عالمي</button>
     <button onclick="filterCategory('اقتصاد', this)">اقتصاد</button>
+    <button onclick="filterCategory('طب وصحة', this)">طب وصحة</button>
     <button onclick="filterCategory('تكنولوجيا', this)">تكنولوجيا</button>
     <button onclick="filterCategory('رياضة', this)">رياضة</button>
     <button onclick="filterCategory('علوم', this)">علوم</button>
     <button onclick="filterCategory('منوعات وغرائب', this)">منوعات وغرائب</button>
     <button onclick="filterCategory('ترند', this)">ترند</button>
   </nav>
-  <div class="container">
-    <div class="ticker">
-      <div class="ticker-label">عاجل الآن</div>
-      <div class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</div>
-    </div>
-  </div>
+  <div class="container"><div class="ticker"><div class="ticker-label">عاجل الآن</div><div class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</div></div></div>
   <div class="container"><div class="grid" id="news-grid"></div></div>
   <div class="modal" id="article-modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-content">
-      <div class="modal-header">
-        <span id="modal-cat" style="font-weight:700;"></span>
-        <button class="close-btn" onclick="closeModal()">&times;</button>
-      </div>
+      <div class="modal-header"><span id="modal-cat" style="font-weight:700;"></span><button class="close-btn" onclick="closeModal()">&times;</button></div>
       <div class="modal-body">
         <img id="modal-img" src="" alt="" />
         <h2 id="modal-title"></h2>
-        <p id="modal-desc"></p>
-        <div class="source-box"><strong>المصدر الأصلي: </strong><a id="modal-link" href="#" target="_blank" rel="nofollow noopener">اقرأ الخبر الكامل من المصدر ↗</a></div>
+        <div class="article-text" id="modal-desc"></div>
+        <div class="source-box"><strong>المصدر الأصلي: </strong><a id="modal-link" href="#" target="_blank" rel="nofollow noopener">رابط الخبر الأصلي ↗</a></div>
         <div class="reactions">
           <button class="react-btn" onclick="react(this)">👍 أعجبني <span>0</span></button>
           <button class="react-btn" onclick="react(this)">🔥 مهم <span>0</span></button>
@@ -91,35 +108,61 @@
   </div>
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
   <script>
-    let allArticles = []; let tickerIndex = 0;
+    let allArticles = []; let currentCat = 'الكل'; let tickerIndex = 0;
     const fallbackImg = 'https://via.' + 'https://placeholder.com';
-    async function loadNews() {
+    function updateClock() {
+      const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Damascus' });
+      document.getElementById('live-clock').textContent = '🕒 دمشق ' + now;
+    }
+    setInterval(updateClock, 1000); updateClock();
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('dark-toggle').textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+      localStorage.setItem('ghaba_dark', isDark ? '1' : '0');
+    }
+    if (localStorage.getItem('ghaba_dark') === '1') toggleDark();
+    async function loadData() {
+      try {
+        const rRes = await fetch('rates.json?v=' + Date.now());
+        if (rRes.ok) {
+          const r = await rRes.json();
+          document.getElementById('rate-usd').textContent = r.usd_syp;
+          document.getElementById('rate-eur').textContent = r.eur_syp;
+          document.getElementById('rate-gold').textContent = r.gold_21;
+        }
+      } catch (e) {}
       try {
         const res = await fetch('news.json?v=' + Date.now());
         allArticles = await res.json();
         renderNews(allArticles); startTicker();
       } catch (e) {
-        document.getElementById('news-grid').innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب الدفعة الأولى من الأخبار... حدّث الصفحة بعد دقيقة.</p>';
+        document.getElementById('news-grid').innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب الأخبار المترجمة... حدّث الصفحة بعد دقيقة.</p>';
       }
     }
     function renderNews(list) {
       const grid = document.getElementById('news-grid');
-      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">لا توجد أخبار في هذا القسم حالياً.</p>'; return; }
+      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">لا توجد أخبار مطابقة حالياً.</p>'; return; }
       grid.innerHTML = list.map(item => `
         <article class="card">
           <img src="${item.image}" onerror="this.src='${fallbackImg}'" alt="">
           <div class="card-body">
             <span class="badge">${item.category}</span>
             <h3>${item.title}</h3>
-            <p>${item.summary || 'اضغط على قراءة المزيد للاطلاع على تفاصيل الخبر والمصدر الأصلي.'}</p>
-            <div class="card-footer"><button class="read-btn" onclick="openModal('${item.id}')">قراءة المزيد</button><span class="meta">${item.source}</span></div>
+            <p>${item.summary}</p>
+            <div class="card-footer"><button class="read-btn" onclick="openModal('${item.id}')">اقرأ المقال كاملاً</button><span class="meta">${item.source}</span></div>
           </div>
         </article>`).join('');
     }
     function filterCategory(cat, btn) {
+      currentCat = cat;
       document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderNews(cat === 'الكل' ? allArticles : allArticles.filter(a => a.category === cat));
+    }
+    function searchNews(q) {
+      const base = currentCat === 'الكل' ? allArticles : allArticles.filter(a => a.category === currentCat);
+      renderNews(base.filter(a => a.title.includes(q) || a.summary.includes(q)));
     }
     function startTicker() {
       if (!allArticles.length) return;
@@ -128,17 +171,17 @@
     }
     function openModal(id) {
       const item = allArticles.find(a => a.id === id); if (!item) return;
-      document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source;
+      document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source + ' • ' + (item.date || '');
       document.getElementById('modal-img').src = item.image;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.summary;
-      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'اقرأ الخبر الكامل على موقع ' + item.source + ' ↗';
+      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
       document.getElementById('article-modal').style.display = 'block';
     }
     function closeModal() { document.getElementById('article-modal').style.display = 'none'; }
     function react(btn) { const s = btn.querySelector('span'); s.textContent = parseInt(s.textContent) + 1; }
     function shareArticle() { navigator.clipboard.writeText(window.location.href); alert('تم نسخ رابط الموقع!'); }
-    loadNews();
+    loadData();
   </script>
 </body>
 </html>
