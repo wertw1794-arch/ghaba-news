@@ -4,36 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الغابة نيوز | Ghaba News</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --primary: #0b4f32; --accent: #10b981; --bg: #f4f7f5; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
     body.dark { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --border: #334155; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.25s; }
-    header { background: linear-gradient(135deg, #073823, var(--primary)); color: #fff; padding: 20px 16px; }
-    .header-inner { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    header { background: linear-gradient(135deg, #073823, var(--primary)); color: #fff; padding: 16px; }
+    .header-inner { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
     header h1 { font-size: 26px; font-weight: 800; }
     header p { color: #d1fae5; font-size: 13px; }
-    .header-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .search-input { padding: 8px 14px; border-radius: 20px; border: none; width: 210px; font-size: 14px; outline: none; }
-    .dark-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 7px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tools-col { display: flex; flex-direction: column; gap: 8px; }
+    .search-input { padding: 7px 14px; border-radius: 20px; border: none; width: 200px; font-size: 13px; outline: none; }
+    .dark-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 13px; text-align: center; }
+    .rates-box { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 14px; min-width: 235px; font-size: 12.5px; }
+    .rates-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 4px; margin-bottom: 5px; font-weight: 800; color: #a7f3d0; }
+    .clock-tag { background: #fde047; color: #1e293b; padding: 1px 7px; border-radius: 6px; font-weight: 800; direction: ltr; font-size: 11.5px; }
+    .rate-line { display: flex; justify-content: space-between; padding: 1px 0; }
+    .rate-line b { color: #34d399; }
     nav { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--border); }
     nav button { background: transparent; border: none; padding: 7px 14px; margin: 0 3px; font-size: 14px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; }
     nav button.active, nav button:hover { background: var(--primary); color: #fff; }
     .container { max-width: 1200px; margin: 18px auto; padding: 0 16px; }
-    .top-widgets { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: stretch; margin-bottom: 18px; }
-    @media (max-width: 850px) { .top-widgets { grid-template-columns: 1fr; } }
-    .ticker { background: var(--card); border: 1px solid var(--border); border-bottom: 3px solid var(--accent); display: flex; align-items: center; border-radius: 12px; overflow: hidden; }
-    .ticker-label { background: #dc2626; color: #fff; padding: 14px 18px; font-weight: 800; font-size: 14px; white-space: nowrap; height: 100%; display: flex; align-items: center; }
-    .ticker-text { padding: 12px 16px; font-weight: 700; font-size: 15px; color: var(--text); }
-    .rates-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.04); }
-    .rates-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 800; color: var(--primary); }
-    body.dark .rates-header { color: #34d399; }
-    .clock-pill { background: #fef08a; color: #854d0e; padding: 2px 8px; border-radius: 8px; font-weight: 800; direction: ltr; font-size: 12px; }
-    .rate-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; font-weight: 700; }
-    .rate-row b { color: var(--primary); }
-    body.dark .rate-row b { color: #34d399; }
+    .ticker { background: var(--card); border: 1px solid var(--border); border-bottom: 3px solid var(--accent); display: flex; align-items: center; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+    .ticker-label { background: #dc2626; color: #fff; padding: 10px 16px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+    .ticker-text { padding: 10px 16px; font-weight: 700; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
     .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
     .card img { width: 100%; height: 195px; object-fit: cover; background: #334155; }
@@ -66,9 +61,20 @@
         <h1>الغابة نيوز | Ghaba News</h1>
         <p>مُجمّع الأخبار السياسية، الطب، الاقتصاد، التكنولوجيا، والترندات العالمية</p>
       </div>
-      <div class="header-tools">
-        <input type="text" class="search-input" id="search-box" placeholder="🔍 ابحث في الأخبار..." oninput="searchNews(this.value)" />
-        <button class="dark-btn" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
+      <div class="header-left">
+        <div class="tools-col">
+          <input type="text" class="search-input" id="search-box" placeholder="🔍 ابحث في الأخبار..." oninput="searchNews(this.value)" />
+          <button class="dark-btn" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
+        </div>
+        <div class="rates-box">
+          <div class="rates-top">
+            <span>📊 النشرة الاقتصادية</span>
+            <span class="clock-tag" id="live-clock">--:--:--</span>
+          </div>
+          <div class="rate-line"><span>💵 الدولار:</span><b id="rate-usd">جاري التحديث...</b></div>
+          <div class="rate-line"><span>💶 اليورو:</span><b id="rate-eur">جاري التحديث...</b></div>
+          <div class="rate-line"><span>🪙 الذهب عيار 21:</span><b id="rate-gold">جاري التحديث...</b></div>
+        </div>
       </div>
     </div>
   </header>
@@ -85,20 +91,9 @@
     <button onclick="filterCategory('ترند', this)">ترند</button>
   </nav>
   <div class="container">
-    <div class="top-widgets">
-      <div class="ticker">
-        <div class="ticker-label">عاجل الآن</div>
-        <div class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</div>
-      </div>
-      <div class="rates-card">
-        <div class="rates-header">
-          <span>📊 النشرة الاقتصادية (syfatora)</span>
-          <span class="clock-pill" id="live-clock">--:--:--</span>
-        </div>
-        <div class="rate-row"><span>💵 الدولار الأمريكي:</span><b id="rate-usd">جاري التحديث...</b></div>
-        <div class="rate-row"><span>💶 اليورو الأوروبي:</span><b id="rate-eur">جاري التحديث...</b></div>
-        <div class="rate-row"><span>🪙 الذهب عيار 21:</span><b id="rate-gold">جاري التحديث...</b></div>
-      </div>
+    <div class="ticker">
+      <div class="ticker-label">عاجل الآن</div>
+      <div class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</div>
     </div>
     <div class="grid" id="news-grid"></div>
   </div>
@@ -121,13 +116,17 @@
   </div>
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
   <script>
+    const P = window.location.protocol + '//';
     let allArticles = []; let currentCat = 'الكل'; let tickerIndex = 0;
-    const fallbackImg = 'https://via.' + 'https://placeholder.com';
+    const fallbackImg = P + 'https://placeholder.com';
+
     function updateClock() {
-      const now = new Date().toLocaleTimeString('en-GB');
-      document.getElementById('live-clock').textContent = 'دمشق ' + now;
+      const d = new Date();
+      const t = d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + ':' + d.getSeconds().toString().padStart(2,'0');
+      document.getElementById('live-clock').textContent = 'دمشق ' + t;
     }
     setInterval(updateClock, 1000); updateClock();
+
     function toggleDark() {
       document.body.classList.toggle('dark');
       const isDark = document.body.classList.contains('dark');
@@ -135,27 +134,91 @@
       localStorage.setItem('ghaba_dark', isDark ? '1' : '0');
     }
     if (localStorage.getItem('ghaba_dark') === '1') toggleDark();
-    async function loadData() {
+
+    async function trAr(text) {
+      if (!text) return '';
+      try {
+        const u = P + 'https://googleapis.com' + encodeURIComponent(text.slice(0, 800));
+        const r = await fetch(u);
+        const d = await r.json();
+        return d[0].map(x => x[0]).join('');
+      } catch (e) { return text; }
+    }
+
+    async function loadRates() {
       try {
         const rRes = await fetch('rates.json?v=' + Date.now());
         if (rRes.ok) {
           const r = await rRes.json();
-          document.getElementById('rate-usd').textContent = r.usd_syp;
-          document.getElementById('rate-eur').textContent = r.eur_syp;
-          document.getElementById('rate-gold').textContent = r.gold_21;
+          if (r.usd_syp && r.usd_syp !== '—') {
+            document.getElementById('rate-usd').textContent = r.usd_syp;
+            document.getElementById('rate-eur').textContent = r.eur_syp;
+            document.getElementById('rate-gold').textContent = r.gold_21;
+            return;
+          }
         }
       } catch (e) {}
       try {
+        const fx = await (await fetch(P + 'https://er-api.com')).json();
+        const syp = fx.rates.SYP; const eur = fx.rates.EUR;
+        document.getElementById('rate-usd').textContent = Math.round(syp).toLocaleString() + ' ل.س';
+        document.getElementById('rate-eur').textContent = Math.round(syp / eur).toLocaleString() + ' ل.س';
+        document.getElementById('rate-gold').textContent = 'متجدد يومياً';
+      } catch (e) {}
+    }
+
+    async function loadNews() {
+      loadRates();
+      try {
         const res = await fetch('news.json?v=' + Date.now());
-        allArticles = await res.json();
-        renderNews(allArticles); startTicker();
-      } catch (e) {
-        document.getElementById('news-grid').innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب الأخبار... حدّث الصفحة بعد دقيقة.</p>';
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          allArticles = data;
+          renderNews(allArticles); startTicker();
+          return;
+        }
+      } catch (e) {}
+
+      const sources = [
+        { rss: P + 'https://aljazeera.com', cat: 'سياسة', name: 'Al Jazeera' },
+        { rss: 'http://bbci.co.uk', cat: 'عالمي', name: 'BBC World' },
+        { rss: 'http://bbci.co.uk', cat: 'اقتصاد', name: 'BBC Business' },
+        { rss: 'http://bbci.co.uk', cat: 'طب وصحة', name: 'BBC Health' },
+        { rss: P + 'https://techcrunch.com', cat: 'تكنولوجيا', name: 'TechCrunch' },
+        { rss: 'http://bbci.co.uk', cat: 'رياضة', name: 'BBC Sport' },
+        { rss: 'http://bbci.co.uk', cat: 'علوم', name: 'BBC Science' },
+        { rss: P + 'https://odditycentral.com', cat: 'منوعات وغرائب', name: 'Oddity Central' },
+        { rss: P + 'https://theverge.com', cat: 'ترند', name: 'The Verge' }
+      ];
+      const apiBase = P + 'https://rss2json.com';
+      for (const s of sources) {
+        try {
+          const j = await (await fetch(apiBase + encodeURIComponent(s.rss))).json();
+          if (j.items) {
+            for (const it of j.items.slice(0, 3)) {
+              const titleAr = await trAr(it.title);
+              const descClean = (it.description || '').replace(/<[^>]+>/g, '').trim();
+              const descAr = await trAr(descClean);
+              allArticles.push({
+                id: s.cat + Math.random().toString(36).slice(2, 8),
+                title: titleAr,
+                summary: descAr,
+                image: it.thumbnail || (it.enclosure && it.enclosure.link) || fallbackImg,
+                category: s.cat,
+                source: s.name,
+                link: it.link
+              });
+              renderNews(currentCat === 'الكل' ? allArticles : allArticles.filter(a => a.category === currentCat));
+              if (allArticles.length === 1) startTicker();
+            }
+          }
+        } catch (e) {}
       }
     }
+
     function renderNews(list) {
       const grid = document.getElementById('news-grid');
-      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري تحديث الأخبار... اضغط Run workflow في GitHub Actions.</p>'; return; }
+      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب وترجمة الأخبار من المصادر العالمية...</p>'; return; }
       grid.innerHTML = list.map(item => `
         <article class="card">
           <img src="${item.image}" onerror="this.src='${fallbackImg}'" alt="">
@@ -178,23 +241,25 @@
       renderNews(base.filter(a => a.title.includes(q) || a.summary.includes(q)));
     }
     function startTicker() {
-      if (!allArticles.length) return;
-      const el = document.getElementById('breaking-news'); el.textContent = allArticles[0].title;
-      setInterval(() => { tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 10); el.textContent = allArticles[tickerIndex].title; }, 4500);
+      const el = document.getElementById('breaking-news');
+      if (allArticles.length) el.textContent = allArticles[0].title;
+      setInterval(() => { if (!allArticles.length) return; tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 10); el.textContent = allArticles[tickerIndex].title; }, 4500);
     }
     function openModal(id) {
       const item = allArticles.find(a => a.id === id); if (!item) return;
-      document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source + ' • ' + (item.date || '');
+      document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source;
       document.getElementById('modal-img').src = item.image;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.summary;
-      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = item.link;
+      linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
       document.getElementById('article-modal').style.display = 'block';
     }
     function closeModal() { document.getElementById('article-modal').style.display = 'none'; }
     function react(btn) { const s = btn.querySelector('span'); s.textContent = parseInt(s.textContent) + 1; }
     function shareArticle() { navigator.clipboard.writeText(window.location.href); alert('تم نسخ رابط الموقع!'); }
-    loadData();
+    loadNews();
   </script>
 </body>
 </html>
