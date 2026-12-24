@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الغابة نيوز | Ghaba News</title>
   <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --primary: #0b4f32; --accent: #10b981; --bg: #f4f7f5; --card: #ffffff; --text: #1e293b; }
@@ -13,12 +14,15 @@
     header { background: linear-gradient(135deg, #073823, var(--primary)); color: #fff; padding: 24px 16px; text-align: center; }
     header h1 { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
     header p { color: #d1fae5; font-size: 14px; }
-    nav { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; text-align: center; }
-    nav button { background: transparent; border: none; padding: 8px 16px; margin: 0 4px; font-size: 15px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; transition: 0.2s; }
+    nav { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; }
+    nav button { background: transparent; border: none; padding: 8px 16px; font-size: 15px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; transition: 0.2s; }
     nav button.active, nav button:hover { background: var(--primary); color: #fff; }
+    .archive-select { padding: 7px 14px; border-radius: 20px; border: 2px solid var(--primary); color: var(--primary); font-weight: 700; font-size: 14px; background: #f0fdf4; cursor: pointer; outline: none; }
     .ticker { background: #fff; border-bottom: 2px solid var(--accent); display: flex; align-items: center; max-width: 1200px; margin: 16px auto 0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
     .ticker-label { background: #dc2626; color: #fff; padding: 10px 16px; font-weight: 800; font-size: 14px; white-space: nowrap; }
     .ticker-text { padding: 10px 16px; font-weight: 600; font-size: 14px; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .archive-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 10px 16px; border-radius: 8px; margin-bottom: 16px; display: none; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .archive-banner button { background: #92400e; color: #fff; border: none; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; }
     .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
     .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.2s; }
@@ -49,26 +53,38 @@
 <body>
   <header>
     <h1>الغابة نيوز | Ghaba News</h1>
-    <p>مُجمّع الأخبار السياسية، الترندات العالمية، الاقتصاد، التكنولوجيا، وأغرب القصص حول العالم</p>
+    <p>مُجمّع الأخبار السياسية، الترندات العالمية، الاقتصاد، التكنولوجيا، وأحدث المنوعات</p>
   </header>
+
   <nav id="nav-bar">
     <button class="active" onclick="filterCategory('الكل', this)">الرئيسية</button>
-    <button onclick="filterCategory('سياسة', this)">سياسة</button>
-    <button onclick="filterCategory('عالمي', this)">عالمي</button>
+    <button onclick="filterCategory('أخبار عامة', this)">سياسة وعام</button>
+    <button onclick="filterCategory('أخبار دولية', this)">عالمي</button>
+    <button onclick="filterCategory('أخبار محلية', this)">محلي وإقليمي</button>
     <button onclick="filterCategory('اقتصاد', this)">اقتصاد</button>
     <button onclick="filterCategory('تكنولوجيا', this)">تكنولوجيا</button>
     <button onclick="filterCategory('رياضة', this)">رياضة</button>
-    <button onclick="filterCategory('علوم', this)">علوم</button>
-    <button onclick="filterCategory('منوعات وغرائب', this)">منوعات وغرائب</button>
-    <button onclick="filterCategory('ترند', this)">ترند</button>
+    <button onclick="filterCategory('تريندات منوعات', this)">تريندات منوعات</button>
+    <select id="archive-picker" class="archive-select" onchange="loadArchiveDate(this.value)">
+      <option value="latest">📅 أخبار اليوم (مباشر)</option>
+    </select>
   </nav>
+
   <div class="container">
     <div class="ticker">
       <div class="ticker-label">عاجل الآن</div>
       <div class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</div>
     </div>
   </div>
-  <div class="container"><div class="grid" id="news-grid"></div></div>
+
+  <div class="container">
+    <div class="archive-banner" id="archive-banner">
+      <span id="archive-label">أنت تتصفح أرشيف الأخبار</span>
+      <button onclick="resetToLatest()">العودة لأخبار اليوم</button>
+    </div>
+    <div class="grid" id="news-grid"></div>
+  </div>
+
   <div class="modal" id="article-modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-content">
       <div class="modal-header">
@@ -76,7 +92,7 @@
         <button class="close-btn" onclick="closeModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <img id="modal-img" src="" alt="" />
+        <img id="modal-img" src="" alt="" onerror="this.style.display='none'" />
         <h2 id="modal-title"></h2>
         <p id="modal-desc"></p>
         <div class="source-box"><strong>المصدر الأصلي: </strong><a id="modal-link" href="#" target="_blank" rel="nofollow noopener">اقرأ الخبر الكامل من المصدر ↗</a></div>
@@ -89,56 +105,131 @@
       </div>
     </div>
   </div>
+
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
   <script>
-    let allArticles = []; let tickerIndex = 0;
-    const fallbackImg = 'https://via.' + 'https://placeholder.com';
-    async function loadNews() {
+    let allArticles = [];
+    let tickerIndex = 0;
+    let tickerInterval = null;
+    const fallbackImg = 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="400" height="200" viewBox="0 0 400 200"><rect width="400" height="200" fill="%230b4f32"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23d1fae5" font-family="sans-serif" font-size="22" font-weight="bold">الغابة نيوز | Ghaba News</text></svg>';
+
+    async function init() {
+      await loadArchiveDates();
+      await loadNews('news.json');
+    }
+
+    async function loadArchiveDates() {
       try {
-        const res = await fetch('news.json?v=' + Date.now());
+        const res = await fetch('archive/index.json?v=' + Date.now());
+        if (!res.ok) return;
+        const dates = await res.json();
+        const picker = document.getElementById('archive-picker');
+        dates.forEach(date => {
+          const opt = document.createElement('option');
+          opt.value = date;
+          opt.textContent = '📂 أرشيف ' + date;
+          picker.appendChild(opt);
+        });
+      } catch (e) {}
+    }
+
+    async function loadArchiveDate(val) {
+      if (val === 'latest') {
+        document.getElementById('archive-banner').style.display = 'none';
+        await loadNews('news.json');
+      } else {
+        document.getElementById('archive-banner').style.display = 'flex';
+        document.getElementById('archive-label').textContent = '📂 أنت تتصفح أرشيف يوم: ' + val;
+        await loadNews(`archive/${val}.json`);
+      }
+      document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+      document.querySelector('#nav-bar button').classList.add('active');
+    }
+
+    function resetToLatest() {
+      document.getElementById('archive-picker').value = 'latest';
+      loadArchiveDate('latest');
+    }
+
+    async function loadNews(fileUrl) {
+      try {
+        const res = await fetch(fileUrl + '?v=' + Date.now());
         allArticles = await res.json();
-        renderNews(allArticles); startTicker();
+        renderNews(allArticles);
+        startTicker();
       } catch (e) {
         document.getElementById('news-grid').innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب الدفعة الأولى من الأخبار... حدّث الصفحة بعد دقيقة.</p>';
       }
     }
+
     function renderNews(list) {
       const grid = document.getElementById('news-grid');
-      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">لا توجد أخبار في هذا القسم حالياً.</p>'; return; }
+      if (!list.length) {
+        grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">لا توجد أخبار في هذا القسم حالياً.</p>';
+        return;
+      }
       grid.innerHTML = list.map(item => `
         <article class="card">
-          <img src="${item.image}" onerror="this.src='${fallbackImg}'" alt="">
+          <img src="${item.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="">
           <div class="card-body">
             <span class="badge">${item.category}</span>
             <h3>${item.title}</h3>
             <p>${item.summary || 'اضغط على قراءة المزيد للاطلاع على تفاصيل الخبر والمصدر الأصلي.'}</p>
-            <div class="card-footer"><button class="read-btn" onclick="openModal('${item.id}')">قراءة المزيد</button><span class="meta">${item.source}</span></div>
+            <div class="card-footer">
+              <button class="read-btn" onclick="openModal('${item.id}')">قراءة المزيد</button>
+              <span class="meta">${item.source} ${item.time ? '• ' + item.time : ''}</span>
+            </div>
           </div>
         </article>`).join('');
     }
+
     function filterCategory(cat, btn) {
       document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderNews(cat === 'الكل' ? allArticles : allArticles.filter(a => a.category === cat));
+      if (cat === 'الكل') {
+        renderNews(allArticles);
+      } else if (cat === 'أخبار محلية') {
+        renderNews(allArticles.filter(a => a.category === 'أخبار محلية' || a.category === 'أخبار إقليمية'));
+      } else {
+        renderNews(allArticles.filter(a => a.category === cat));
+      }
     }
+
     function startTicker() {
+      if (tickerInterval) clearInterval(tickerInterval);
       if (!allArticles.length) return;
-      const el = document.getElementById('breaking-news'); el.textContent = allArticles[0].title;
-      setInterval(() => { tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 10); el.textContent = allArticles[tickerIndex].title; }, 4500);
+      const el = document.getElementById('breaking-news');
+      el.textContent = allArticles[0].title;
+      tickerInterval = setInterval(() => {
+        tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 15);
+        el.textContent = allArticles[tickerIndex].title;
+      }, 4500);
     }
+
     function openModal(id) {
-      const item = allArticles.find(a => a.id === id); if (!item) return;
+      const item = allArticles.find(a => a.id === id);
+      if (!item) return;
       document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source;
-      document.getElementById('modal-img').src = item.image;
+      const modalImg = document.getElementById('modal-img');
+      if (item.image) {
+        modalImg.src = item.image;
+        modalImg.style.display = 'block';
+      } else {
+        modalImg.style.display = 'none';
+      }
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.summary;
-      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'اقرأ الخبر الكامل على موقع ' + item.source + ' ↗';
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = item.url || item.link || '#';
+      linkEl.textContent = 'اقرأ الخبر الكامل على موقع ' + item.source + ' ↗';
       document.getElementById('article-modal').style.display = 'block';
     }
+
     function closeModal() { document.getElementById('article-modal').style.display = 'none'; }
     function react(btn) { const s = btn.querySelector('span'); s.textContent = parseInt(s.textContent) + 1; }
     function shareArticle() { navigator.clipboard.writeText(window.location.href); alert('تم نسخ رابط الموقع!'); }
-    loadNews();
+    
+    init();
   </script>
 </body>
 </html>
