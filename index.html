@@ -17,10 +17,10 @@
     .tools-col { display: flex; flex-direction: column; gap: 8px; }
     .search-input { padding: 7px 14px; border-radius: 20px; border: none; width: 200px; font-size: 13px; outline: none; }
     .dark-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 13px; text-align: center; }
-    .rates-box { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 14px; min-width: 235px; font-size: 12.5px; }
-    .rates-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 4px; margin-bottom: 5px; font-weight: 800; color: #a7f3d0; }
-    .clock-tag { background: #fde047; color: #1e293b; padding: 1px 7px; border-radius: 6px; font-weight: 800; direction: ltr; font-size: 11.5px; }
-    .rate-line { display: flex; justify-content: space-between; padding: 1px 0; }
+    .rates-box { background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 8px 14px; min-width: 245px; font-size: 12.5px; }
+    .rates-top { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px; margin-bottom: 6px; font-weight: 800; color: #a7f3d0; }
+    .clock-tag { background: #fde047; color: #1e293b; padding: 2px 8px; border-radius: 6px; font-weight: 800; direction: ltr; font-size: 12px; align-self: stretch; text-align: center; }
+    .rate-line { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
     .rate-line b { color: #34d399; }
     nav { background: var(--card); box-shadow: 0 2px 8px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; overflow-x: auto; white-space: nowrap; padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--border); }
     nav button { background: transparent; border: none; padding: 7px 14px; margin: 0 3px; font-size: 14px; font-weight: 700; color: var(--text); border-radius: 20px; cursor: pointer; }
@@ -31,7 +31,7 @@
     .ticker-text { padding: 10px 16px; font-weight: 700; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
     .card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 195px; object-fit: cover; background: #334155; }
+    .card img { width: 100%; height: 195px; object-fit: cover; background: #1e293b; }
     .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
     .badge { display: inline-block; background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 8px; align-self: flex-start; }
     .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
@@ -39,7 +39,7 @@
     .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
     .read-btn { background: var(--primary); color: #fff; border: none; padding: 7px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .meta { font-size: 12px; color: var(--muted); }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 1000; padding: 16px; overflow-y: auto; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; padding: 16px; overflow-y: auto; }
     .modal-content { background: var(--card); color: var(--text); max-width: 780px; margin: 24px auto; border-radius: 14px; overflow: hidden; }
     .modal-header { padding: 14px 20px; background: var(--primary); color: #fff; display: flex; justify-content: space-between; align-items: center; }
     .close-btn { background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; }
@@ -59,7 +59,7 @@
     <div class="header-inner">
       <div>
         <h1>الغابة نيوز | Ghaba News</h1>
-        <p>مُجمّع الأخبار السياسية، الطب، الاقتصاد، التكنولوجيا، والترندات العالمية</p>
+        <p>مُجمّع الأخبار السورية المحلية، السياسة، الطب، الاقتصاد، التكنولوجيا، والترندات العالمية</p>
       </div>
       <div class="header-left">
         <div class="tools-col">
@@ -68,8 +68,8 @@
         </div>
         <div class="rates-box">
           <div class="rates-top">
-            <span>📊 النشرة الاقتصادية</span>
             <span class="clock-tag" id="live-clock">--:--:--</span>
+            <span>📊 النشرة الاقتصادية</span>
           </div>
           <div class="rate-line"><span>💵 الدولار:</span><b id="rate-usd">جاري التحديث...</b></div>
           <div class="rate-line"><span>💶 اليورو:</span><b id="rate-eur">جاري التحديث...</b></div>
@@ -80,6 +80,7 @@
   </header>
   <nav id="nav-bar">
     <button class="active" onclick="filterCategory('الكل', this)">الرئيسية</button>
+    <button onclick="filterCategory('أخبار سوريا', this)">أخبار سوريا</button>
     <button onclick="filterCategory('سياسة', this)">سياسة</button>
     <button onclick="filterCategory('عالمي', this)">عالمي</button>
     <button onclick="filterCategory('اقتصاد', this)">اقتصاد</button>
@@ -115,7 +116,7 @@
     </div>
   </div>
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
-    <script>
+  <script>
     const H = 'ht' + 'tps://';
     let allArticles = []; let currentCat = 'الكل'; let tickerIndex = 0;
     const fallbackImg = H + ['via','placeholder','com'].join('.') + '/800x450/0b4f32/ffffff?text=Ghaba+News';
@@ -139,41 +140,53 @@
 
     async function trAr(text) {
       if (!text) return '';
-      try {
-        const host = ['translate','googleapis','com'].join('.');
-        const u = H + host + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(text.slice(0, 800));
-        const r = await fetch(u);
-        const d = await r.json();
-        return d[0].map(x => x[0]).join('');
-      } catch (e) { return text; }
+      if (/[\u0600-\u06FF]/.test(text.slice(0, 60))) return text;
+      const chunks = [];
+      for (let i = 0; i < Math.min(text.length, 2400); i += 800) chunks.push(text.slice(i, i + 800));
+      let out = '';
+      const host = ['translate','googleapis','com'].join('.');
+      for (const ch of chunks) {
+        try {
+          const u = H + host + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(ch);
+          const d = await (await fetch(u)).json();
+          out += d[0].map(x => x[0]).join('');
+        } catch (e) { out += ch; }
+      }
+      return out;
+    }
+
+    function getImg(it) {
+      if (it.thumbnail && it.thumbnail.startsWith('http')) return it.thumbnail;
+      if (it.enclosure && it.enclosure.link && it.enclosure.link.startsWith('http')) return it.enclosure.link;
+      if (it.enclosure && it.enclosure.thumbnail && it.enclosure.thumbnail.startsWith('http')) return it.enclosure.thumbnail;
+      const m = ((it.description || '') + (it.content || '')).match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (m && m[1] && m[1].startsWith('http')) return m[1];
+      return fallbackImg;
     }
 
     async function loadRates() {
       try {
-        const rRes = await fetch('rates.json?v=' + Date.now());
-        if (rRes.ok) {
-          const r = await rRes.json();
-          if (r.usd_syp && r.usd_syp !== '—') {
-            document.getElementById('rate-usd').textContent = r.usd_syp;
-            document.getElementById('rate-eur').textContent = r.eur_syp;
-            document.getElementById('rate-gold').textContent = r.gold_21;
-            return;
-          }
+        const proxy = H + ['api','allorigins','win'].join('.') + '/get?url=';
+        const target = encodeURIComponent(H + ['syfatora','com'].join('.') + '/');
+        const res = await (await fetch(proxy + target)).json();
+        if (res && res.contents) {
+          const txt = res.contents.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+          const usdM = txt.match(/الدولار اليوم\s*([\d,.]+)\s*ل\.س جديدة\s*([\d,.]+)\s*ل\.س قديمة/);
+          const eurM = txt.match(/اليورو\s*([\d,.]+)\s*ل\.س/);
+          const g21M = txt.match(/ذهب عيار 21\s*([\d,.]+)\s*ل\.س/);
+          if (usdM) document.getElementById('rate-usd').textContent = usdM[1] + ' جديدة (' + usdM[2] + ' قديمة)';
+          if (eurM) document.getElementById('rate-eur').textContent = eurM[1] + ' ل.س';
+          if (g21M) document.getElementById('rate-gold').textContent = g21M[1] + ' ل.س';
+          if (usdM) return;
         }
       } catch (e) {}
-      try {
-        const fxHost = ['open','er-api','com'].join('.');
-        const fx = await (await fetch(H + fxHost + '/v6/latest/USD')).json();
-        const syp = fx.rates.SYP; const eur = fx.rates.EUR;
-        document.getElementById('rate-usd').textContent = Math.round(syp).toLocaleString() + ' ل.س';
-        document.getElementById('rate-eur').textContent = Math.round(syp / eur).toLocaleString() + ' ل.س';
-        document.getElementById('rate-gold').textContent = 'متجدد يومياً';
-      } catch (e) {}
     }
+
     async function loadNews() {
       loadRates();
       const bbc = 'http://' + ['feeds','bbci','co','uk'].join('.');
       const sources = [
+        { rss: H + ['www','enabbaladi','net'].join('.') + '/feed', cat: 'أخبار سوريا', name: 'عنب بلدي' },
         { rss: H + ['www','aljazeera','com'].join('.') + '/xml/rss/all.xml', cat: 'سياسة', name: 'Al Jazeera' },
         { rss: bbc + '/news/world/rss.xml', cat: 'عالمي', name: 'BBC World' },
         { rss: bbc + '/news/business/rss.xml', cat: 'اقتصاد', name: 'BBC Business' },
@@ -184,21 +197,20 @@
         { rss: H + ['www','odditycentral','com'].join('.') + '/feed', cat: 'منوعات وغرائب', name: 'Oddity Central' },
         { rss: H + ['www','theverge','com'].join('.') + '/rss/index.xml', cat: 'ترند', name: 'The Verge' }
       ];
-      const apiHost = ['api','rss2json','com'].join('.');
-      const apiBase = H + apiHost + '/v1/api.json?rss_url=';
+      const apiBase = H + ['api','rss2json','com'].join('.') + '/v1/api.json?rss_url=';
       for (const s of sources) {
         try {
           const j = await (await fetch(apiBase + encodeURIComponent(s.rss))).json();
           if (j.items) {
             for (const it of j.items.slice(0, 3)) {
               const titleAr = await trAr(it.title);
-              const descClean = (it.description || '').replace(/<[^>]+>/g, '').trim();
-              const descAr = await trAr(descClean);
+              const rawBody = (it.content || it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+              const descAr = await trAr(rawBody);
               allArticles.push({
-                id: s.cat + Math.random().toString(36).slice(2, 8),
+                id: 'art_' + Math.random().toString(36).slice(2, 9),
                 title: titleAr,
                 summary: descAr,
-                image: it.thumbnail || (it.enclosure && it.enclosure.link) || fallbackImg,
+                image: getImg(it),
                 category: s.cat,
                 source: s.name,
                 link: it.link
@@ -238,17 +250,41 @@
     function startTicker() {
       const el = document.getElementById('breaking-news');
       if (allArticles.length) el.textContent = allArticles[0].title;
-      setInterval(() => { if (!allArticles.length) return; tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 10); el.textContent = allArticles[tickerIndex].title; }, 4500);
+      setInterval(() => {
+        if (!allArticles.length) return;
+        tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 10);
+        el.textContent = allArticles[tickerIndex].title;
+      }, 4500);
     }
-    function openModal(id) {
-      const item = allArticles.find(a => a.id === id); if (!item) return;
+
+    async function openModal(id) {
+      const item = allArticles.find(a => a.id === id);
+      if (!item) return;
       document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source;
       document.getElementById('modal-img').src = item.image;
       document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-desc').textContent = item.summary;
-      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
+      document.getElementById('modal-desc').textContent = item.summary + '\n\nجاري جلب بقية فقرات المقال وترجمتها...';
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = item.link;
+      linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
       document.getElementById('article-modal').style.display = 'block';
+      try {
+        const proxy = H + ['api','allorigins','win'].join('.') + '/get?url=' + encodeURIComponent(item.link);
+        const res = await (await fetch(proxy)).json();
+        if (res && res.contents) {
+          const ps = [...res.contents.matchAll(/<p[^>]*>(.*?)<\/p>/gsi)]
+            .map(m => m.replace(/<[^>]+>/g, '').trim())
+            .filter(t => t.length > 60 && !/cookie|subscribe|sign up|copyright/i.test(t));
+          if (ps.length >= 2) {
+            const fullText = await trAr(ps.slice(0, 7).join('\n\n'));
+            document.getElementById('modal-desc').textContent = fullText;
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('modal-desc').textContent = item.summary;
     }
+
     function closeModal() { document.getElementById('article-modal').style.display = 'none'; }
     function react(btn) { const s = btn.querySelector('span'); s.textContent = parseInt(s.textContent) + 1; }
     function shareArticle() { navigator.clipboard.writeText(window.location.href); alert('تم نسخ رابط الموقع!'); }
@@ -256,4 +292,3 @@
   </script>
 </body>
 </html>
-
