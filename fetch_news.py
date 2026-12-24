@@ -7,7 +7,7 @@ from datetime import datetime
 import hashlib
 import concurrent.futures
 
-# قائمة موسعة لمصادر الأخبار بروابط RSS المباشرة والصحيحة
+# قائمة موسعة لمصادر الأخبار بروابط RSS الفعلية والمباشرة
 RSS_FEEDS = [
     # --- أخبار عامة وعاجلة ---
     {"name": "الجزيرة نت", "url": "https://aljazeera.net", "category": "أخبار عامة"},
@@ -33,7 +33,7 @@ RSS_FEEDS = [
     {"name": "الغد الأردنية", "url": "https://alghad.com", "category": "أخبار إقليمية"},
     {"name": "اليوم السابع", "url": "https://youm7.com", "category": "أخبار إقليمية"},
 
-    # --- تريندات منوعات (تم دمج المنوعات والغرائب والتريند هنا) ---
+    # --- تريندات منوعات (دمج المنوعات والغرائب والتريند) ---
     {"name": "عربي بوست", "url": "https://arabicpost.net", "category": "تريندات منوعات"},
     {"name": "فوشيا", "url": "https://foochia.com", "category": "تريندات منوعات"},
     {"name": "سيدتي", "url": "https://sayidaty.net", "category": "تريندات منوعات"},
@@ -58,7 +58,6 @@ RSS_FEEDS = [
 
 ARCHIVE_DIR = "archive"
 MAIN_NEWS_FILE = "news.json"
-
 def clean_html(raw_html):
     if not raw_html:
         return ""
