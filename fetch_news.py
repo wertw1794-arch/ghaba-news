@@ -5,12 +5,55 @@ import requests
 from bs4 import BeautifulSoup
 from datetime import datetime
 import hashlib
+import concurrent.futures
 
-# مصادر الأخبار
+# قائمة موسعة لمصادر الأخبار بروابط RSS المباشرة والصحيحة
 RSS_FEEDS = [
-    {"name": "الجزيرة", "url": "https://aljazeera.net", "category": "أخبار عامة"},
-    {"name": "العربية", "url": "https://alarabiya.net", "category": "سياسة واقتصاد"},
+    # --- أخبار عامة وعاجلة ---
+    {"name": "الجزيرة نت", "url": "https://aljazeera.net", "category": "أخبار عامة"},
+    {"name": "العربية", "url": "https://alarabiya.net", "category": "أخبار عامة"},
+    {"name": "سكاي نيوز عربية", "url": "https://skynewsarabia.com", "category": "أخبار عامة"},
+    {"name": "BBC عربي", "url": "https://bbci.co.uk", "category": "أخبار دولية"},
+    {"name": "روسيا اليوم RT", "url": "https://rt.com", "category": "أخبار دولية"},
+    {"name": "فرانس 24", "url": "https://france24.com", "category": "أخبار دولية"},
+    {"name": "DW عربية", "url": "https://dw.com", "category": "أخبار دولية"},
+    {"name": "سي إن إن بالعربية", "url": "https://cnn.com", "category": "أخبار دولية"},
+    {"name": "الحرة", "url": "https://alhurra.com", "category": "أخبار دولية"},
+    {"name": "وكالة الأناضول", "url": "https://aa.com.tr", "category": "أخبار دولية"},
+    {"name": "العربي الجديد", "url": "https://alaraby.co.uk", "category": "أخبار عامة"},
+    {"name": "القدس العربي", "url": "https://alquds.co.uk", "category": "أخبار عامة"},
+    {"name": "الشرق الأوسط", "url": "https://aawsat.com", "category": "أخبار عامة"},
+    {"name": "إندبندنت عربية", "url": "https://independentarabia.com", "category": "أخبار عامة"},
+
+    # --- أخبار سوريا والمنطقة ---
+    {"name": "تلفزيون سوريا", "url": "https://syria.tv", "category": "أخبار محلية"},
+    {"name": "عنب بلدي", "url": "https://enabbaladi.net", "category": "أخبار محلية"},
+    {"name": "وكالة سانا", "url": "https://sana.sy", "category": "أخبار محلية"},
+    {"name": "النهار اللبنانية", "url": "https://annahar.com", "category": "أخبار إقليمية"},
+    {"name": "الغد الأردنية", "url": "https://alghad.com", "category": "أخبار إقليمية"},
+    {"name": "اليوم السابع", "url": "https://youm7.com", "category": "أخبار إقليمية"},
+
+    # --- تريندات منوعات (تم دمج المنوعات والغرائب والتريند هنا) ---
+    {"name": "عربي بوست", "url": "https://arabicpost.net", "category": "تريندات منوعات"},
+    {"name": "فوشيا", "url": "https://foochia.com", "category": "تريندات منوعات"},
+    {"name": "سيدتي", "url": "https://sayidaty.net", "category": "تريندات منوعات"},
+    {"name": "القيادي", "url": "https://alqiyady.com", "category": "تريندات منوعات"},
+
+    # --- اقتصاد وأعمال ---
+    {"name": "الشرق بلومبرغ", "url": "https://asharqbusiness.com", "category": "اقتصاد"},
+    {"name": "CNBC عربية", "url": "https://cnbcarabia.com", "category": "اقتصاد"},
+    {"name": "الاقتصادية", "url": "https://aleqt.com", "category": "اقتصاد"},
+
+    # --- تكنولوجيا وعلوم ---
     {"name": "التقنية بلا حدود", "url": "https://unlimit-tech.com", "category": "تكنولوجيا"},
+    {"name": "البوابة العربية للأخبار التقنية", "url": "https://aitnews.com", "category": "تكنولوجيا"},
+    {"name": "عالم التقنية", "url": "https://tech-wd.com", "category": "تكنولوجيا"},
+    {"name": "أراجيك تك", "url": "https://arageek.com", "category": "تكنولوجيا"},
+
+    # --- رياضة ---
+    {"name": "في الجول", "url": "https://filgoal.com", "category": "رياضة"},
+    {"name": "كووورة", "url": "https://kooora.com", "category": "رياضة"},
+    {"name": "beIN SPORTS", "url": "https://beinsports.com", "category": "رياضة"}
 ]
 
 ARCHIVE_DIR = "archive"
@@ -26,6 +69,10 @@ def extract_image(entry):
         return entry.media_content[0].get('url', '')
     if 'media_thumbnail' in entry and entry.media_thumbnail:
         return entry.media_thumbnail[0].get('url', '')
+    if 'links' in entry:
+        for link in entry.links:
+            if link.get('type', '').startswith('image/'):
+                return link.get('href', '')
     if 'summary' in entry:
         img = BeautifulSoup(entry.summary, "html.parser").find("img")
         if img and img.get("src"):
@@ -35,63 +82,72 @@ def extract_image(entry):
 def generate_id(url):
     return hashlib.md5(url.encode('utf-8')).hexdigest()[:12]
 
+def fetch_single_feed(feed_info):
+    """جلب مصدر واحد بالتوازي لتسريع التنفيذ"""
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GhabaNewsBot/1.0"}
+    fetched_items = []
+    try:
+        response = requests.get(feed_info["url"], headers=headers, timeout=12)
+        feed = feedparser.parse(response.content)
+        for entry in feed.entries[:25]:
+            title = entry.get("title", "").strip()
+            link = entry.get("link", "").strip()
+            if not title or not link:
+                continue
+
+            summary = clean_html(entry.get("summary", entry.get("description", "")))
+            if len(summary) > 250:
+                summary = summary[:247] + "..."
+
+            fetched_items.append({
+                "id": generate_id(link),
+                "title": title,
+                "summary": summary,
+                "url": link,
+                "image": extract_image(entry),
+                "source": feed_info["name"],
+                "category": feed_info["category"],
+                "time": datetime.now().strftime("%H:%M")
+            })
+    except Exception as e:
+        print(f"تعذر الجلب من {feed_info['name']}: {e}")
+    return fetched_items
+
 def fetch_and_save():
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     today_str = datetime.now().strftime("%Y-%m-%d")
     daily_file_path = os.path.join(ARCHIVE_DIR, f"{today_str}.json")
 
-    # تحميل أخبار اليوم السابقة إن وجدت لمنع التكرار
     existing_articles = []
     if os.path.exists(daily_file_path):
         with open(daily_file_path, "r", encoding="utf-8") as f:
             existing_articles = json.load(f)
 
     existing_ids = {item["id"] for item in existing_articles}
-    headers = {"User-Agent": "GhabaNewsBot/1.0"}
+    new_count = 0
 
-    for feed_info in RSS_FEEDS:
-        try:
-            response = requests.get(feed_info["url"], headers=headers, timeout=15)
-            feed = feedparser.parse(response.content)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+        results = executor.map(fetch_single_feed, RSS_FEEDS)
 
-            for entry in feed.entries:
-                title = entry.get("title", "").strip()
-                link = entry.get("link", "").strip()
-                if not title or not link:
-                    continue
-
-                art_id = generate_id(link)
-                if art_id in existing_ids:
-                    continue
-
-                summary = clean_html(entry.get("summary", entry.get("description", "")))
-                if len(summary) > 250:
-                    summary = summary[:247] + "..."
-
-                article = {
-                    "id": art_id,
-                    "title": title,
-                    "summary": summary,
-                    "url": link,
-                    "image": extract_image(entry),
-                    "source": feed_info["name"],
-                    "category": feed_info["category"],
-                    "date": today_str
-                }
+    for items in results:
+        for article in items:
+            if article["id"] not in existing_ids:
+                article["date"] = today_str
                 existing_articles.insert(0, article)
-                existing_ids.add(art_id)
-        except Exception as e:
-            print(f"خطأ في مصدر {feed_info['name']}: {e}")
+                existing_ids.add(article["id"])
+                new_count += 1
 
-    # 1. حفظ ملف الأرشيف الخاص بتاريخ اليوم (مثل: archive/2026-12-25.json)
+    print(f"تم جلب {new_count} خبر جديد. إجمالي أخبار اليوم المؤرشفة: {len(existing_articles)}")
+
+    # 1. حفظ أرشيف اليوم الكامل
     with open(daily_file_path, "w", encoding="utf-8") as f:
         json.dump(existing_articles, f, ensure_ascii=False, indent=2)
 
-    # 2. تحديث ملف الأخبار الرئيسية (news.json) ليقرأه index.html مباشرة
+    # 2. تحديث الصفحة الرئيسية بآخر 200 خبر
     with open(MAIN_NEWS_FILE, "w", encoding="utf-8") as f:
-        json.dump(existing_articles[:50], f, ensure_ascii=False, indent=2)
+        json.dump(existing_articles[:200], f, ensure_ascii=False, indent=2)
 
-    # 3. تحديث فهرس التواريخ المتاحة للزوار (archive/index.json)
+    # 3. تحديث فهرس تواريخ الأرشيف
     available_dates = sorted(
         [f.replace(".json", "") for f in os.listdir(ARCHIVE_DIR) if f.endswith(".json") and f != "index.json"],
         reverse=True
