@@ -27,7 +27,7 @@ def translate_ar(text):
     clean_text = re.sub(r'\s+', ' ', clean_text).strip()
     if not clean_text:
         return ""
-    chunks = [clean_text[i:i+900] for i in range(0, min(len(clean_text), 2700), 900)]
+    chunks = [clean_text[i:i+850] for i in range(0, min(len(clean_text), 2550), 850)]
     translated_parts = []
     base = "https://translate." + "https://googleapis.com"
     for chunk in chunks:
@@ -50,11 +50,8 @@ def fetch_full_article(link, fallback_desc):
             img_match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html, re.I)
             img_url = img_match.group(1) if img_match else ""
             paragraphs = re.findall(r'<p[^>]*>(.*?)</p>', html, re.S | re.I)
-            clean_p = []
-            for p in paragraphs:
-                txt = re.sub(r'<[^>]+>', '', p).strip()
-                if len(txt) > 65 and not any(w in txt.lower() for w in ['cookie', 'subscribe', 'sign up', 'copyright', 'javascript']):
-                    clean_p.append(txt)
+            clean_p = [re.sub(r'<[^>]+>', '', p).strip() for p in paragraphs]
+            clean_p = [t for t in clean_p if len(t) > 65 and not any(w in t.lower() for w in ['cookie', 'subscribe', 'sign up', 'copyright', 'javascript'])]
             full_text = "\n\n".join(clean_p[:8])
             return (full_text if len(full_text) > 150 else fallback_desc), img_url
     except Exception:
@@ -62,29 +59,32 @@ def fetch_full_article(link, fallback_desc):
 def update_rates():
     rates = {"usd_syp": "—", "eur_syp": "—", "gold_21": "—", "updated": ""}
     try:
-        site_url = "https://" + "syfatora.com/"
-        req = urllib.request.Request(site_url, headers={'User-Agent': 'Mozilla/5.0'})
+        sy_url = "https://" + "https://syfatora.com"
+        req = urllib.request.Request(sy_url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=12) as res:
             html = res.read().decode('utf-8', errors='ignore')
-            text = re.sub(r'<[^>]+>', ' ', html)
-            text = re.sub(r'\s+', ' ', text)
-
-            usd_m = re.search(r'الدولار اليوم\s*([\d,.]+)\s*ل\.س جديدة\s*([\d,.]+)\s*ل\.س قديمة', text)
-            if usd_m:
-                rates["usd_syp"] = f"{usd_m.group(1)} جديدة ({usd_m.group(2)} قديمة)"
-
-            eur_m = re.search(r'اليورو\s*([\d,.]+)\s*ل\.س', text)
-            if eur_m:
-                rates["eur_syp"] = f"{eur_m.group(1)} ل.س"
-
-            gold_m = re.search(r'ذهب عيار 21\s*([\d,.]+)\s*ل\.س', text)
-            if gold_m:
-                rates["gold_21"] = f"{gold_m.group(1)} ل.س"
-    except Exception as e:
-        print("Error fetching syfatora:", e)
-
-    damascus_now = datetime.now(timezone(timedelta(hours=3)))
-    rates["updated"] = damascus_now.strftime("%H:%M")
+            nums = re.findall(r'([\d,]{3,8})\s*ل\.س', html)
+            if len(nums) >= 2:
+                rates["usd_syp"] = f"{nums[0]} ل.س"
+                rates["eur_syp"] = f"{nums[1]} ل.س"
+            if len(nums) >= 3:
+                rates["gold_21"] = f"{nums[2]} ل.س"
+    except Exception:
+        pass
+    if rates["usd_syp"] == "—":
+        try:
+            fx_url = "https://open." + "https://er-api.com"
+            req2 = urllib.request.Request(fx_url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req2, timeout=10) as res2:
+                fx = json.loads(res2.read().decode('utf-8'))
+                syp = fx["rates"].get("SYP", 0)
+                eur = fx["rates"].get("EUR", 0)
+                if syp:
+                    rates["usd_syp"] = f"{int(round(syp)):,} ل.س"
+                    if eur:
+                        rates["eur_syp"] = f"{int(round(syp / eur)):,} ل.س"
+        except Exception:
+            pass
     with open(RATES_FILE, "w", encoding="utf-8") as f:
         json.dump(rates, f, ensure_ascii=False, indent=2)
 
@@ -94,7 +94,7 @@ def main():
     if os.path.exists(DATA_FILE):
         try:
             with open(DATA_FILE, "r", encoding="utf-8") as f:
-                existing_news = [n for n in json.load(f) if re.search(r'[\u0600-\u06FF]', n.get("title", ""))]
+                existing_news = json.load(f)
         except Exception:
             existing_news = []
     seen_links = {item["link"] for item in existing_news}
@@ -106,8 +106,8 @@ def main():
             req = urllib.request.Request(feed["url"], headers={'User-Agent': 'Mozilla/5.0'})
             with urllib.request.urlopen(req, timeout=12) as res:
                 root = ET.fromstring(res.read())
-            items = root.findall('.//item')[:4] + root.findall('.//{http://w3.org}entry')[:4]
-            for item in items[:4]:
+            items = root.findall('.//item')[:3] + root.findall('.//{http://w3.org}entry')[:3]
+            for item in items[:3]:
                 t_el = item.find('title') or item.find('{http://w3.org}title')
                 l_el = item.find('link') or item.find('{http://w3.org}link')
                 d_el = item.find('description') or item.find('{http://w3.org}summary')
