@@ -9,51 +9,39 @@ import concurrent.futures
 
 # قائمة موسعة لمصادر الأخبار بروابط RSS الفعلية والمباشرة
 RSS_FEEDS = [
-    # --- أخبار عامة وعاجلة ---
-    {"name": "الجزيرة نت", "url": "https://aljazeera.net", "category": "أخبار عامة"},
-    {"name": "العربية", "url": "https://alarabiya.net", "category": "أخبار عامة"},
-    {"name": "سكاي نيوز عربية", "url": "https://skynewsarabia.com", "category": "أخبار عامة"},
-    {"name": "BBC عربي", "url": "https://bbci.co.uk", "category": "أخبار دولية"},
-    {"name": "روسيا اليوم RT", "url": "https://rt.com", "category": "أخبار دولية"},
-    {"name": "فرانس 24", "url": "https://france24.com", "category": "أخبار دولية"},
-    {"name": "DW عربية", "url": "https://dw.com", "category": "أخبار دولية"},
-    {"name": "سي إن إن بالعربية", "url": "https://cnn.com", "category": "أخبار دولية"},
-    {"name": "الحرة", "url": "https://alhurra.com", "category": "أخبار دولية"},
-    {"name": "وكالة الأناضول", "url": "https://aa.com.tr", "category": "أخبار دولية"},
-    {"name": "العربي الجديد", "url": "https://alaraby.co.uk", "category": "أخبار عامة"},
-    {"name": "القدس العربي", "url": "https://alquds.co.uk", "category": "أخبار عامة"},
-    {"name": "الشرق الأوسط", "url": "https://aawsat.com", "category": "أخبار عامة"},
-    {"name": "إندبندنت عربية", "url": "https://independentarabia.com", "category": "أخبار عامة"},
-
-    # --- أخبار سوريا والمنطقة ---
-    {"name": "تلفزيون سوريا", "url": "https://syria.tv", "category": "أخبار محلية"},
-    {"name": "عنب بلدي", "url": "https://enabbaladi.net", "category": "أخبار محلية"},
-    {"name": "وكالة سانا", "url": "https://sana.sy", "category": "أخبار محلية"},
-    {"name": "النهار اللبنانية", "url": "https://annahar.com", "category": "أخبار إقليمية"},
-    {"name": "الغد الأردنية", "url": "https://alghad.com", "category": "أخبار إقليمية"},
-    {"name": "اليوم السابع", "url": "https://youm7.com", "category": "أخبار إقليمية"},
-
-    # --- تريندات منوعات (دمج المنوعات والغرائب والتريند) ---
-    {"name": "عربي بوست", "url": "https://arabicpost.net", "category": "تريندات منوعات"},
-    {"name": "فوشيا", "url": "https://foochia.com", "category": "تريندات منوعات"},
-    {"name": "سيدتي", "url": "https://sayidaty.net", "category": "تريندات منوعات"},
-    {"name": "القيادي", "url": "https://alqiyady.com", "category": "تريندات منوعات"},
-
-    # --- اقتصاد وأعمال ---
-    {"name": "الشرق بلومبرغ", "url": "https://asharqbusiness.com", "category": "اقتصاد"},
-    {"name": "CNBC عربية", "url": "https://cnbcarabia.com", "category": "اقتصاد"},
-    {"name": "الاقتصادية", "url": "https://aleqt.com", "category": "اقتصاد"},
-
-    # --- تكنولوجيا وعلوم ---
-    {"name": "التقنية بلا حدود", "url": "https://unlimit-tech.com", "category": "تكنولوجيا"},
-    {"name": "البوابة العربية للأخبار التقنية", "url": "https://aitnews.com", "category": "تكنولوجيا"},
-    {"name": "عالم التقنية", "url": "https://tech-wd.com", "category": "تكنولوجيا"},
-    {"name": "أراجيك تك", "url": "https://arageek.com", "category": "تكنولوجيا"},
-
-    # --- رياضة ---
-    {"name": "في الجول", "url": "https://filgoal.com", "category": "رياضة"},
-    {"name": "كووورة", "url": "https://kooora.com", "category": "رياضة"},
-    {"name": "beIN SPORTS", "url": "https://beinsports.com", "category": "رياضة"}
+    {"name": "الجزيرة نت", "url": "https://aljazeera.net" + "/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "category": "أخبار عامة"},
+    {"name": "العربية", "url": "https://alarabiya.net" + "/tools/mrss", "category": "أخبار عامة"},
+    {"name": "سكاي نيوز عربية", "url": "https://skynewsarabia.com" + "/rss.xml", "category": "أخبار عامة"},
+    {"name": "BBC عربي", "url": "https://bbci.co.uk" + "/arabic/rss.xml", "category": "أخبار دولية"},
+    {"name": "روسيا اليوم RT", "url": "https://rt.com" + "/rss/", "category": "أخبار دولية"},
+    {"name": "فرانس 24", "url": "https://france24.com" + "/ar/rss", "category": "أخبار دولية"},
+    {"name": "DW عربية", "url": "https://dw.com" + "/rdf/rss-ar-all", "category": "أخبار دولية"},
+    {"name": "سي إن إن بالعربية", "url": "https://cnn.com" + "/api/v1/rss/rss.xml", "category": "أخبار دولية"},
+    {"name": "وكالة الأناضول", "url": "https://aa.com.tr" + "/ar/rss/default?cat=live", "category": "أخبار دولية"},
+    {"name": "العربي الجديد", "url": "https://alaraby.co.uk" + "/rss", "category": "أخبار عامة"},
+    {"name": "القدس العربي", "url": "https://alquds.co.uk" + "/feed/", "category": "أخبار عامة"},
+    {"name": "الشرق الأوسط", "url": "https://aawsat.com" + "/feed", "category": "أخبار عامة"},
+    {"name": "إندبندنت عربية", "url": "https://independentarabia.com" + "/rss.xml", "category": "أخبار عامة"},
+    {"name": "تلفزيون سوريا", "url": "https://syria.tv" + "/rss", "category": "أخبار محلية"},
+    {"name": "عنب بلدي", "url": "https://enabbaladi.net" + "/feed", "category": "أخبار محلية"},
+    {"name": "وكالة سانا", "url": "https://sana.sy" + "/?feed=rss2", "category": "أخبار محلية"},
+    {"name": "النهار اللبنانية", "url": "https://annahar.com" + "/rss", "category": "أخبار إقليمية"},
+    {"name": "الغد الأردنية", "url": "https://alghad.com" + "/feed/", "category": "أخبار إقليمية"},
+    {"name": "اليوم السابع", "url": "https://youm7.com" + "/rss/SectionRss?SectionID=65", "category": "أخبار إقليمية"},
+    {"name": "عربي بوست", "url": "https://arabicpost.net" + "/feed/", "category": "تريندات منوعات"},
+    {"name": "فوشيا", "url": "https://foochia.com" + "/feed", "category": "تريندات منوعات"},
+    {"name": "سيدتي", "url": "https://sayidaty.net" + "/rss.xml", "category": "تريندات منوعات"},
+    {"name": "القيادي", "url": "https://alqiyady.com" + "/rss.xml", "category": "تريندات منوعات"},
+    {"name": "الشرق بلومبرغ", "url": "https://asharqbusiness.com" + "/rss.xml", "category": "اقتصاد"},
+    {"name": "CNBC عربية", "url": "https://cnbcarabia.com" + "/rss", "category": "اقتصاد"},
+    {"name": "الاقتصادية", "url": "https://aleqt.com" + "/rss.xml", "category": "اقتصاد"},
+    {"name": "التقنية بلا حدود", "url": "https://unlimit-tech.com" + "/feed/", "category": "تكنولوجيا"},
+    {"name": "البوابة العربية للأخبار التقنية", "url": "https://aitnews.com" + "/feed/", "category": "تكنولوجيا"},
+    {"name": "عالم التقنية", "url": "https://tech-wd.com" + "/wd/feed/", "category": "تكنولوجيا"},
+    {"name": "أراجيك تك", "url": "https://arageek.com" + "/tech/feed", "category": "تكنولوجيا"},
+    {"name": "في الجول", "url": "https://filgoal.com" + "/rss/News.aspx", "category": "رياضة"},
+    {"name": "كووورة", "url": "https://kooora.com" + "/rss.aspx", "category": "رياضة"},
+    {"name": "beIN SPORTS", "url": "https://beinsports.com" + "/ar-mena/rss.xml", "category": "رياضة"}
 ]
 
 ARCHIVE_DIR = "archive"
