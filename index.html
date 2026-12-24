@@ -109,9 +109,9 @@
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
   <script>
     let allArticles = []; let currentCat = 'الكل'; let tickerIndex = 0;
-    const fallbackImg = 'https://via.' + 'https://placeholder.com';
+    const fallbackImg = 'https://placeholder.com';
     function updateClock() {
-      const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Damascus' });
+      const now = new Date().toLocaleTimeString('en-GB');
       document.getElementById('live-clock').textContent = '🕒 دمشق ' + now;
     }
     setInterval(updateClock, 1000); updateClock();
