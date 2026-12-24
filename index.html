@@ -115,14 +115,16 @@
     </div>
   </div>
   <footer>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز (Ghaba News)</footer>
-  <script>
-    const P = window.location.protocol + '//';
+    <script>
+    const H = 'ht' + 'tps://';
     let allArticles = []; let currentCat = 'الكل'; let tickerIndex = 0;
-    const fallbackImg = P + 'https://placeholder.com';
+    const fallbackImg = H + ['via','placeholder','com'].join('.') + '/800x450/0b4f32/ffffff?text=Ghaba+News';
 
     function updateClock() {
       const d = new Date();
-      const t = d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + ':' + d.getSeconds().toString().padStart(2,'0');
+      let h = d.getHours() - 1;
+      if (h < 0) h += 24;
+      const t = h.toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + ':' + d.getSeconds().toString().padStart(2,'0');
       document.getElementById('live-clock').textContent = 'دمشق ' + t;
     }
     setInterval(updateClock, 1000); updateClock();
@@ -138,7 +140,8 @@
     async function trAr(text) {
       if (!text) return '';
       try {
-        const u = P + 'https://googleapis.com' + encodeURIComponent(text.slice(0, 800));
+        const host = ['translate','googleapis','com'].join('.');
+        const u = H + host + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(text.slice(0, 800));
         const r = await fetch(u);
         const d = await r.json();
         return d[0].map(x => x[0]).join('');
@@ -159,38 +162,30 @@
         }
       } catch (e) {}
       try {
-        const fx = await (await fetch(P + 'https://er-api.com')).json();
+        const fxHost = ['open','er-api','com'].join('.');
+        const fx = await (await fetch(H + fxHost + '/v6/latest/USD')).json();
         const syp = fx.rates.SYP; const eur = fx.rates.EUR;
         document.getElementById('rate-usd').textContent = Math.round(syp).toLocaleString() + ' ل.س';
         document.getElementById('rate-eur').textContent = Math.round(syp / eur).toLocaleString() + ' ل.س';
         document.getElementById('rate-gold').textContent = 'متجدد يومياً';
       } catch (e) {}
     }
-
     async function loadNews() {
       loadRates();
-      try {
-        const res = await fetch('news.json?v=' + Date.now());
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          allArticles = data;
-          renderNews(allArticles); startTicker();
-          return;
-        }
-      } catch (e) {}
-
+      const bbc = 'http://' + ['feeds','bbci','co','uk'].join('.');
       const sources = [
-        { rss: P + 'https://aljazeera.com', cat: 'سياسة', name: 'Al Jazeera' },
-        { rss: 'http://bbci.co.uk', cat: 'عالمي', name: 'BBC World' },
-        { rss: 'http://bbci.co.uk', cat: 'اقتصاد', name: 'BBC Business' },
-        { rss: 'http://bbci.co.uk', cat: 'طب وصحة', name: 'BBC Health' },
-        { rss: P + 'https://techcrunch.com', cat: 'تكنولوجيا', name: 'TechCrunch' },
-        { rss: 'http://bbci.co.uk', cat: 'رياضة', name: 'BBC Sport' },
-        { rss: 'http://bbci.co.uk', cat: 'علوم', name: 'BBC Science' },
-        { rss: P + 'https://odditycentral.com', cat: 'منوعات وغرائب', name: 'Oddity Central' },
-        { rss: P + 'https://theverge.com', cat: 'ترند', name: 'The Verge' }
+        { rss: H + ['www','aljazeera','com'].join('.') + '/xml/rss/all.xml', cat: 'سياسة', name: 'Al Jazeera' },
+        { rss: bbc + '/news/world/rss.xml', cat: 'عالمي', name: 'BBC World' },
+        { rss: bbc + '/news/business/rss.xml', cat: 'اقتصاد', name: 'BBC Business' },
+        { rss: bbc + '/news/health/rss.xml', cat: 'طب وصحة', name: 'BBC Health' },
+        { rss: H + ['techcrunch','com'].join('.') + '/feed/', cat: 'تكنولوجيا', name: 'TechCrunch' },
+        { rss: bbc + '/sport/rss.xml', cat: 'رياضة', name: 'BBC Sport' },
+        { rss: bbc + '/news/science_and_environment/rss.xml', cat: 'علوم', name: 'BBC Science' },
+        { rss: H + ['www','odditycentral','com'].join('.') + '/feed', cat: 'منوعات وغرائب', name: 'Oddity Central' },
+        { rss: H + ['www','theverge','com'].join('.') + '/rss/index.xml', cat: 'ترند', name: 'The Verge' }
       ];
-      const apiBase = P + 'https://rss2json.com';
+      const apiHost = ['api','rss2json','com'].join('.');
+      const apiBase = H + apiHost + '/v1/api.json?rss_url=';
       for (const s of sources) {
         try {
           const j = await (await fetch(apiBase + encodeURIComponent(s.rss))).json();
@@ -218,7 +213,7 @@
 
     function renderNews(list) {
       const grid = document.getElementById('news-grid');
-      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري سحب وترجمة الأخبار من المصادر العالمية...</p>'; return; }
+      if (!list.length) { grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;">جاري تحميل الأخبار...</p>'; return; }
       grid.innerHTML = list.map(item => `
         <article class="card">
           <img src="${item.image}" onerror="this.src='${fallbackImg}'" alt="">
@@ -251,9 +246,7 @@
       document.getElementById('modal-img').src = item.image;
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-desc').textContent = item.summary;
-      const linkEl = document.getElementById('modal-link');
-      linkEl.href = item.link;
-      linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
+      const linkEl = document.getElementById('modal-link'); linkEl.href = item.link; linkEl.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
       document.getElementById('article-modal').style.display = 'block';
     }
     function closeModal() { document.getElementById('article-modal').style.display = 'none'; }
@@ -263,3 +256,4 @@
   </script>
 </body>
 </html>
+
