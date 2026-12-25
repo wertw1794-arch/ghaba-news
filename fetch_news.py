@@ -127,3 +127,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+for fn in ["news.json", f"archive/{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.json"]:
+    if os.path.exists(fn):
+        rows = json.load(open(fn, encoding="utf-8"))
+        for r in rows:
+            if not r.get("image") or "thum.io" in r.get("image", ""):
+                try:
+                    pg = requests.get(r["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=6).text
+                    og = re.search(r'property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', pg)
+                    if og:
+                        r["image"] = og.group(1)
+                except Exception:
+                    pass
+        rows.sort(key=lambda x: x.get("ts", 0), reverse=True)
+        json.dump(rows, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
