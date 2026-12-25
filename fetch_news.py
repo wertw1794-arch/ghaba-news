@@ -118,3 +118,10 @@ for p in ["news.json", f"archive/{datetime.now(timezone.utc).strftime('%Y-%m-%d'
                 a["ts"] = int(datetime.fromisoformat(a["iso"]).timestamp())
         data.sort(key=lambda x: x.get("ts", 0), reverse=True)
         json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+for fn in ["news.json", f"archive/{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.json"]:
+    if os.path.exists(fn):
+        rows = json.load(open(fn, encoding="utf-8"))
+        for r in rows:
+            if not r.get("image"):
+                r["image"] = f"https://thum.io{r.get('url','')}"
+        json.dump(rows, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
