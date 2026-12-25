@@ -790,6 +790,21 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
   tickDamascus();
   setInterval(tickDamascus, 1000);
 })();
+(function() {
+  const tkBox = document.querySelector('.ticker');
+  if (tkBox) {
+    tkBox.innerHTML = `
+      <div class="ticker-label">عاجل الآن</div>
+      <marquee id="ghaba-marquee" behavior="scroll" direction="right" scrollamount="5" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px 0;font-weight:700;font-size:14px;">جاري تحميل العناوين...</marquee>
+    `;
+  }
+  fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
+    const mq = document.getElementById('ghaba-marquee');
+    if (mq && rows.length) {
+      mq.innerHTML = rows.slice(0, 12).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
+    }
+  });
+})();
 
 </script>
 </body>
