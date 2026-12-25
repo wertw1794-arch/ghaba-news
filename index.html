@@ -707,6 +707,67 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
     drawCards(list);
   };
 })();
+(function() {
+  // 1. إيقاف جميع المؤقتات القديمة المتضاربة
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+
+  // 2. ساعة دمشق من التوقيت الرسمي الثابت (Asia/Damascus)
+  function syncDamascusClock() {
+    const clk = document.getElementById('live-clock');
+    if (!clk) return;
+    const t = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Damascus',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    }).format(new Date());
+    clk.textContent = 'دمشق ' + t;
+  }
+  syncDamascusClock();
+  setInterval(syncDamascusClock, 1000);
+
+  // 3. شريط عاجل حقيقي مستمر بأخبار متتابعة بينها فواصل
+  const tkBox = document.querySelector('.ticker');
+  if (tkBox) {
+    tkBox.innerHTML = `
+      <div class="ticker-label">عاجل الآن</div>
+      <marquee id="ghaba-marquee" behavior="scroll" direction="right" scrollamount="5" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px 0;font-weight:700;font-size:14px;"></marquee>
+    `;
+  }
+  const fillTicker = setInterval(() => {
+    const mq = document.getElementById('ghaba-marquee');
+    if (mq && typeof articles !== 'undefined' && articles.length) {
+      mq.innerHTML = articles.slice(0, 12).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
+      clearInterval(fillTicker);
+    }
+  }, 400);
+
+  // 4. إضافة قائمة الأرشيف اليومي في شريط الأقسام
+  const nav = document.getElementById('nav-bar');
+  if (nav && !document.getElementById('archive-select')) {
+    const sel = document.createElement('select');
+    sel.id = 'archive-select';
+    sel.style.cssText = 'padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;font-size:13px;margin-right:8px;cursor:pointer;';
+    sel.innerHTML = '<option value="live">📅 أرشيف الأيام (اليوم)</option>';
+    nav.appendChild(sel);
+
+    fetch('archive/index.json?t=' + Date.now()).then(r => r.json()).then(dates => {
+      dates.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = '📅 ' + d;
+        sel.appendChild(opt);
+      });
+    }).catch(() => {});
+
+    sel.onchange = function() {
+      const file = (this.value === 'live') ? 'news.json?t=' + Date.now() : 'archive/' + this.value + '.json?t=' + Date.now();
+      fetch(file).then(r => r.json()).then(rows => {
+        articles = rows;
+        const activeBtn = document.querySelector('#nav-bar button.active');
+        if (activeBtn) activeBtn.click(); else drawCards(articles);
+      }).catch(() => alert('لا توجد مقالات مؤرشفة لهذا اليوم بعد'));
+    };
+  }
+})();
 
 </script>
 </body>
