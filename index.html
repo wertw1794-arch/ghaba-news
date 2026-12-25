@@ -429,44 +429,135 @@
     loadNews();
     </script>
   <script>
-// 1. تحديث الأسعار من rates.json
-fetch('rates.json?t=' + Date.now()).then(r => r.json()).then(d => {
-  document.getElementById('rate-usd').textContent = d.usd;
-  document.getElementById('rate-eur').textContent = d.eur;
-  document.getElementById('rate-gold').textContent = d.gold;
-}).catch(() => {});
+let articles = [], activeCat = 'الكل';
+const noImg = 'https://placehold.co';
 
-// 2. دمج زر منوعات وغرائب + ترند وإنشاء قائمة الأرشيف
-const nav = document.getElementById('nav-bar');
-let merged = false;
-nav.querySelectorAll('button').forEach(b => {
-  if (b.textContent.includes('منوعات') || b.textContent.trim() === 'ترند') {
-    if (!merged) { b.textContent = 'تريندات منوعات'; b.onclick = () => filterCategory('تريندات منوعات', b); merged = true; }
-    else b.remove();
+setInterval(() => {
+  const now = new Date(Date.now() + 3 * 3600000);
+  const clk = document.getElementById('live-clock');
+  if (clk) clk.textContent = 'دمشق ' + now.toISOString().slice(11, 19);
+}, 1000);
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  document.getElementById('dark-toggle').textContent = d ? '☀ الوضع النهاري' : '🌙 الوضع الليلي';
+  localStorage.setItem('ghaba_dark', d ? '1' : '0');
+}
+if (localStorage.getItem('ghaba_dark') === '1') toggleDark();
+function timeAgo(ts, iso) {
+  let ms = ts ? ts * 1000 : Date.parse(iso);
+  if (!ms || isNaN(ms)) return 'الآن';
+  let m = Math.floor((Date.now() - ms) / 60000);
+  if (m < 1) return 'الآن';
+  if (m === 1) return 'منذ دقيقة';
+  if (m === 2) return 'منذ دقيقتين';
+  if (m <= 10) return 'منذ ' + m + ' دقائق';
+  if (m < 60) return 'منذ ' + m + ' دقيقة';
+  let h = Math.floor(m / 60);
+  if (h === 1) return 'منذ ساعة';
+  if (h === 2) return 'منذ ساعتين';
+  if (h <= 10) return 'منذ ' + h + ' ساعات';
+  if (h < 24) return 'منذ ' + h + ' ساعة';
+  return 'منذ ' + Math.floor(h / 24) + ' يوم';
+}
+
+setInterval(() => {
+  document.querySelectorAll('.time-ago[data-ts]').forEach(el => {
+    el.textContent = timeAgo(Number(el.dataset.ts), '');
+  });
+}, 30000);
+function drawCards(items) {
+  const box = document.getElementById('news-grid');
+  box.innerHTML = '';
+  const sorted = [...items].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  sorted.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const pic = document.createElement('img');
+    pic.src = item.image || noImg;
+    pic.onerror = () => { pic.src = noImg; };
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = item.category;
+    const h3 = document.createElement('h3');
+    h3.textContent = item.title;
+    const p = document.createElement('p');
+    p.textContent = item.summary;
+    const foot = document.createElement('div');
+    foot.className = 'card-footer';
+    const btn = document.createElement('button');
+    btn.className = 'read-btn';
+    btn.textContent = 'اقرأ المقال كاملاً';
+    btn.onclick = () => showStory(item);
+    const meta = document.createElement('div');
+    meta.className = 'meta-col';
+    const src = document.createElement('span');
+    src.textContent = item.source;
+    const tm = document.createElement('span');
+    tm.className = 'time-ago';
+    tm.dataset.ts = item.ts || 0;
+    tm.textContent = timeAgo(item.ts, item.iso);
+    meta.append(src, tm);
+    foot.append(btn, meta);
+    body.append(badge, h3, p, foot);
+    card.append(pic, body);
+    box.appendChild(card);
+  });
+}
+function showStory(item, fromBack) {
+  document.getElementById('modal-cat').textContent = item.category + ' • ' + item.source;
+  document.getElementById('modal-img').src = item.image || noImg;
+  document.getElementById('modal-title').textContent = item.title;
+  document.getElementById('modal-desc').textContent = item.summary;
+  const lnk = document.getElementById('modal-link');
+  lnk.href = item.url || '#';
+  lnk.textContent = 'المصدر الأصلي: ' + item.source + ' ↗';
+  document.getElementById('article-modal').style.display = 'block';
+  if (!fromBack) {
+    window.history.pushState({ storyId: item.id }, '', '#story-' + item.id);
   }
+}
+
+function closeModal(fromBack) {
+  const m = document.getElementById('article-modal');
+  if (m.style.display === 'block') {
+    m.style.display = 'none';
+    if (!fromBack && window.location.hash.startsWith('#story-')) {
+      window.history.back();
+    }
+  }
+}
+
+window.addEventListener('popstate', () => {
+  closeModal(true);
 });
 
-const sel = document.createElement('select');
-sel.style.cssText = 'padding:6px 12px;border-radius:20px;border:1px solid var(--primary);font-weight:700;cursor:pointer;margin-right:6px;';
-sel.innerHTML = '<option value="now">📅 أخبار اليوم</option>';
-nav.appendChild(sel);
-
-fetch('archive/index.json?t=' + Date.now()).then(r => r.json()).then(dates => {
-  dates.forEach(d => sel.add(new Option('📂 أرشيف ' + d, d)));
+function filterCategory(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  drawCards(cat === 'الكل' ? articles : articles.filter(x => x.category === cat));
+}
+function searchNews(q) {
+  const list = activeCat === 'الكل' ? articles : articles.filter(x => x.category === activeCat);
+  drawCards(list.filter(x => (x.title + x.summary).includes(q)));
+}
+fetch('rates.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  if (d.usd) document.getElementById('rate-usd').textContent = d.usd;
+  if (d.eur) document.getElementById('rate-eur').textContent = d.eur;
+  if (d.gold) document.getElementById('rate-gold').textContent = d.gold;
 }).catch(() => {});
 
-// 3. تصفية الأرشيف حسب القسم المختار
-async function loadFeed(day) {
-  const url = day === 'now' ? 'news.json' : `archive/${day}.json`;
-  const rows = await (await fetch(`${url}?t=${Date.now()}`)).json();
-  allArticles = rows.map(a => ({ ...a, link: a.url || a.link, views: 0, likes: 0 }));
-  renderNews(currentCat === 'الكل' ? allArticles : allArticles.filter(x => x.category === currentCat));
+fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
+  articles = rows;
+  drawCards(articles);
   const tk = document.getElementById('breaking-news');
-  if (tk && allArticles.length) tk.innerHTML = `<marquee direction="right" scrollamount="5">${allArticles.slice(0,15).map(x => x.title).join(' &nbsp; 🔴 &nbsp; ')}</marquee>`;
-}
-sel.onchange = () => loadFeed(sel.value);
-loadFeed('now');
+  if (tk && articles.length) tk.textContent = articles[0].title;
+});
 </script>
-
 </body>
 </html>
+
