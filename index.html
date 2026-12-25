@@ -650,6 +650,63 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
     }
   }, 1500);
 })();
+(function() {
+  // 1. ضبط ساعة دمشق لتطابق ساعة جهازك
+  setInterval(() => {
+    const d = new Date();
+    const t = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
+    const clk = document.getElementById('live-clock');
+    if (clk) clk.textContent = 'دمشق ' + t;
+  }, 250);
+
+  // 2. إصلاح عرض وحركة شريط العاجل
+  const fixCss = document.createElement('style');
+  fixCss.textContent = `
+    .ticker { display: flex; align-items: center; overflow: hidden; }
+    .ticker-text {
+      flex: 1;
+      display: block !important;
+      padding-right: 0 !important;
+      width: max-content;
+      animation: ghabaSlide 35s linear infinite !important;
+    }
+    @keyframes ghabaSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  `;
+  document.head.appendChild(fixCss);
+
+  // 3. فصل أخبار سوريا بدقة عن الأخبار السياسية الدولية والإقليمية
+  const syriaWords = /سوريا|سوري|دمشق|حلب|حمص|حماة|اللاذقية|طرطوس|إدلب|درعا|السويداء|دير الزور|الحسكة|الرقة|القنيطرة|تدمر|منبج|عفرين|الليرة السورية|سانا/;
+
+  function isSyriaNews(art) {
+    const full = (art.title || '') + ' ' + (art.summary || '');
+    return syriaWords.test(full);
+  }
+
+  const mapCats = {
+    'عالمي': ['عالمي', 'أخبار دولية'],
+    'تريندات منوعات': ['تريندات منوعات', 'منوعات وغرائب', 'ترند']
+  };
+
+  window.filterCategory = function(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    let list = articles;
+    if (cat === 'أخبار سوريا') {
+      list = articles.filter(x => isSyriaNews(x));
+    } else if (cat === 'سياسة') {
+      list = articles.filter(x => ['سياسة', 'أخبار عامة', 'أخبار إقليمية'].includes(x.category) && !isSyriaNews(x));
+    } else if (cat !== 'الكل') {
+      const allowed = mapCats[cat] || [cat];
+      list = articles.filter(x => allowed.includes(x.category));
+    }
+    drawCards(list);
+  };
+})();
 
 </script>
 </body>
