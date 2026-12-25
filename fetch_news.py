@@ -109,3 +109,12 @@ try:
         json.dump(d_rates, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 except Exception:
     pass
+import calendar
+for p in ["news.json", f"archive/{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.json"]:
+    if os.path.exists(p):
+        data = json.load(open(p, encoding="utf-8"))
+        for a in data:
+            if "iso" in a:
+                a["ts"] = int(datetime.fromisoformat(a["iso"]).timestamp())
+        data.sort(key=lambda x: x.get("ts", 0), reverse=True)
+        json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
