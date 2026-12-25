@@ -100,3 +100,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+try:
+    r_gold = requests.get("https://sp-today.com", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+    m_gold = re.search(r"عيار\s*21.*?(\d{1,3}(?:,\d{3})+)", r_gold.text, re.S)
+    if m_gold and os.path.exists("rates.json"):
+        d_rates = json.load(open("rates.json", encoding="utf-8"))
+        d_rates["gold"] = m_gold.group(1) + " ل.س"
+        json.dump(d_rates, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+except Exception:
+    pass
