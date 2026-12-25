@@ -805,6 +805,28 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
     }
   });
 })();
+(function() {
+  function syncLiveFeed() {
+    fetch('news.json?v=' + Date.now()).then(r => r.json()).then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      articles = rows;
+      const mq = document.getElementById('ghaba-marquee');
+      if (mq) mq.innerHTML = rows.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
+      const sel = document.getElementById('archive-select');
+      if (!sel || sel.value === 'live') {
+        const activeBtn = document.querySelector('#nav-bar button.active');
+        if (activeBtn) activeBtn.click(); else drawCards(articles);
+      }
+    }).catch(() => {});
+  }
+  syncLiveFeed();
+  setInterval(syncLiveFeed, 120000);
+  setInterval(() => {
+    document.querySelectorAll('.time-ago[data-ts]').forEach(el => {
+      el.textContent = timeAgo(Number(el.dataset.ts), '');
+    });
+  }, 15000);
+})();
 
 </script>
 </body>
