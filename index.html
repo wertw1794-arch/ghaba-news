@@ -557,6 +557,59 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
   const tk = document.getElementById('breaking-news');
   if (tk && articles.length) tk.textContent = articles[0].title;
 });
+    (function() {
+  const nav = document.getElementById('nav-bar');
+  let mergedBtn = null;
+  nav.querySelectorAll('button').forEach(b => {
+    const t = b.textContent.trim();
+    if (t === 'منوعات وغرائب' || t === 'ترند') {
+      if (!mergedBtn) {
+        mergedBtn = b;
+        b.textContent = 'تريندات منوعات';
+        b.onclick = () => filterCategory('تريندات منوعات', b);
+      } else {
+        b.remove();
+      }
+    }
+  });
+
+  function calcAgo(ts, iso) {
+    let ms = ts ? Number(ts) * 1000 : Date.parse(iso);
+    if (!ms || isNaN(ms)) return 'منذ قليل';
+    let m = Math.floor((Date.now() - ms) / 60000);
+    if (m < 1) return 'الآن';
+    if (m === 1) return 'منذ دقيقة';
+    if (m === 2) return 'منذ دقيقتين';
+    if (m <= 10) return 'منذ ' + m + ' دقائق';
+    if (m < 60) return 'منذ ' + m + ' دقيقة';
+    let h = Math.floor(m / 60);
+    if (h === 1) return 'منذ ساعة';
+    if (h === 2) return 'منذ ساعتين';
+    if (h <= 10) return 'منذ ' + h + ' ساعات';
+    if (h < 24) return 'منذ ' + h + ' ساعة';
+    return 'منذ ' + Math.floor(h / 24) + ' يوم';
+  }
+
+  setInterval(() => {
+    document.querySelectorAll('.time-ago').forEach(el => {
+      if (el.dataset.ts) el.textContent = calcAgo(el.dataset.ts, '');
+    });
+  }, 15000);
+
+  const oldFilter = window.filterCategory;
+  window.filterCategory = function(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    let list = articles;
+    if (cat === 'تريندات منوعات') {
+      list = articles.filter(x => ['تريندات منوعات', 'منوعات وغرائب', 'ترند'].includes(x.category));
+    } else if (cat !== 'الكل') {
+      list = articles.filter(x => x.category === cat);
+    }
+    drawCards(list);
+  };
+})();
 </script>
 </body>
 </html>
