@@ -610,6 +610,47 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
     drawCards(list);
   };
 })();
+    (function() {
+  // 1. ضبط ساعة دمشق بدقة (UTC+3) ومنع أي تضارب مع المؤقتات القديمة
+  setInterval(() => {
+    const now = new Date();
+    const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const damascus = new Date(utcMs + (3 * 3600000));
+    const h = String(damascus.getHours()).padStart(2, '0');
+    const m = String(damascus.getMinutes()).padStart(2, '0');
+    const s = String(damascus.getSeconds()).padStart(2, '0');
+    const clk = document.getElementById('live-clock');
+    if (clk) clk.textContent = 'دمشق ' + h + ':' + m + ':' + s;
+  }, 500);
+
+  // 2. تحويل شريط العاجل إلى شريط متحرك مستمر وناعم
+  const st = document.createElement('style');
+  st.textContent = `
+    .ticker { position: relative; overflow: hidden; }
+    .ticker-label { position: relative; z-index: 2; }
+    .ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: ghabaMarquee 38s linear infinite;
+    }
+    .ticker:hover .ticker-text { animation-play-state: paused; }
+    @keyframes ghabaMarquee {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  `;
+  document.head.appendChild(st);
+
+  setTimeout(() => {
+    const tk = document.getElementById('breaking-news');
+    const list = (typeof articles !== 'undefined' && articles.length) ? articles : (typeof allArticles !== 'undefined' ? allArticles : []);
+    if (tk && list.length) {
+      tk.textContent = list.slice(0, 10).map(a => ' 🔴 ' + a.title).join('   |   ');
+    }
+  }, 1500);
+})();
+
 </script>
 </body>
 </html>
