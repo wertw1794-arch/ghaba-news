@@ -1,5 +1,7 @@
 import json
 import os
+import time
+import re
 import feedparser
 import requests
 from bs4 import BeautifulSoup
@@ -7,7 +9,6 @@ from datetime import datetime
 import hashlib
 import concurrent.futures
 
-# قائمة موسعة لمصادر الأخبار بروابط RSS الفعلية والمباشرة
 RSS_FEEDS = [
     {"name": "الجزيرة نت", "url": "https://aljazeera.net" + "/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "category": "أخبار عامة"},
     {"name": "العربية", "url": "https://alarabiya.net" + "/tools/mrss", "category": "أخبار عامة"},
@@ -46,6 +47,7 @@ RSS_FEEDS = [
 
 ARCHIVE_DIR = "archive"
 MAIN_NEWS_FILE = "news.json"
+
 def clean_html(raw_html):
     if not raw_html:
         return ""
@@ -69,8 +71,25 @@ def extract_image(entry):
 def generate_id(url):
     return hashlib.md5(url.encode('utf-8')).hexdigest()[:12]
 
+def update_rates():
+    try:
+        res = requests.get("https://syfatora.com", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+        txt = BeautifulSoup(res.text, "html.parser").get_text(" ", strip=True)
+        usd = re.search(r"الدولار اليوم\s*([\d,.]+)\s*ل\.س جديدة\s*([\d,.]+)\s*ل\.س قديمة", txt)
+        eur = re.search(r"اليورو\s*([\d,.]+)\s*ل\.س", txt)
+        g21 = re.search(r"ذهب عيار 21\s*([\d,.]+)\s*ل\.س", txt)
+        rates_data = {
+            "usd": f"{usd.group(1)} جديدة ({usd.group(2)} قديمة)" if usd else "غير متوفر",
+            "eur": f"{eur.group(1)} ل.س" if eur else "غير متوفر",
+            "gold": f"{g21.group(1)} ل.س" if g21 else "غير متوفر",
+            "updated": datetime.now().strftime("%Y-%m-%d %H:%M")
+        }
+        with open("rates.json", "w", encoding="utf-8") as f:
+            json.dump(rates_data, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"تعذر تحديث الأسعار: {e}")
+
 def fetch_single_feed(feed_info):
-    """جلب مصدر واحد بالتوازي لتسريع التنفيذ"""
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GhabaNewsBot/1.0"}
     fetched_items = []
     try:
@@ -86,6 +105,10 @@ def fetch_single_feed(feed_info):
             if len(summary) > 250:
                 summary = summary[:247] + "..."
 
+            pub_struct = entry.get("published_parsed") or entry.get("updated_parsed")
+            ts = int(time.mktime(pub_struct)) if pub_struct else int(time.time())
+            pub_time = datetime.fromtimestamp(ts).strftime("%H:%M")
+
             fetched_items.append({
                 "id": generate_id(link),
                 "title": title,
@@ -94,13 +117,15 @@ def fetch_single_feed(feed_info):
                 "image": extract_image(entry),
                 "source": feed_info["name"],
                 "category": feed_info["category"],
-                "time": datetime.now().strftime("%H:%M")
+                "time": pub_time,
+                "ts": ts
             })
     except Exception as e:
         print(f"تعذر الجلب من {feed_info['name']}: {e}")
     return fetched_items
 
 def fetch_and_save():
+    update_rates()
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     today_str = datetime.now().strftime("%Y-%m-%d")
     daily_file_path = os.path.join(ARCHIVE_DIR, f"{today_str}.json")
@@ -111,7 +136,6 @@ def fetch_and_save():
             existing_articles = json.load(f)
 
     existing_ids = {item["id"] for item in existing_articles}
-    new_count = 0
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         results = executor.map(fetch_single_feed, RSS_FEEDS)
@@ -120,21 +144,18 @@ def fetch_and_save():
         for article in items:
             if article["id"] not in existing_ids:
                 article["date"] = today_str
-                existing_articles.insert(0, article)
+                existing_articles.append(article)
                 existing_ids.add(article["id"])
-                new_count += 1
 
-    print(f"تم جلب {new_count} خبر جديد. إجمالي أخبار اليوم المؤرشفة: {len(existing_articles)}")
+    # ترتيب جميع الأخبار تنازلياً من الأحدث إلى الأقدم
+    existing_articles.sort(key=lambda x: x.get("ts", 0), reverse=True)
 
-    # 1. حفظ أرشيف اليوم الكامل
     with open(daily_file_path, "w", encoding="utf-8") as f:
         json.dump(existing_articles, f, ensure_ascii=False, indent=2)
 
-    # 2. تحديث الصفحة الرئيسية بآخر 200 خبر
     with open(MAIN_NEWS_FILE, "w", encoding="utf-8") as f:
-        json.dump(existing_articles[:200], f, ensure_ascii=False, indent=2)
+        json.dump(existing_articles[:250], f, ensure_ascii=False, indent=2)
 
-    # 3. تحديث فهرس تواريخ الأرشيف
     available_dates = sorted(
         [f.replace(".json", "") for f in os.listdir(ARCHIVE_DIR) if f.endswith(".json") and f != "index.json"],
         reverse=True
