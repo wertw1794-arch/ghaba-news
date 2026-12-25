@@ -429,86 +429,44 @@
     loadNews();
     </script>
   <script>
-(function() {
-  const nav = document.getElementById('nav-bar');
-  if (nav) {
-    // 1. دمج أزرار منوعات وغرائب + ترند في زر واحد "تريندات منوعات"
-    const btns = Array.from(nav.querySelectorAll('button'));
-    let mergedAdded = false;
-    btns.forEach(b => {
-      const txt = b.textContent.trim();
-      if (txt === 'منوعات وغرائب' || txt === 'ترند') {
-        if (!mergedAdded) {
-          b.textContent = 'تريندات منوعات';
-          b.setAttribute('onclick', "filterCategory('تريندات منوعات', this)");
-          mergedAdded = true;
-        } else {
-          b.remove();
-        }
-      }
-    });
+// 1. تحديث الأسعار من rates.json
+fetch('rates.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  document.getElementById('rate-usd').textContent = d.usd;
+  document.getElementById('rate-eur').textContent = d.eur;
+  document.getElementById('rate-gold').textContent = d.gold;
+}).catch(() => {});
 
-    // 2. إضافة قائمة اختيار الأرشيف اليومي في شريط الأقسام
-    const sel = document.createElement('select');
-    sel.id = 'archive-picker';
-    sel.style.cssText = 'padding:6px 12px;border-radius:20px;border:1px solid var(--primary);font-weight:700;font-size:13px;cursor:pointer;background:var(--bg);color:var(--text);margin-right:6px;';
-    sel.innerHTML = '<option value="now">📅 أخبار اليوم (مباشر)</option>';
-    sel.onchange = async function() {
-      const val = this.value;
-      if (val === 'now') {
-        allArticles = [];
-        loadNews();
-        loadPythonNews();
-        return;
-      }
-      try {
-        const res = await fetch('archive/' + val + '.json?v=' + Date.now());
-        const data = await res.json();
-        allArticles = data.map(a => ({
-          id: a.id, title: a.title, summary: a.summary, image: a.image || fallbackImg,
-          category: (a.category === 'منوعات وغرائب' || a.category === 'ترند') ? 'تريندات منوعات' : a.category,
-          source: a.source, link: a.url || a.link || '#', pubDate: a.date, views: 0, likes: 0
-        }));
-        renderNews(allArticles);
-      } catch (e) { alert('تعذر تحميل أرشيف هذا اليوم'); }
-    };
-    nav.appendChild(sel);
-
-    // تعبئة القائمة بالتواريخ من مجلد archive/
-    fetch('archive/index.json?v=' + Date.now())
-      .then(r => r.ok ? r.json() : [])
-      .then(dates => dates.forEach(d => sel.add(new Option('📂 أرشيف ' + d, d))))
-      .catch(() => {});
+// 2. دمج زر منوعات وغرائب + ترند وإنشاء قائمة الأرشيف
+const nav = document.getElementById('nav-bar');
+let merged = false;
+nav.querySelectorAll('button').forEach(b => {
+  if (b.textContent.includes('منوعات') || b.textContent.trim() === 'ترند') {
+    if (!merged) { b.textContent = 'تريندات منوعات'; b.onclick = () => filterCategory('تريندات منوعات', b); merged = true; }
+    else b.remove();
   }
+});
 
-  // 3. تعديل الفلترة لدمج التصنيفين تلقائياً
-  const origFilter = window.filterCategory;
-  window.filterCategory = function(cat, btn) {
-    allArticles.forEach(a => {
-      if (a.category === 'منوعات وغرائب' || a.category === 'ترند') a.category = 'تريندات منوعات';
-    });
-    if (typeof origFilter === 'function') origFilter(cat, btn);
-  };
+const sel = document.createElement('select');
+sel.style.cssText = 'padding:6px 12px;border-radius:20px;border:1px solid var(--primary);font-weight:700;cursor:pointer;margin-right:6px;';
+sel.innerHTML = '<option value="now">📅 أخبار اليوم</option>';
+nav.appendChild(sel);
 
-  // 4. جلب الأخبار من ملف news.json الذي يولده بايثون
-  async function loadPythonNews() {
-    try {
-      const res = await fetch('news.json?v=' + Date.now());
-      const rows = await res.json();
-      if (Array.isArray(rows) && rows.length) {
-        const mapped = rows.map(a => ({
-          id: a.id, title: a.title, summary: a.summary, image: a.image || fallbackImg,
-          category: (a.category === 'منوعات وغرائب' || a.category === 'ترند') ? 'تريندات منوعات' : a.category,
-          source: a.source, link: a.url || a.link || '#', pubDate: a.date, views: 0, likes: 0
-        }));
-        allArticles = [...mapped, ...allArticles];
-        renderNews(currentCat === 'الكل' ? allArticles : allArticles.filter(x => x.category === currentCat));
-        if (typeof startTicker === 'function') startTicker();
-      }
-    } catch (e) {}
-  }
-  loadPythonNews();
-})();
+fetch('archive/index.json?t=' + Date.now()).then(r => r.json()).then(dates => {
+  dates.forEach(d => sel.add(new Option('📂 أرشيف ' + d, d)));
+}).catch(() => {});
+
+// 3. تصفية الأرشيف حسب القسم المختار
+async function loadFeed(day) {
+  const url = day === 'now' ? 'news.json' : `archive/${day}.json`;
+  const rows = await (await fetch(`${url}?t=${Date.now()}`)).json();
+  allArticles = rows.map(a => ({ ...a, link: a.url || a.link, views: 0, likes: 0 }));
+  renderNews(currentCat === 'الكل' ? allArticles : allArticles.filter(x => x.category === currentCat));
+  const tk = document.getElementById('breaking-news');
+  if (tk && allArticles.length) tk.innerHTML = `<marquee direction="right" scrollamount="5">${allArticles.slice(0,15).map(x => x.title).join(' &nbsp; 🔴 &nbsp; ')}</marquee>`;
+}
+sel.onchange = () => loadFeed(sel.value);
+loadFeed('now');
 </script>
+
 </body>
 </html>
