@@ -768,6 +768,28 @@ fetch('news.json?t=' + Date.now()).then(r => r.json()).then(rows => {
     };
   }
 })();
+(function() {
+  for (let i = 1; i < 9999; i++) clearInterval(i);
+  let netOffset = 0;
+
+  fetch(window.location.href, { method: 'HEAD', cache: 'no-store' }).then(res => {
+    const srvDate = res.headers.get('Date');
+    if (srvDate) netOffset = new Date(srvDate).getTime() - Date.now();
+  }).catch(() => {});
+
+  function tickDamascus() {
+    const clk = document.getElementById('live-clock');
+    if (!clk) return;
+    const realUtc = Date.now() + netOffset;
+    const dam = new Date(realUtc + 3 * 3600000);
+    const hh = String(dam.getUTCHours()).padStart(2, '0');
+    const mm = String(dam.getUTCMinutes()).padStart(2, '0');
+    const ss = String(dam.getUTCSeconds()).padStart(2, '0');
+    clk.textContent = 'دمشق ' + hh + ':' + mm + ':' + ss;
+  }
+  tickDamascus();
+  setInterval(tickDamascus, 1000);
+})();
 
 </script>
 </body>
