@@ -1,1316 +1,1361 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الغابة نيوز | Ghaba News</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --primary: #0b4f32;
-  --primary-dark: #073823;
-  --accent: #10b981;
-  --bg: #f4f7f5;
-  --card: #ffffff;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-}
-
-body.dark {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --border: #334155;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Cairo', Tahoma, Arial, sans-serif;
-  line-height: 1.7;
-}
-
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-
-header {
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-  color: white;
-  padding: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
-.header-inner {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.header-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.brand {
-  text-align: right;
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand p {
-  margin: 4px 36px 0 0;
-  color: #d1fae5;
-  font-size: 13.5px;
-}
-
-.clock-box {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 14px;
-  padding: 10px 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 15px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-}
-
-.clock-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
-}
-
-.header-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.tools-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.search-box {
-  padding: 9px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 22px;
-  width: 240px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #0f172a;
-  font-size: 14px;
-  outline: none;
-}
-
-.search-box:focus {
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.45);
-}
-
-.action-btn {
-  padding: 9px 16px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.16);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  font-size: 13.5px;
-  font-weight: 600;
-  transition: background 0.2s, transform 0.15s;
-}
-
-.action-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-  transform: translateY(-1px);
-}
-
-.action-btn:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.rates-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.rate-pill {
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
-  padding: 7px 13px;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.rate-pill span.lbl {
-  color: #a7f3d0;
-  font-weight: 600;
-}
-
-.rate-pill b {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--card);
-  padding: 12px;
-  text-align: center;
-  overflow-x: auto;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-nav button {
-  background: transparent;
-  border: none;
-  padding: 7px 14px;
-  border-radius: 20px;
-  color: var(--text);
-  font-weight: 700;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-nav button.active, nav button:hover {
-  background: var(--primary);
-  color: white;
-}
-
-nav select {
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  font-weight: 600;
-  font-size: 13.5px;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 20px auto;
-  padding: 0 15px;
-}
-
-.ticker {
-  display: flex;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 18px;
-}
-
-.ticker-label {
-  background: #dc2626;
-  color: white;
-  padding: 11px 15px;
-  font-weight: 800;
-  white-space: nowrap;
-  z-index: 2;
-}
-
-.ticker-window {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: tickerMove 110s linear infinite;
-}
-
-.ticker-group {
-  display: flex;
-  flex-shrink: 0;
-  gap: 35px;
-  padding-inline: 18px;
-  white-space: nowrap;
-}
-
-.ticker-group a {
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 700;
-}
-
-.ticker:hover .ticker-track { animation-play-state: paused; }
-
-@keyframes tickerMove {
-  from { transform: translateX(0); }
-  to { transform: translateX(50%); }
-}
-
-.status {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 15px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-}
-
-.card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  background: #0b4f32;
-}
-
-.card-body {
-  padding: 16px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.badge {
-  display: inline-block;
-  align-self: flex-start;
-  background: #d1fae5;
-  color: #065f46;
-  border-radius: 12px;
-  padding: 3px 11px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.card h3 {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 12px 0 8px;
-  line-height: 1.55;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-  flex: 1;
-  margin-top: 0;
-}
-
-.card-actions-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.like-btn {
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--bg);
-  color: var(--text);
-  padding: 4px 11px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.like-btn.liked {
-  background: #fee2e2;
-  color: #dc2626;
-  border-color: #fecaca;
-}
-
-.views-badge {
-  font-size: 12.5px;
-  color: var(--muted);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 4px 10px;
-}
-
-.card-footer {
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.read-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 15px;
-  font-weight: 700;
-  font-size: 13.5px;
-}
-
-.meta {
-  font-size: 12px;
-  color: var(--muted);
-  text-align: left;
-}
-
-.time-ago { display: block; color: var(--accent); font-weight: 600; }
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.72);
-  z-index: 1000;
-  overflow-y: auto;
-  padding: 20px;
-}
-
-.modal.open { display: block; }
-
-.modal-content {
-  background: var(--card);
-  max-width: 780px;
-  margin: 20px auto;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.modal-header {
-  background: var(--primary);
-  color: white;
-  padding: 15px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 700;
-}
-
-.close-btn {
-  background: transparent;
-  border: none;
-  color: white;
-  font-size: 28px;
-  line-height: 1;
-}
-
-.modal-body { padding: 22px; }
-
-.modal-body img {
-  width: 100%;
-  max-height: 400px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.tr-btn {
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: 700;
-  margin: 10px 0;
-  display: inline-block;
-}
-
-.tr-btn[hidden] { display: none; }
-
-.article-text {
-  white-space: pre-line;
-  line-height: 2;
-  font-size: 16px;
-}
-
-.source-link {
-  display: inline-block;
-  margin: 20px 0;
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.reactions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.reactions button {
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-weight: 600;
-}
-
-.reactions button.selected {
-  background: #d1fae5;
-  color: #065f46;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid var(--border);
-  margin-top: 40px;
-  color: var(--muted);
-}
-
-.stars button {
-  border: none;
-  background: transparent;
-  font-size: 30px;
-  color: #cbd5e1;
-}
-
-.stars button.active { color: #f59e0b; }
-
-@media (max-width: 768px) {
-  .header-top, .header-bottom, .tools-group, .rates-bar {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .brand p { margin-right: 0; }
-  .search-box { width: 100%; }
-  .rate-pill { flex: 1 1 calc(50% - 10px); justify-content: center; }
-  .clock-box { width: 100%; justify-content: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الغابة نيوز | Ghaba News</title>
+  <style>
+    :root {
+      --primary: #0b4f32;
+      --primary-dark: #063521;
+      --accent: #10b981;
+      --bg: #f1f5f3;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --font-scale: 1;
+    }
+    body.dark {
+      --bg: #0b1120;
+      --card: #162032;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263349;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: calc(15px * var(--font-scale));
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-trigger {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .menu-trigger:hover { background: rgba(255, 255, 255, 0.28); }
+    .brand-titles h1 { font-size: 26px; font-weight: 900; line-height: 1.2; }
+    .brand-titles p { color: #a7f3d0; font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+    .header-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .glass-pill:hover { background: rgba(255, 255, 255, 0.22); }
+    .clock-pill {
+      background: #fde047;
+      color: #0f172a;
+      border: none;
+      font-weight: 800;
+      direction: ltr;
+      cursor: default;
+    }
+
+    .header-row-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .tools-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      width: 230px;
+      font-size: 13px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+    .rates-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rate-chip {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .rate-chip b { color: #34d399; margin-right: 4px; }
+
+    /* القائمة الجانبية (Sidebar) */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 1500;
+    }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -330px;
+      width: 310px;
+      max-width: 86vw;
+      height: 100vh;
+      background: var(--card);
+      color: var(--text);
+      z-index: 1600;
+      box-shadow: -6px 0 30px rgba(0, 0, 0, 0.25);
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .sidebar.open { right: 0; }
+    .sidebar-head {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-user-box {
+      padding: 16px 20px;
+      background: rgba(16, 185, 129, 0.08);
+      border-bottom: 1px solid var(--border);
+    }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .login-form input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .sidebar-section {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-section h4 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .sidebar-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.15s;
+    }
+    .sidebar-item:hover { background: var(--bg); }
+    .font-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .font-controls button {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-controls button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* شريط الأقسام */
+    nav {
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
+      margin: 0 2px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav button.active, nav button:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* المحتوى الرئيسي */
+    .container {
+      max-width: 1260px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .top-bars {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) { .top-bars { grid-template-columns: 1fr; } }
+
+    .ticker {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ticker-label {
+      background: #dc2626;
+      color: #fff;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .ticker-text {
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .archive-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .archive-bar select {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* شبكة المقالات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #1e293b;
+    }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    .badge {
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .stats-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .card-like-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .card-like-btn.liked {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+    .card h3 {
+      font-size: 1.08em;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .card p {
+      font-size: 0.92em;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .read-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .meta-col {
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* النوافذ المنبثقة (Modal) */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 2000;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .modal-content {
+      background: var(--card);
+      color: var(--text);
+      max-width: 780px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-body { padding: 22px; }
+    .modal-body img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-body h2 { font-size: 1.45em; font-weight: 800; margin-bottom: 14px; }
+    .modal-body .article-text {
+      font-size: 1.05em;
+      line-height: 1.95;
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+    .translate-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .source-box {
+      background: rgba(16, 185, 129, 0.1);
+      border-right: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .source-box a { color: var(--accent); font-weight: 800; text-decoration: none; }
+
+    /* لوحة إحصائيات الزوار والمقيمين */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .stat-box .num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    body.dark .stat-box .num { color: #34d399; }
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    /* التذييل ونظام التقييم */
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+    .rating-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: 30px;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    .stars span { color: #cbd5e1; transition: 0.2s; }
+    .stars span.active { color: #f59e0b; transform: scale(1.1); }
+    .review-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .review-inputs input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .footer-stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.dark .stat-pill { color: #34d399; }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <h1><span>🌲</span><span>الغابة نيوز | Ghaba News</span></h1>
-        <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
+  <!-- القائمة الجانبية -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div>
+        <div style="font-weight:900; font-size:18px;">🌲 الغابة نيوز</div>
+        <div style="font-size:12px; color:#a7f3d0;">القائمة والإعدادات</div>
       </div>
+      <button class="close-btn" onclick="toggleSidebar(false)">&times;</button>
+    </div>
 
-      <div class="clock-box" aria-label="توقيت دمشق">
-        <span class="clock-dot"></span>
-        <span id="clock">دمشق --:--:--</span>
+    <div class="sidebar-user-box" id="sidebar-user-area"></div>
+
+    <div class="sidebar-section">
+      <h4>📊 تفاعل الزوار المباشر</h4>
+      <div class="sidebar-item" onclick="toggleSidebar(false); openStatsModal();">
+        <span>👥 الزوار والمقيمون</span>
+        <span id="side-visits-badge" style="color:var(--accent);">0</span>
+      </div>
+      <div class="sidebar-item" onclick="toggleSidebar(false); openStatsModal();">
+        <span>⭐ تقييم الموقع العام</span>
+        <span id="side-rating-badge" style="color:#f59e0b;">0.0 / 5</span>
       </div>
     </div>
 
-    <div class="header-bottom">
-      <div class="tools-group">
-        <input id="search" class="search-box" placeholder="🔍 ابحث في الأخبار..." aria-label="البحث في الأخبار">
-        <button class="action-btn" id="refresh-btn">🔄 تحديث الأخبار</button>
-        <button class="action-btn" id="dark-btn">🌙 الوضع الليلي</button>
+    <div class="sidebar-section">
+      <h4>⚙️ إعدادات العرض</h4>
+      <div class="sidebar-item" onclick="toggleDark()">
+        <span>المظهر (ليلي / نهاري)</span>
+        <span id="side-dark-label">🌙</span>
+      </div>
+      <div style="margin-top:10px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">حجم خط القراءة:</div>
+        <div class="font-controls">
+          <button onclick="setFontScale(0.9, this)">صغير</button>
+          <button class="active" onclick="setFontScale(1, this)">متوسط</button>
+          <button onclick="setFontScale(1.15, this)">كبير</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>📑 الأقسام الإخبارية</h4>
+      <div class="sidebar-item" onclick="selectCatFromSide('الكل')">🏠 الرئيسية</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('أخبار سوريا')">🇸🇾 أخبار سوريا</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('سياسة')">🏛️ سياسة</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('عالمي')">🌍 عالمي</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('اقتصاد')">💹 اقتصاد</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('طب وصحة')">🩺 طب وصحة</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('رياضة')">⚽ رياضة</div>
+      <div class="sidebar-item" onclick="selectCatFromSide('تكنولوجيا')">💻 تكنولوجيا</div>
+    </div>
+  </aside>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="header-inner">
+      <div class="header-row-1">
+        <div class="brand-wrap">
+          <button class="menu-trigger" onclick="toggleSidebar(true)" title="القائمة والإعدادات">☰</button>
+          <div class="brand-titles">
+            <h1>🌲 الغابة نيوز | Ghaba News</h1>
+            <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
+          </div>
+        </div>
+        <div class="header-top-actions">
+          <div class="glass-pill" onclick="openStatsModal()" title="عرض إحصائيات الزوار والمقيمين">
+            <span>📊 الزوار والتقييمات:</span>
+            <b id="header-rating-summary">⭐ 0.0</b>
+          </div>
+          <div class="glass-pill" onclick="toggleSidebar(true)" id="header-user-pill">
+            👤 تسجيل الدخول
+          </div>
+          <div class="glass-pill clock-pill" id="live-clock">دمشق --:--:--</div>
+        </div>
       </div>
 
-      <div class="rates-bar">
-        <div class="rate-pill">
-          <span class="lbl">💵 الدولار:</span>
-          <b id="usd">جاري التحديث...</b>
+      <div class="header-row-2">
+        <div class="tools-group">
+          <input type="text" id="search-box" class="search-input" placeholder="🔍 ابحث في الأخبار..." onkeyup="searchNews()" />
+          <button class="glass-pill" onclick="loadData(true)">🔄 تحديث</button>
+          <button class="glass-pill" onclick="toggleDark()" id="dark-toggle">🌙 الوضع الليلي</button>
         </div>
-        <div class="rate-pill">
-          <span class="lbl">💶 اليورو:</span>
-          <b id="eur">جاري التحديث...</b>
+        <div class="rates-strip">
+          <div class="rate-chip">💵 الدولار: <b id="rate-usd">جاري التحديث...</b></div>
+          <div class="rate-chip">💶 اليورو: <b id="rate-eur">جاري التحديث...</b></div>
+          <div class="rate-chip">🪙 الذهب 21: <b id="rate-gold">جاري التحديث...</b></div>
         </div>
-        <div class="rate-pill">
-          <span class="lbl">🪙 غرام الذهب 21:</span>
-          <b id="gold">جاري التحديث...</b>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط الأقسام -->
+  <nav id="nav-bar">
+    <button class="active" onclick="filterCategory('الكل', this)">الرئيسية</button>
+    <button onclick="filterCategory('أخبار سوريا', this)">أخبار سوريا</button>
+    <button onclick="filterCategory('سياسة', this)">سياسة</button>
+    <button onclick="filterCategory('عالمي', this)">عالمي</button>
+    <button onclick="filterCategory('اقتصاد', this)">اقتصاد</button>
+    <button onclick="filterCategory('طب وصحة', this)">طب وصحة</button>
+    <button onclick="filterCategory('رياضة', this)">رياضة</button>
+    <button onclick="filterCategory('تكنولوجيا', this)">تكنولوجيا</button>
+    <button onclick="filterCategory('تريندات', this)">تريندات</button>
+    <button onclick="filterCategory('منوعات', this)">منوعات</button>
+  </nav>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="container">
+    <div class="top-bars">
+      <div class="ticker">
+        <span class="ticker-label">🔴 عاجل الآن</span>
+        <span class="ticker-text" id="breaking-news">جاري تحميل أحدث العناوين...</span>
+      </div>
+      <div class="archive-bar">
+        <span>📅 الأرشيف:</span>
+        <select id="archive-select" onchange="loadArchiveDate(this.value)">
+          <option value="today">أخبار اليوم (مباشر)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="news-grid"></div>
+  </div>
+
+  <!-- نافذة قراءة الخبر الكامل -->
+  <div class="modal" id="article-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span id="modal-cat" style="font-weight:800;">تفاصيل الخبر</span>
+        <button class="close-btn" onclick="closeModal('article-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="صورة الخبر" />
+        <h2 id="modal-title"></h2>
+        <button class="translate-btn" id="modal-translate-btn" style="display:none;" onclick="translateCurrentModal()">
+          🌐 ترجمة المقال للعربية
+        </button>
+        <div class="article-text" id="modal-desc"></div>
+        <div class="source-box">
+          <a id="modal-link" href="#" target="_blank" rel="noopener">قراءة الخبر من المصدر الأصلي ↗</a>
         </div>
       </div>
     </div>
   </div>
-</header>
 
-<nav id="nav">
-  <button class="active" data-cat="الكل">الرئيسية</button>
-  <button data-cat="أخبار سوريا">أخبار سوريا</button>
-  <button data-cat="سياسة">سياسة</button>
-  <button data-cat="عالمي">عالمي</button>
-  <button data-cat="اقتصاد">اقتصاد</button>
-  <button data-cat="طب وصحة">طب وصحة</button>
-  <button data-cat="رياضة">رياضة</button>
-  <button data-cat="تكنولوجيا">تكنولوجيا</button>
-  <button data-cat="تريندات منوعات">تريندات منوعات</button>
-
-  <select id="archive">
-    <option value="live">📅 أخبار اليوم</option>
-  </select>
-</nav>
-
-<main class="container">
-  <div class="ticker">
-    <div class="ticker-label">🔴 عاجل الآن</div>
-    <div class="ticker-window">
-      <div id="ticker-track" class="ticker-track">جاري تحميل العناوين...</div>
+  <!-- نافذة إحصائيات الزوار والمقيمين -->
+  <div class="modal" id="stats-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span style="font-weight:800;">📊 إحصائيات الزوار وتقييمات موقع الغابة نيوز</span>
+        <button class="close-btn" onclick="closeModal('stats-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="num" id="modal-total-visits">0</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--muted);">إجمالي الزيارات الحقيقية</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="modal-avg-rating">0.0 ⭐</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--muted);">متوسط التقييم العام</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="modal-raters-count">0</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--muted);">عدد المقيمين</div>
+          </div>
+        </div>
+        <h4 style="margin-bottom:10px; font-weight:800;">💬 سجل الزوار الذين قيّموا الموقع:</h4>
+        <div class="reviews-list" id="reviews-list">
+          <div style="text-align:center; color:var(--muted); padding:20px;">لا توجد تقييمات مسجلة بعد، كن أول من يقيّم الموقع!</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="status" id="status">جاري تحميل أحدث الأخبار...</div>
-  <div class="grid" id="news"></div>
-</main>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-content">
-    <div class="modal-header">
-      <span id="modal-category"></span>
-      <button class="close-btn" id="close">×</button>
+  <!-- التذييل -->
+  <footer>
+    <div class="rating-card">
+      <h3 style="color:var(--text); margin-bottom:4px;">⭐ قيّم تجربتك في موقع الغابة نيوز</h3>
+      <div class="stars" id="star-rating">
+        <span onclick="selectStar(1)">★</span>
+        <span onclick="selectStar(2)">★</span>
+        <span onclick="selectStar(3)">★</span>
+        <span onclick="selectStar(4)">★</span>
+        <span onclick="selectStar(5)">★</span>
+      </div>
+      <div class="review-inputs">
+        <input type="text" id="reviewer-name" placeholder="اسمك (اختياري)" />
+        <input type="text" id="reviewer-comment" placeholder="اكتب رأيك أو ملاحظتك حول الموقع..." />
+        <button class="btn-primary" onclick="submitSiteRating()">إرسال التقييم ونشره للزوار</button>
+      </div>
+      <div id="rating-msg" style="font-size:13px; font-weight:700; color:var(--accent); margin-top:8px;"></div>
     </div>
-    <div class="modal-body">
-      <img id="modal-image" alt="صورة الخبر">
-      <h2 id="modal-title"></h2>
-      <button class="tr-btn" id="modal-translate" hidden>🌐 ترجمة المقال للعربية</button>
-      <div class="article-text" id="modal-text"></div>
-      <a id="modal-source" class="source-link" target="_blank" rel="noopener noreferrer">قراءة الخبر من المصدر الأصلي ↗</a>
-      <div class="reactions" id="reactions"></div>
+
+    <div class="footer-stats-bar">
+      <div class="stat-pill" onclick="openStatsModal()">
+        <span>👁️ زيارات الموقع الحقيقية:</span>
+        <span id="site-visits">0</span>
+      </div>
+      <div class="stat-pill" onclick="openStatsModal()">
+        <span>⭐ تقييمات الزوار (<span id="footer-raters-count">0</span> مقيم) — اضغط للعرض</span>
+      </div>
     </div>
-  </div>
-</div>
 
-<footer>
-  <h3>⭐ قيّم موقع الغابة نيوز</h3>
-  <div class="stars" id="stars"></div>
-  <p id="rating-message">اختر تقييمك</p>
-  <p>👁️ زيارات الموقع الحقيقية: <span id="visits">0</span></p>
-  <p>© 2026 الغابة نيوز | Ghaba News</p>
-</footer>
+    <div>جميع الحقوق محفوظة &copy; 2026 - الغابة نيوز | Ghaba News</div>
+  </footer>
 
-<script>
-'use strict';
+  <script>
+    const FIREBASE_URL = "https://ghaba-news-default-rtdb.europe-west1.firebasedatabase.app";
+    const RAW_BASE = "https://raw.githubusercontent.com/wertw1794-arch/ghaba-news/main/";
+    let allArticles = [];
+    let currentCat = "الكل";
+    let tickerIndex = 0;
+    let selectedStars = 0;
+    let currentModalArticle = null;
+    let fbStatsCache = { visits: 0, articles: {}, ratings: {} };
 
-const $ = id => document.getElementById(id);
+    // 1. ساعة دمشق (UTC+2)
+    function updateDamascusClock() {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const damascus = new Date(utc + (3600000 * 2));
+      const h = String(damascus.getHours()).padStart(2, '0');
+      const m = String(damascus.getMinutes()).padStart(2, '0');
+      const s = String(damascus.getSeconds()).padStart(2, '0');
+      document.getElementById('live-clock').textContent = `دمشق ${h}:${m}:${s}`;
+    }
+    setInterval(updateDamascusClock, 1000);
+    updateDamascusClock();
 
-const FALLBACK =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">' +
-    '<rect width="800" height="450" fill="#0b4f32"/>' +
-    '<text x="400" y="230" fill="white" text-anchor="middle" font-size="40">الغابة نيوز</text></svg>'
-  );
-
-const COUNTER = 'https://api.counterapi.dev/v1/ghabanews24/';
-const RAW_BASE = 'https://raw.githubusercontent.com/wertw1794-arch/ghaba-news/main/';
-
-let liveNews = [];
-let displayedNews = [];
-let activeCategory = 'الكل';
-let currentArticle = null;
-let requestId = 0;
-let newsLoading = false;
-
-function storageGet(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-
-function storageSet(key, value) {
-  try { localStorage.setItem(key, String(value)); } catch {}
-}
-
-function validUrl(value) {
-  try {
-    const url = new URL(value, location.href);
-    if (['https:', 'http:'].includes(url.protocol)) return url.href;
-  } catch {}
-  return null;
-}
-
-function formatTime(ts) {
-  if (!ts) return 'منذ قليل';
-  const minutes = Math.max(0, Math.floor((Date.now() - ts * 1000) / 60000));
-  if (minutes < 1) return 'الآن';
-  if (minutes === 1) return 'منذ دقيقة';
-  if (minutes === 2) return 'منذ دقيقتين';
-  if (minutes < 11) return `منذ ${minutes} دقائق`;
-  if (minutes < 60) return `منذ ${minutes} دقيقة`;
-  const hours = Math.floor(minutes / 60);
-  if (hours === 1) return 'منذ ساعة';
-  if (hours === 2) return 'منذ ساعتين';
-  if (hours < 11) return `منذ ${hours} ساعات`;
-  if (hours < 24) return `منذ ${hours} ساعة`;
-  return `منذ ${Math.floor(hours / 24)} يوم`;
-}
-
-// توقيت دمشق (+2 عن غرينيتش)
-function clock() {
-  const now = new Date(Date.now() + 2 * 3600 * 1000);
-  const hh = String(now.getUTCHours()).padStart(2, '0');
-  const mm = String(now.getUTCMinutes()).padStart(2, '0');
-  const ss = String(now.getUTCSeconds()).padStart(2, '0');
-  $('clock').textContent = `دمشق ${hh}:${mm}:${ss}`;
-}
-clock();
-setInterval(clock, 1000);
-
-function setDark(enabled) {
-  document.body.classList.toggle('dark', enabled);
-  $('dark-btn').textContent = enabled ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
-  storageSet('ghaba_dark', enabled ? '1' : '0');
-}
-
-$('dark-btn').onclick = () => setDark(!document.body.classList.contains('dark'));
-if (storageGet('ghaba_dark') === '1') setDark(true);
-
-async function getJson(file) {
-  const sep = file.includes('?') ? '&' : '?';
-  const bust = sep + 'v=' + Date.now();
-  try {
-    const response = await fetch(file + bust, { cache: 'no-store' });
-    if (response.ok) return await response.json();
-  } catch {}
-  const fallbackResp = await fetch(RAW_BASE + file + bust, { cache: 'no-store' });
-  if (!fallbackResp.ok) throw new Error('HTTP ' + fallbackResp.status);
-  return await fallbackResp.json();
-}
-
-function normalize(item) {
-  if (!item || !item.title) return null;
-  const url = validUrl(item.url || item.link);
-  let ts = Number(item.ts) || 0;
-  if (ts > 1e12) ts = Math.floor(ts / 1000);
-  if (!ts && (item.iso || item.date)) {
-    const parsed = Date.parse(item.iso || item.date);
-    if (Number.isFinite(parsed)) ts = Math.floor(parsed / 1000);
-  }
-  const summary = String(item.summary || item.description || '');
-  const fullText = String(item.content || item.full_text || summary);
-  return {
-    id: String(item.id || url || item.title),
-    title: String(item.title),
-    summary,
-    content: fullText,
-    image: validUrl(item.image) || FALLBACK,
-    url,
-    source: String(item.source || 'مصدر غير محدد'),
-    category: String(item.category || 'أخبار عامة'),
-    ts
-  };
-}
-
-function uniqueNews(rows) {
-  const seen = new Set();
-  return rows.filter(item => {
-    const key = item.url || item.id;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-function isSyria(item) {
-  const text = item.title + ' ' + item.summary;
-  return /سوريا|سورية|السوري|دمشق|حلب|حمص|حماة|إدلب|درعا|السويداء|دير الزور|الحسكة|الرقة|القنيطرة/.test(text);
-}
-
-function categoryMatches(item) {
-  if (activeCategory === 'الكل') return true;
-  if (activeCategory === 'أخبار سوريا') return isSyria(item);
-  if (activeCategory === 'سياسة') {
-    return ['سياسة', 'أخبار عامة', 'أخبار إقليمية'].includes(item.category) && !isSyria(item);
-  }
-  if (activeCategory === 'عالمي') return ['عالمي', 'أخبار دولية'].includes(item.category);
-  if (activeCategory === 'تريندات منوعات') {
-    return ['تريندات منوعات', 'ترند', 'منوعات وغرائب'].includes(item.category);
-  }
-  return item.category === activeCategory;
-}
-
-function sportRank(item) {
-  const t = (item.title + ' ' + item.summary + ' ' + item.source).toLowerCase();
-  if (/كرة القدم|الدوري|ريال مدريد|برشلونة|ليفربول|مانشستر|أرسنال|تشيلسي|بايرن|يوفنتوس|إنتر|ميلان|الأهلي|الزمالك|الهلال|النصر|الاتحاد|ميسي|رونالدو|صلاح|مبابي|هالاند|فيفا|يويفا|أبطال أوروبا|كأس العالم|منتخب|هدف|مباراة|bein|filgoal|kooora|yallakora/.test(t)) return 1;
-  if (/فورمولا|formula 1|formula1|f1|فيرستابن|هاميلتون|لوكلير|فيراري|ريد بول|مكلارين|سباق الجائزة الكبرى|autosport/.test(t)) return 2;
-  if (/nba|كرة السلة|ليكرز|سيلتيكس|ووريورز|ليبرون|كوري|يوكيتش|دنفر|بوسطن/.test(t)) return 3;
-  if (/تنس|كرة المضرب|ويمبلدون|رولان غاروس|أستراليا المفتوحة|أمريكا المفتوحة|ديوكوفيتش|ألكاراز|سينر|نادال|فيدرر|شفيونتيك|سابالينكا|atp|wta/.test(t)) return 4;
-  return 5;
-}
-
-function sortSportPriority(list) {
-  return [...list].sort((a, b) => {
-    const rA = sportRank(a);
-    const rB = sportRank(b);
-    if (rA !== rB) return rA - rB;
-    return b.ts - a.ts;
-  });
-}
-
-// ترتيب زمني صارم من الأحدث للأقدم في جميع الأقسام والرئيسية
-function sortChronological(list) {
-  return [...list].sort((a, b) => b.ts - a.ts);
-}
-
-function getRealViews(id) {
-  const saved = Number(storageGet('real_views_' + id));
-  return Number.isFinite(saved) && saved > 0 ? saved : 0;
-}
-
-let visibleRowsCache = [];
-
-async function syncRealViews(visibleItems) {
-  const targets = visibleItems || visibleRowsCache;
-  if (!targets || !targets.length) return;
-  const batch = targets.slice(0, 40);
-  for (let i = 0; i < batch.length; i += 10) {
-    const slice = batch.slice(i, i + 10);
-    await Promise.all(slice.map(async item => {
-      const remote = await counter('real_view_' + item.id, false);
-      if (remote !== null && remote >= 0) {
-        storageSet('real_views_' + item.id, remote);
-        const badgeEl = $('views-' + item.id);
-        if (badgeEl) badgeEl.textContent = `👁️ ${remote.toLocaleString()}`;
+    // 2. القائمة الجانبية والإعدادات وتسجيل الدخول
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebar-overlay');
+      if (open) {
+        sb.classList.add('open');
+        ov.style.display = 'block';
+      } else {
+        sb.classList.remove('open');
+        ov.style.display = 'none';
       }
-    }));
-  }
-}
+    }
 
-function renderNews() {
-  const search = $('search').value.trim().toLowerCase();
-  let rows = displayedNews
-    .filter(categoryMatches)
-    .filter(item => !search || (item.title + ' ' + item.content).toLowerCase().includes(search));
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('dark-toggle').textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+      document.getElementById('side-dark-label').textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+      localStorage.setItem('ghaba_dark', isDark ? '1' : '0');
+    }
+    if (localStorage.getItem('ghaba_dark') === '1') toggleDark();
 
-  if (!search && activeCategory === 'رياضة') {
-    rows = sortSportPriority(rows);
-  } else {
-    rows = sortChronological(rows);
-  }
+    function setFontScale(scale, btn) {
+      document.documentElement.style.setProperty('--font-scale', scale);
+      document.querySelectorAll('.font-controls button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
 
-  visibleRowsCache = rows;
-  const grid = $('news');
-  grid.replaceChildren();
+    function selectCatFromSide(cat) {
+      toggleSidebar(false);
+      const btns = Array.from(document.querySelectorAll('#nav-bar button'));
+      const target = btns.find(b => b.textContent.trim() === cat) || btns[0];
+      filterCategory(cat, target);
+    }
 
-  if (!rows.length) {
-    const message = document.createElement('p');
-    message.textContent = 'لا توجد أخبار مطابقة حالياً.';
-    grid.append(message);
-    return;
-  }
+    function renderUserArea() {
+      const user = JSON.parse(localStorage.getItem('ghaba_user') || 'null');
+      const area = document.getElementById('sidebar-user-area');
+      const pill = document.getElementById('header-user-pill');
+      const revName = document.getElementById('reviewer-name');
 
-  const fragment = document.createDocumentFragment();
+      if (user && user.name) {
+        area.innerHTML = `
+          <div class="user-badge">
+            <div>
+              <div style="font-weight:800; font-size:14px;">👋 أهلاً، ${escapeHtml(user.name)}</div>
+              <div style="font-size:11.5px; color:var(--muted);">${escapeHtml(user.email || 'عضو زائر')}</div>
+            </div>
+            <button class="btn-primary" style="background:#dc2626; padding:5px 10px;" onclick="logoutUser()">خروج</button>
+          </div>
+        `;
+        pill.innerHTML = `👤 ${escapeHtml(user.name)}`;
+        if (revName && !revName.value) revName.value = user.name;
+      } else {
+        area.innerHTML = `
+          <div style="font-weight:800; font-size:13.5px;">👤 تسجيل دخول الزائر</div>
+          <div class="login-form">
+            <input type="text" id="login-name-input" placeholder="الاسم الكامل" />
+            <input type="email" id="login-email-input" placeholder="البريد الإلكتروني (اختياري)" />
+            <button class="btn-primary" onclick="loginUser()">دخول وحفظ الاسم</button>
+          </div>
+        `;
+        pill.innerHTML = `👤 تسجيل الدخول`;
+      }
+    }
 
-  rows.forEach(item => {
-    const card = document.createElement('article');
-    card.className = 'card';
+    function loginUser() {
+      const name = document.getElementById('login-name-input').value.trim();
+      const email = document.getElementById('login-email-input').value.trim();
+      if (!name) return alert('يرجى إدخال اسمك أولاً');
+      localStorage.setItem('ghaba_user', JSON.stringify({ name, email }));
+      renderUserArea();
+    }
 
-    const image = document.createElement('img');
-    image.src = item.image;
-    image.loading = 'lazy';
-    image.alt = '';
-    image.onerror = () => { image.onerror = null; image.src = FALLBACK; };
+    function logoutUser() {
+      localStorage.removeItem('ghaba_user');
+      renderUserArea();
+    }
+    renderUserArea();
 
-    const body = document.createElement('div');
-    body.className = 'card-body';
+    // 3. نظام Firebase للعدادات والتقييمات الحية
+    async function fbGet(path) {
+      try {
+        const res = await fetch(`${FIREBASE_URL}/${path}.json?t=${Date.now()}`);
+        return await res.json();
+      } catch (e) { return null; }
+    }
 
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = item.category;
+    async function fbPut(path, data) {
+      try {
+        const res = await fetch(`${FIREBASE_URL}/${path}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        return await res.json();
+      } catch (e) { return null; }
+    }
 
-    const title = document.createElement('h3');
-    title.textContent = item.title;
+    async function fbPost(path, data) {
+      try {
+        const res = await fetch(`${FIREBASE_URL}/${path}.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        return await res.json();
+      } catch (e) { return null; }
+    }
 
-    const summary = document.createElement('p');
-    const shortDesc = item.summary.length > 160 ? item.summary.slice(0, 160) + '...' : item.summary;
-    summary.textContent = shortDesc;
+    async function registerVisitAndSyncStats() {
+      let currentVisits = (await fbGet('stats/visits')) || 0;
+      if (!sessionStorage.getItem('ghaba_visited_session')) {
+        currentVisits = Number(currentVisits) + 1;
+        await fbPut('stats/visits', currentVisits);
+        sessionStorage.setItem('ghaba_visited_session', '1');
+      }
+      await syncAllStatsFromFirebase();
+    }
 
-    const actionsRow = document.createElement('div');
-    actionsRow.className = 'card-actions-row';
+    async function syncAllStatsFromFirebase() {
+      const data = await fbGet('stats');
+      if (!data) return;
 
-    const like = document.createElement('button');
-    like.className = 'like-btn';
-    like.textContent = '❤️ إعجاب';
-    if (storageGet('like_' + item.id)) like.classList.add('liked');
+      fbStatsCache.visits = Number(data.visits || 0);
+      fbStatsCache.articles = data.articles || {};
+      fbStatsCache.ratings = data.ratings || {};
 
-    like.onclick = async () => {
-      const key = 'like_' + item.id;
-      if (storageGet(key)) return;
-      storageSet(key, '1');
-      like.classList.add('liked');
-      like.disabled = true;
-      await counter('like_' + item.id, true);
-    };
+      document.getElementById('site-visits').textContent = fbStatsCache.visits.toLocaleString();
+      document.getElementById('side-visits-badge').textContent = fbStatsCache.visits.toLocaleString();
+      document.getElementById('modal-total-visits').textContent = fbStatsCache.visits.toLocaleString();
 
-    const viewsBadge = document.createElement('span');
-    viewsBadge.className = 'views-badge';
-    viewsBadge.id = 'views-' + item.id;
-    viewsBadge.textContent = `👁️ ${getRealViews(item.id).toLocaleString()}`;
+      const ratingsArr = Object.values(fbStatsCache.ratings);
+      const count = ratingsArr.length;
+      const avg = count ? (ratingsArr.reduce((acc, r) => acc + Number(r.stars || 0), 0) / count).toFixed(1) : '0.0';
 
-    actionsRow.append(like, viewsBadge);
+      document.getElementById('header-rating-summary').textContent = `⭐ ${avg} (${count})`;
+      document.getElementById('side-rating-badge').textContent = `${avg} / 5`;
+      document.getElementById('footer-raters-count').textContent = count;
+      document.getElementById('modal-avg-rating').textContent = `${avg} ⭐`;
+      document.getElementById('modal-raters-count').textContent = count;
 
-    const footer = document.createElement('div');
-    footer.className = 'card-footer';
+      const listEl = document.getElementById('reviews-list');
+      if (count > 0) {
+        listEl.innerHTML = ratingsArr.reverse().map(r => `
+          <div class="review-card">
+            <div class="review-head">
+              <span>👤 ${escapeHtml(r.name || 'زائر')}</span>
+              <span style="color:#f59e0b;">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+            </div>
+            ${r.comment ? `<div style="font-size:13.5px; margin:4px 0;">${escapeHtml(r.comment)}</div>` : ''}
+            <div style="font-size:11px; color:var(--muted);">${escapeHtml(r.date || '')}</div>
+          </div>
+        `).join('');
+      }
 
-    const read = document.createElement('button');
-    read.className = 'read-btn';
-    read.textContent = 'اقرأ الخبر';
-    read.onclick = () => openArticle(item);
+      allArticles.forEach(art => {
+        const st = fbStatsCache.articles[art.id];
+        if (st) {
+          art.views = Number(st.views || 0);
+          art.likes = Number(st.likes || 0);
+          const vEl = document.getElementById(`views_${art.id}`);
+          const lEl = document.getElementById(`likes_${art.id}`);
+          if (vEl) vEl.textContent = art.views;
+          if (lEl) lEl.textContent = art.likes;
+        }
+      });
+    }
 
-    const meta = document.createElement('div');
-    meta.className = 'meta';
+    setInterval(syncAllStatsFromFirebase, 15000);
 
-    const source = document.createElement('div');
-    source.textContent = item.source;
+    // 4. نظام تقييم الموقع
+    function selectStar(n) {
+      selectedStars = n;
+      document.querySelectorAll('#star-rating span').forEach((s, i) => {
+        s.classList.toggle('active', i < n);
+      });
+    }
 
-    const time = document.createElement('span');
-    time.className = 'time-ago';
-    time.dataset.ts = item.ts;
-    time.textContent = formatTime(item.ts);
+    async function submitSiteRating() {
+      if (!selectedStars) return alert('يرجى اختيار عدد النجوم أولاً (من 1 إلى 5)');
+      const user = JSON.parse(localStorage.getItem('ghaba_user') || 'null');
+      const nameInput = document.getElementById('reviewer-name').value.trim();
+      const commentInput = document.getElementById('reviewer-comment').value.trim();
+      const finalName = nameInput || (user && user.name) || 'زائر الغابة نيوز';
 
-    meta.append(source, time);
-    footer.append(read, meta);
-    body.append(badge, title, summary, actionsRow, footer);
-    card.append(image, body);
-    fragment.append(card);
-  });
-
-  grid.append(fragment);
-  syncRealViews(rows);
-}
-
-function renderTicker() {
-  const track = $('ticker-track');
-  track.replaceChildren();
-
-  const headlines = [...liveNews]
-    .filter(a => a.title && /[؀-ۿ]/.test(a.title))
-    .sort((a, b) => b.ts - a.ts)
-    .slice(0, 15);
-
-  if (!headlines.length) {
-    track.textContent = 'لا توجد عناوين متاحة';
-    track.style.animation = 'none';
-    return;
-  }
-
-  track.style.animation = '';
-
-  for (let copy = 0; copy < 2; copy++) {
-    const group = document.createElement('div');
-    group.className = 'ticker-group';
-    if (copy === 1) group.setAttribute('aria-hidden', 'true');
-
-    headlines.forEach(item => {
-      const link = document.createElement('a');
-      link.href = '#story-' + encodeURIComponent(item.id);
-      link.textContent = '🔴 ' + item.title;
-      link.onclick = event => {
-        event.preventDefault();
-        openArticle(item);
+      const payload = {
+        name: finalName,
+        stars: selectedStars,
+        comment: commentInput,
+        date: new Date().toLocaleString('ar-SY')
       };
-      group.append(link);
-    });
 
-    track.append(group);
-  }
-}
-
-async function loadNews(manual = false) {
-  if (newsLoading) return;
-  newsLoading = true;
-  const btn = $('refresh-btn');
-  if (manual && btn) {
-    btn.disabled = true;
-    btn.textContent = '⏳ جاري التحديث...';
-  }
-
-  try {
-    const rows = await getJson('news.json');
-    if (!Array.isArray(rows) || !rows.length) throw new Error('Empty news');
-
-    const normalized = uniqueNews(rows.map(normalize).filter(Boolean));
-    normalized.sort((a, b) => b.ts - a.ts);
-    liveNews = normalized;
-    storageSet('ghaba_cached_news', JSON.stringify(rows.slice(0, 150)));
-
-    if ($('archive').value === 'live') {
-      displayedNews = liveNews;
-      renderNews();
+      await fbPost('stats/ratings', payload);
+      await syncAllStatsFromFirebase();
+      document.getElementById('reviewer-comment').value = '';
+      document.getElementById('rating-msg').textContent = `✅ شكراً لك يا ${finalName}! تم نشر تقييمك (${selectedStars} نجوم) بنجاح.`;
     }
 
-    renderTicker();
+    function openStatsModal() {
+      syncAllStatsFromFirebase();
+      document.getElementById('stats-modal').style.display = 'block';
+    }
 
-    const now = new Date(Date.now() + 2 * 3600 * 1000);
-    const hh = String(now.getUTCHours()).padStart(2, '0');
-    const mm = String(now.getUTCMinutes()).padStart(2, '0');
-    $('status').textContent = `✅ آخر فحص للأخبار: ${hh}:${mm} بتوقيت دمشق`;
-  } catch (error) {
-    console.warn('News fetch fallback:', error);
-    if (!liveNews.length) {
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // 5. جلب الأخبار والأسعار والأرشيف (مع بديل GitHub Raw الفوري)
+    async function fetchJsonWithFallback(filename) {
       try {
-        const cached = JSON.parse(storageGet('ghaba_cached_news') || '[]');
-        if (cached.length) {
-          liveNews = uniqueNews(cached.map(normalize).filter(Boolean));
-          displayedNews = liveNews;
-          renderNews();
-          renderTicker();
-        }
-      } catch {}
-    }
-    if (liveNews.length) {
-      $('status').textContent = '✅ الأخبار محدّثة وجاهزة للقراءة';
-    } else {
-      $('status').textContent = '⏳ جاري جلب أحدث الأخبار...';
-    }
-  } finally {
-    newsLoading = false;
-    if (manual && btn) {
-      btn.textContent = '✅ تم التحديث';
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.textContent = '🔄 تحديث الأخبار';
-      }, 1500);
-    }
-  }
-}
-
-async function loadRates() {
-  try {
-    const data = await getJson('rates.json');
-    if (data.usd && data.usd !== 'غير متاح') $('usd').textContent = data.usd;
-    if (data.eur && data.eur !== 'غير متاح') $('eur').textContent = data.eur;
-    if (data.gold && data.gold !== 'غير متاح') $('gold').textContent = data.gold;
-  } catch (error) {
-    console.warn('Rates fallback:', error);
-  }
-}
-
-async function loadArchive() {
-  try {
-    const dates = await getJson('archive/index.json');
-    if (!Array.isArray(dates)) return;
-    const select = $('archive');
-    dates.forEach(date => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-      if (select.querySelector(`option[value="${date}"]`)) return;
-      const option = document.createElement('option');
-      option.value = date;
-      option.textContent = '📅 ' + date;
-      select.append(option);
-    });
-  } catch {}
-}
-
-$('archive').onchange = async function() {
-  const value = this.value;
-  const id = ++requestId;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  if (value === 'live') {
-    displayedNews = liveNews;
-    renderNews();
-    return;
-  }
-
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
-
-  try {
-    const rows = await getJson('archive/' + value + '.json');
-    if (id !== requestId) return;
-    if (!Array.isArray(rows)) throw new Error('Invalid archive');
-    displayedNews = uniqueNews(rows.map(normalize).filter(Boolean));
-    renderNews();
-  } catch {
-    alert('تعذر تحميل الأرشيف');
-  }
-};
-
-$('nav').addEventListener('click', event => {
-  const button = event.target.closest('button[data-cat]');
-  if (!button) return;
-
-  activeCategory = button.dataset.cat;
-  document.querySelectorAll('#nav button').forEach(btn => {
-    btn.classList.toggle('active', btn === button);
-  });
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  renderNews();
-});
-
-$('search').addEventListener('input', renderNews);
-
-async function counter(key, increment = false) {
-  try {
-    const endpoint = COUNTER + encodeURIComponent(key) + (increment ? '/up' : '') + '?_=' + Date.now();
-    const response = await fetch(endpoint, { cache: 'no-store' });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return Number.isFinite(Number(data.count)) ? Number(data.count) : null;
-  } catch {
-    return null;
-  }
-}
-
-async function loadVisits(forceRefresh = false) {
-  const sessionKey = 'ghab_session_counted';
-  const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
-  const shouldIncrement = !alreadyCounted && !forceRefresh;
-  const count = await counter('ghab_real_site_visits', shouldIncrement);
-  if (count !== null && count >= 0) {
-    if (shouldIncrement) sessionStorage.setItem(sessionKey, '1');
-    storageSet('ghab_last_real_visits', count);
-    $('visits').textContent = count.toLocaleString();
-  } else {
-    const saved = Number(storageGet('ghab_last_real_visits')) || 0;
-    $('visits').textContent = saved.toLocaleString();
-  }
-}
-
-function isForeignText(text) {
-  if (!text) return false;
-  const latin = (text.match(/[A-Za-z]/g) || []).length;
-  const arabic = (text.match(/[؀-ۿ]/g) || []).length;
-  return latin > 15 && latin > arabic;
-}
-
-async function openArticle(item) {
-  currentArticle = item;
-
-  const localNow = getRealViews(item.id) + 1;
-  storageSet('real_views_' + item.id, localNow);
-  const badgeEl = $('views-' + item.id);
-  if (badgeEl) badgeEl.textContent = `👁️ ${localNow.toLocaleString()}`;
-
-  $('modal-category').textContent = item.category + ' • ' + item.source;
-  $('modal-title').textContent = item.title;
-  const bodyText = item.content || item.summary || 'لا يتوفر نص إضافي لهذا الخبر. يمكنك زيارة المصدر الأصلي أدناه.';
-  $('modal-text').textContent = bodyText;
-
-  const trBtn = $('modal-translate');
-  if (isForeignText(item.title + ' ' + bodyText)) {
-    trBtn.hidden = false;
-    trBtn.textContent = '🌐 ترجمة المقال للعربية';
-    trBtn.disabled = false;
-    trBtn.onclick = async () => {
-      trBtn.disabled = true;
-      trBtn.textContent = '⏳ جاري الترجمة...';
+        const res = await fetch(`${filename}?t=${Date.now()}`);
+        if (res.ok) return await res.json();
+      } catch (e) {}
       try {
-        for (const el of [$('modal-title'), $('modal-text')]) {
-          const q = el.textContent.trim();
-          if (q) {
-            const url = 'https://translate.' + 'googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q);
-            const res = await fetch(url).then(r => r.json());
-            el.textContent = res[0].map(x => x[0]).join('');
-          }
-        }
-        trBtn.textContent = '✅ تمت الترجمة للعربية';
-      } catch {
-        trBtn.textContent = '⚠️ تعذرت الترجمة، حاول مجدداً';
-        trBtn.disabled = false;
+        const resRaw = await fetch(`${RAW_BASE}${filename}?t=${Date.now()}`);
+        if (resRaw.ok) return await resRaw.json();
+      } catch (e) {}
+      return null;
+    }
+
+    function slugify(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) - h) + str.charCodeAt(i);
+        h |= 0;
       }
-    };
-  } else {
-    trBtn.hidden = true;
-  }
-
-  const image = $('modal-image');
-  image.src = item.image;
-  image.onerror = () => { image.onerror = null; image.src = FALLBACK; };
-
-  const source = $('modal-source');
-  if (item.url) {
-    source.href = item.url;
-    source.hidden = false;
-  } else {
-    source.removeAttribute('href');
-    source.hidden = true;
-  }
-
-  const reactions = $('reactions');
-  reactions.replaceChildren();
-
-  [
-    ['like', '👍 أعجبني'],
-    ['important', '🔥 مهم'],
-    ['wow', '😮 مفاجئ']
-  ].forEach(([type, label]) => {
-    const button = document.createElement('button');
-    button.textContent = label;
-    const key = 'reaction_' + item.id;
-    if (storageGet(key) === type) button.classList.add('selected');
-
-    button.onclick = () => {
-      storageSet(key, type);
-      reactions.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
-      button.classList.add('selected');
-    };
-    reactions.append(button);
-  });
-
-  const share = document.createElement('button');
-  share.textContent = '🔗 نسخ رابط الخبر';
-  share.onclick = async () => {
-    const link = location.href.split('#')[0] + '#story-' + encodeURIComponent(item.id);
-    try {
-      await navigator.clipboard.writeText(link);
-      share.textContent = '✅ تم نسخ الرابط';
-    } catch {
-      prompt('انسخ الرابط:', link);
+      return 'art_' + Math.abs(h);
     }
-  };
-  reactions.append(share);
 
-  $('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-
-  const hash = '#story-' + encodeURIComponent(item.id);
-  if (location.hash !== hash) history.pushState(null, '', hash);
-
-  const updatedRemote = await counter('real_view_' + item.id, true);
-  if (updatedRemote !== null && updatedRemote >= 0) {
-    storageSet('real_views_' + item.id, updatedRemote);
-    const el = $('views-' + item.id);
-    if (el) el.textContent = `👁️ ${updatedRemote.toLocaleString()}`;
-  }
-}
-
-function closeArticle() {
-  $('modal').classList.remove('open');
-  document.body.style.overflow = '';
-  currentArticle = null;
-  if (location.hash.startsWith('#story-')) {
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-  syncRealViews();
-}
-
-$('close').onclick = closeArticle;
-$('modal').onclick = event => { if (event.target === $('modal')) closeArticle(); };
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeArticle(); });
-
-function restoreArticle() {
-  if (!location.hash.startsWith('#story-')) {
-    if (currentArticle) {
-      $('modal').classList.remove('open');
-      document.body.style.overflow = '';
-      currentArticle = null;
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-    return;
-  }
-  const id = decodeURIComponent(location.hash.slice(7));
-  const item = liveNews.find(article => article.id === id);
-  if (item && currentArticle?.id !== id) openArticle(item);
-}
-window.addEventListener('popstate', restoreArticle);
 
-function renderStars() {
-  const saved = Number(storageGet('ghaba_rating')) || 0;
-  const box = $('stars');
-  box.replaceChildren();
+    function isForeignText(text) {
+      if (!text) return false;
+      const arabicChars = (text.match(/[؀-ۿ]/g) || []).length;
+      const latinChars = (text.match(/[a-zA-Z]/g) || []).length;
+      return latinChars > arabicChars;
+    }
 
-  for (let i = 1; i <= 5; i++) {
-    const button = document.createElement('button');
-    button.textContent = '★';
-    if (i <= saved) button.classList.add('active');
+    async function loadRates() {
+      const rates = await fetchJsonWithFallback('rates.json');
+      if (!rates) return;
+      if (rates.usd) document.getElementById('rate-usd').textContent = rates.usd;
+      if (rates.eur) document.getElementById('rate-eur').textContent = rates.eur;
+      if (rates.gold21) document.getElementById('rate-gold').textContent = rates.gold21;
+    }
 
-    button.onclick = async () => {
-      const previous = Number(storageGet('ghaba_rating')) || 0;
-      storageSet('ghaba_rating', i);
-      renderStars();
-      if (!previous) await counter('star_votes_count', true);
-    };
-    box.append(button);
-  }
+    async function loadArchiveIndex() {
+      const idx = await fetchJsonWithFallback('archive/index.json');
+      const sel = document.getElementById('archive-select');
+      if (Array.isArray(idx)) {
+        idx.forEach(dateStr => {
+          const opt = document.createElement('option');
+          opt.value = dateStr;
+          opt.textContent = `أرشيف ${dateStr}`;
+          sel.appendChild(opt);
+        });
+      }
+    }
 
-  if (saved) {
-    $('rating-message').textContent = 'شكراً لتقييمك: ' + saved + ' من 5 نجوم ⭐';
-  }
-}
+    async function loadArchiveDate(val) {
+      if (val === 'today') return loadData(false);
+      const data = await fetchJsonWithFallback(`archive/${val}.json`);
+      if (Array.isArray(data)) processArticles(data);
+    }
 
-function updateRelativeTimes() {
-  document.querySelectorAll('.time-ago').forEach(element => {
-    element.textContent = formatTime(Number(element.dataset.ts));
-  });
-}
+    function sortSportsPriority(articles) {
+      const getPriority = (title) => {
+        const t = title.toLowerCase();
+        if (/كرة القدم|دوري|برشلونة|ريال مدريد|ليفربول|المنتخب|هدف|مباراة|كأس|football|soccer/.test(t)) return 1;
+        if (/فورمولا|formula 1|f1|فيرستابن|هاميلتون|فيراري/.test(t)) return 2;
+        if (/nba|كرة السلة|ليكرز|basketball/.test(t)) return 3;
+        if (/تنس|tennis|ألكاراز|ديوكوفيتش|ويمبلدون/.test(t)) return 4;
+        return 5;
+      };
+      return [...articles].sort((a, b) => {
+        const pa = getPriority(a.title);
+        const pb = getPriority(b.title);
+        if (pa !== pb) return pa - pb;
+        return new Date(b.pubDate || 0) - new Date(a.pubDate || 0);
+      });
+    }
 
-$('refresh-btn').onclick = async () => {
-  $('archive').value = 'live';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  await Promise.all([loadNews(true), loadRates(), loadArchive(), loadVisits(true), syncRealViews()]);
-};
+    function processArticles(rawList) {
+      allArticles = rawList.map(it => {
+        const id = slugify(it.link || it.title);
+        const st = fbStatsCache.articles[id] || { views: 0, likes: 0 };
+        return {
+          id,
+          title: it.title || '',
+          summary: it.summary || it.description || '',
+          fullText: it.full_text || it.summary || it.description || '',
+          image: it.image || 'https://via.placeholder.com/600x350/0b4f32/ffffff?text=Ghaba+News',
+          category: it.category || 'عام',
+          source: it.source || 'الغابة نيوز',
+          link: it.link || '#',
+          pubDate: it.pubDate || '',
+          views: Number(st.views || 0),
+          likes: Number(st.likes || 0)
+        };
+      });
 
-loadNews();
-loadRates();
-loadArchive();
-loadVisits();
-renderStars();
+      allArticles.sort((a, b) => new Date(b.pubDate || 0) - new Date(a.pubDate || 0));
+      renderCurrentView();
+      startTicker();
+    }
 
-setInterval(() => {
-  loadNews();
-  loadRates();
-}, 180000);
+    async function loadData(manual) {
+      loadRates();
+      const news = await fetchJsonWithFallback('news.json');
+      if (Array.isArray(news) && news.length) {
+        localStorage.setItem('ghaba_news_backup', JSON.stringify(news));
+        processArticles(news);
+      } else {
+        const backup = JSON.parse(localStorage.getItem('ghaba_news_backup') || '[]');
+        if (backup.length) processArticles(backup);
+      }
+      if (manual) syncAllStatsFromFirebase();
+    }
 
-setInterval(() => {
-  if (!document.hidden) {
-    loadVisits(true);
-    syncRealViews();
-  }
-}, 20000);
+    function renderCurrentView() {
+      let list = currentCat === 'الكل'
+        ? allArticles
+        : allArticles.filter(a => a.category === currentCat);
 
-setInterval(updateRelativeTimes, 30000);
+      if (currentCat === 'رياضة') list = sortSportsPriority(list);
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
-    loadNews();
-    loadRates();
-    loadVisits(true);
-    syncRealViews();
-  }
-});
-</script>
+      const q = document.getElementById('search-box').value.trim();
+      if (q) {
+        list = list.filter(a => a.title.includes(q) || a.summary.includes(q));
+      }
+      renderNewsGrid(list);
+    }
+
+    function renderNewsGrid(list) {
+      const grid = document.getElementById('news-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">لا توجد أخبار مطابقة حالياً...</div>';
+        return;
+      }
+      grid.innerHTML = list.map(item => {
+        const isLiked = localStorage.getItem(`liked_${item.id}`) ? 'liked' : '';
+        return `
+          <div class="card">
+            <img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.src='https://via.placeholder.com/600x350/0b4f32/ffffff?text=Ghaba+News'" />
+            <div class="card-body">
+              <div class="card-top-meta">
+                <span class="badge">${escapeHtml(item.category)}</span>
+                <div class="stats-inline">
+                  <span>👁️ <b id="views_${item.id}">${item.views}</b></span>
+                  <button class="card-like-btn ${isLiked}" onclick="toggleArticleLike('${item.id}', this)">
+                    ❤️ <span id="likes_${item.id}">${item.likes}</span>
+                  </button>
+                </div>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.summary)}</p>
+              <div class="card-footer">
+                <button class="read-btn" onclick="openArticleModal('${item.id}')">اقرأ الخبر كاملاً</button>
+                <div class="meta-col">
+                  <div>${escapeHtml(item.source)}</div>
+                  <div>${escapeHtml(item.pubDate)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('#nav-bar button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCurrentView();
+    }
+
+    function searchNews() {
+      renderCurrentView();
+    }
+
+    function startTicker() {
+      const el = document.getElementById('breaking-news');
+      if (!allArticles.length) return;
+      el.textContent = allArticles[0].title;
+      el.onclick = () => openArticleModal(allArticles[0].id);
+
+      if (window._tickerTimer) clearInterval(window._tickerTimer);
+      window._tickerTimer = setInterval(() => {
+        tickerIndex = (tickerIndex + 1) % Math.min(allArticles.length, 15);
+        const art = allArticles[tickerIndex];
+        el.textContent = art.title;
+        el.onclick = () => openArticleModal(art.id);
+      }, 4500);
+    }
+
+    // 6. فتح المقال وزيادة المشاهدة فوراً في Firebase
+    async function openArticleModal(id) {
+      const item = allArticles.find(a => a.id === id);
+      if (!item) return;
+      currentModalArticle = item;
+
+      item.views += 1;
+      const vEl = document.getElementById(`views_${id}`);
+      if (vEl) vEl.textContent = item.views;
+
+      const currentRemote = (await fbGet(`stats/articles/${id}/views`)) || 0;
+      const updatedViews = Math.max(item.views, Number(currentRemote) + 1);
+      item.views = updatedViews;
+      if (vEl) vEl.textContent = updatedViews;
+      await fbPut(`stats/articles/${id}/views`, updatedViews);
+
+      document.getElementById('modal-cat').textContent = `${item.category} • ${item.source} • 👁️ ${item.views} مشاهدة`;
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-desc').textContent = item.fullText;
+
+      const trBtn = document.getElementById('modal-translate-btn');
+      trBtn.style.display = isForeignText(item.fullText) ? 'inline-flex' : 'none';
+      trBtn.textContent = '🌐 ترجمة المقال للعربية';
+
+      const linkEl = document.getElementById('modal-link');
+      linkEl.href = item.link;
+      linkEl.textContent = `قراءة الخبر من المصدر الأصلي (${item.source}) ↗`;
+
+      document.getElementById('article-modal').style.display = 'block';
+    }
+
+    // 7. الإعجاب الفوري بالمقال وحفظه في Firebase
+    async function toggleArticleLike(id, btn) {
+      const item = allArticles.find(a => a.id === id);
+      if (!item) return;
+
+      const key = `liked_${id}`;
+      const alreadyLiked = localStorage.getItem(key);
+
+      if (alreadyLiked) {
+        localStorage.removeItem(key);
+        item.likes = Math.max(0, item.likes - 1);
+        btn.classList.remove('liked');
+      } else {
+        localStorage.setItem(key, '1');
+        item.likes += 1;
+        btn.classList.add('liked');
+      }
+
+      const lEl = document.getElementById(`likes_${id}`);
+      if (lEl) lEl.textContent = item.likes;
+
+      const remoteLikes = (await fbGet(`stats/articles/${id}/likes`)) || 0;
+      const nextLikes = alreadyLiked ? Math.max(0, Number(remoteLikes) - 1) : Number(remoteLikes) + 1;
+      item.likes = nextLikes;
+      if (lEl) lEl.textContent = nextLikes;
+      await fbPut(`stats/articles/${id}/likes`, nextLikes);
+    }
+
+    // 8. زر الترجمة الفورية عند الطلب
+    async function translateCurrentModal() {
+      if (!currentModalArticle) return;
+      const btn = document.getElementById('modal-translate-btn');
+      btn.textContent = '⏳ جاري الترجمة...';
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=${encodeURIComponent(currentModalArticle.fullText.slice(0, 3500))}`;
+        const data = await (await fetch(url)).json();
+        const translated = data[0].map(x => x[0]).join('');
+        document.getElementById('modal-desc').textContent = translated;
+        btn.style.display = 'none';
+      } catch (e) {
+        btn.textContent = '⚠️ تعذرت الترجمة، حاول مجدداً';
+      }
+    }
+
+    // تشغيل الموقع
+    (async function init() {
+      await registerVisitAndSyncStats();
+      await loadData(false);
+      await loadArchiveIndex();
+    })();
+  </script>
 </body>
 </html>
