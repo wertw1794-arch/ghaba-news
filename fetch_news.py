@@ -20,6 +20,10 @@ FEEDS = [
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml", "رياضة"),
     ("Sky Sports", "https://www.skysports.com/rss/12040", "رياضة"),
     ("ESPN", "https://www.espn.com/espn/rss/news", "رياضة"),
+    ("Formula 1", "https://www.formula1.com/en/latest/all.xml", "رياضة"),
+    ("Autosport F1", "https://www.autosport.com/rss/f1/news/", "رياضة"),
+    ("ESPN NBA", "https://www.espn.com/espn/rss/nba/news", "رياضة"),
+    ("ATP Tennis", "https://www.atptour.com/en/media/rss-feed/xml-feed", "رياضة"),
 
     ("تلفزيون سوريا", "https://www.syria.tv/rss", "أخبار سوريا"),
     ("عنب بلدي", "https://www.enabbaladi.net/feed", "أخبار سوريا"),
@@ -79,8 +83,10 @@ def update_rates():
                 rates.update(json.load(f))
         except Exception:
             pass
+
+    # المصدر الأساسي: البث العام لقناة الليرة اليوم
     try:
-        html = requests.get("https://t.me/s/sptoday", headers=HDR, timeout=8).text
+        html = requests.get("https://t.me/s/sptoday", headers=HDR, timeout=10).text
         msgs = BeautifulSoup(html, "html.parser").select(".tgme_widget_message_text")
         for m in reversed(msgs):
             t = m.get_text(" ", strip=True)
@@ -99,7 +105,19 @@ def update_rates():
                 rates["gold"] = f"{g.group(1)} ل.س"
                 break
     except Exception as e:
-        print(f"Rates fetch error: {e}")
+        print(f"Telegram rates error: {e}")
+
+    # مصدر احتياطي في حال تعذر تيليغرام
+    if rates["usd"] == "غير متاح":
+        try:
+            sp_html = requests.get("https://sp-today.com/en/currency/us_dollar/city/damascus", headers=HDR, timeout=10).text
+            sp_text = BeautifulSoup(sp_html, "html.parser").get_text(" ", strip=True)
+            m_usd = re.search(r"Buy\s*(\d[\d,]+)\s*Sell\s*(\d[\d,]+)", sp_text)
+            if m_usd:
+                rates["usd"] = f"شراء {m_usd.group(1)} | مبيع {m_usd.group(2)}"
+        except Exception:
+            pass
+
     rates["updated"] = datetime.now(timezone.utc).isoformat()
     with open("rates.json", "w", encoding="utf-8") as f:
         json.dump(rates, f, ensure_ascii=False, indent=2)
@@ -108,7 +126,7 @@ def translate_ar(text):
     if not text or not re.search(r"[A-Za-z]{4,}", text):
         return text
     try:
-        api = "https://translate." + "googleapis.com/translate_a/single"
+        api = "https://translate." + "googleapis.com" + "/translate_a/single"
         res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=5).json()
         return "".join(part[0] for part in res[0] if part[0])
     except Exception:
@@ -168,7 +186,6 @@ def grab_feed(item):
                 "category": rc,
                 "ts": ep
             })
-        print(f"OK {src}: {len(out)}")
     except Exception as e:
         print(f"Error {src}: {e}")
     return out
@@ -179,7 +196,7 @@ if __name__ == "__main__":
         batches = list(ex.map(grab_feed, FEEDS))
     mixed = [art for i in range(3) for b in batches if i < len(b) for art in [b[i]]]
     seen = set()
-    unique = [x for x in mixed if not (x["id"] in seen or seen.add(x["id"]))][:200]
+    unique = [x for x in mixed if not (x["id"] in seen or seen.add(x["id"]))][:220]
     print(f"Total unique articles: {len(unique)}")
 
     if len(unique) > 0:

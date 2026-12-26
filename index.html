@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الغابة نيوز | Ghaba News</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
 :root {
   --primary: #0b4f32;
   --accent: #10b981;
@@ -29,8 +31,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Tahoma, Arial, sans-serif;
-  line-height: 1.7;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  line-height: 1.75;
 }
 
 button, input, select { font: inherit; }
@@ -52,8 +54,8 @@ header {
   gap: 20px;
 }
 
-header h1 { margin: 0; font-size: 27px; }
-header p { margin: 5px 0; color: #d1fae5; font-size: 13px; }
+header h1 { margin: 0; font-size: 28px; font-weight: 800; }
+header p { margin: 5px 0; color: #d1fae5; font-size: 14px; }
 
 .header-tools {
   display: flex;
@@ -63,18 +65,21 @@ header p { margin: 5px 0; color: #d1fae5; font-size: 13px; }
 }
 
 .search-box {
-  padding: 10px 15px;
+  padding: 9px 16px;
   border: none;
-  border-radius: 20px;
+  border-radius: 22px;
   width: 220px;
+  font-size: 14px;
 }
 
 .dark-btn, .refresh-btn {
   padding: 9px 15px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: #ffffff25;
   color: white;
   border: 1px solid #ffffff55;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .rates {
@@ -101,10 +106,11 @@ nav {
 nav button {
   background: transparent;
   border: none;
-  padding: 8px 13px;
+  padding: 8px 14px;
   border-radius: 20px;
   color: var(--text);
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 14px;
 }
 
 nav button.active, nav button:hover {
@@ -113,11 +119,13 @@ nav button.active, nav button:hover {
 }
 
 nav select {
-  padding: 8px;
+  padding: 7px 12px;
   border-radius: 20px;
   background: var(--card);
   color: var(--text);
   border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .container {
@@ -138,8 +146,8 @@ nav select {
 .ticker-label {
   background: #dc2626;
   color: white;
-  padding: 12px;
-  font-weight: bold;
+  padding: 12px 14px;
+  font-weight: 800;
   white-space: nowrap;
   z-index: 2;
 }
@@ -169,7 +177,8 @@ nav select {
 .ticker-group a {
   color: var(--text);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 14px;
 }
 
 .ticker:hover .ticker-track { animation-play-state: paused; }
@@ -224,10 +233,10 @@ nav select {
   border-radius: 12px;
   padding: 3px 10px;
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-.card h3 { font-size: 17px; margin: 12px 0; }
+.card h3 { font-size: 17px; font-weight: 700; margin: 12px 0; line-height: 1.5; }
 .card p { color: var(--muted); font-size: 14px; flex: 1; }
 
 .card-footer {
@@ -246,6 +255,8 @@ nav select {
   border: none;
   border-radius: 8px;
   padding: 8px 14px;
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .meta {
@@ -254,7 +265,7 @@ nav select {
   text-align: left;
 }
 
-.time-ago { display: block; color: var(--accent); }
+.time-ago { display: block; color: var(--accent); font-weight: 600; }
 
 .like-btn {
   align-self: flex-start;
@@ -262,13 +273,15 @@ nav select {
   border-radius: 15px;
   background: var(--bg);
   color: var(--text);
-  padding: 4px 10px;
+  padding: 4px 12px;
+  font-size: 13px;
 }
 
 .like-btn.liked {
   background: #fee2e2;
   color: #dc2626;
 }
+
 .modal {
   display: none;
   position: fixed;
@@ -296,6 +309,7 @@ nav select {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-weight: 700;
 }
 
 .close-btn {
@@ -320,7 +334,7 @@ nav select {
   border: none;
   padding: 8px 16px;
   border-radius: 8px;
-  font-weight: bold;
+  font-weight: 700;
   margin: 10px 0;
   display: inline-block;
 }
@@ -328,12 +342,14 @@ nav select {
 .article-text {
   white-space: pre-line;
   line-height: 2;
+  font-size: 16px;
 }
 
 .source-link {
   display: block;
   margin: 20px 0;
   color: var(--accent);
+  font-weight: 700;
 }
 
 .reactions {
@@ -348,11 +364,13 @@ nav select {
   color: var(--text);
   padding: 8px 12px;
   border-radius: 20px;
+  font-size: 13px;
 }
 
 .reactions button.selected {
   background: #d1fae5;
   color: #065f46;
+  font-weight: 700;
 }
 
 footer {
@@ -397,9 +415,9 @@ footer {
 
       <div class="rates">
         <div id="clock">دمشق --:--:--</div>
-        <div>💵 الدولار: <b id="usd">غير متاح</b></div>
-        <div>💶 اليورو: <b id="eur">غير متاح</b></div>
-        <div>🪙 الذهب 21: <b id="gold">غير متاح</b></div>
+        <div>💵 الدولار: <b id="usd">جاري التحديث...</b></div>
+        <div>💶 اليورو: <b id="eur">جاري التحديث...</b></div>
+        <div>🪙 الذهب 21: <b id="gold">جاري التحديث...</b></div>
       </div>
     </div>
   </div>
@@ -457,6 +475,7 @@ footer {
   <p>👁️ زيارات الموقع: <span id="visits">غير متاح</span></p>
   <p>© 2026 الغابة نيوز | Ghaba News</p>
 </footer>
+
 <script>
 'use strict';
 
@@ -465,7 +484,7 @@ const $ = id => document.getElementById(id);
 const FALLBACK =
   'data:image/svg+xml,' +
   encodeURIComponent(
-    '<svg xmlns="http://w3.org" width="800" height="450">' +
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">' +
     '<rect width="800" height="450" fill="#0b4f32"/>' +
     '<text x="400" y="230" fill="white" text-anchor="middle" font-size="40">Ghaba News</text></svg>'
   );
@@ -512,16 +531,19 @@ function formatTime(ts) {
   return `منذ ${Math.floor(hours / 24)} يوم`;
 }
 
+// توقيت دمشق المضبوط بدقة عبر التوقيت العالمي UTC+3
+function getDamascusParts() {
+  const nowUtc = Date.now();
+  const damascusMs = nowUtc + (3 * 3600 * 1000);
+  const d = new Date(damascusMs);
+  const hh = String(d.getUTCHours()).padStart(2, '0');
+  const mm = String(d.getUTCMinutes()).padStart(2, '0');
+  const ss = String(d.getUTCSeconds()).padStart(2, '0');
+  return { full: `${hh}:${mm}:${ss}`, short: `${hh}:${mm}` };
+}
+
 function clock() {
-  $('clock').textContent =
-    'دمشق ' +
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Damascus',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    }).format(new Date());
+  $('clock').textContent = 'دمشق ' + getDamascusParts().full;
 }
 clock();
 setInterval(clock, 1000);
@@ -591,6 +613,38 @@ function categoryMatches(item) {
   return item.category === activeCategory;
 }
 
+// ترتيب قسم الرياضة حسب الأولوية: 1. كرة القدم، 2. فورمولا 1، 3. NBA، 4. تنس، 5. باقي الرياضات
+function sportPriority(item) {
+  const txt = (item.title + ' ' + item.summary).toLowerCase();
+  if (/كرة القدم|الدوري|دوري أبطال|ريال مدريد|برشلونة|ليفربول|مانشستر|أرسنال|تشيلسي|بايرن|يوفنتوس|ميلان|إنتر|باريس سان|الهلال|النصر|الاتحاد|الأهلي|الزمالك|منتخب|كأس العالم|فيفا|يويفا|هدف|مباراة|ملعب|ركلة جزاء|تسلل|football|soccer|premier league|la liga|champions league|fifa/.test(txt)) {
+    return 1;
+  }
+  if (/فورمولا|formula 1|formula one|f1|فيرستابن|هاميلتون|لوكلير|فيراري|ريد بول|مكلارين|جائزة كبرى|grand prix/.test(txt)) {
+    return 2;
+  }
+  if (/nba|إن بي إيه|ان بي ايه|كرة السلة|ليبرون|كوري|ليكرز|سيلتيكس|ووريورز|basketball/.test(txt)) {
+    return 3;
+  }
+  if (/تنس|كرة المضرب|ألكاراز|سينر|ديوكوفيتش|نادال|فيدرير|ويمبلدون|رولان غاروس|بطولة أستراليا|بطولة أمريكا|atp|wta|tennis/.test(txt)) {
+    return 4;
+  }
+  return 5;
+}
+
+function sortSports(list) {
+  const buckets = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  list.forEach(item => {
+    buckets[sportPriority(item)].push(item);
+  });
+  return [
+    ...scatterBySource(buckets[1]),
+    ...scatterBySource(buckets[2]),
+    ...scatterBySource(buckets[3]),
+    ...scatterBySource(buckets[4]),
+    ...scatterBySource(buckets[5])
+  ];
+}
+
 function scatterBySource(list) {
   const sorted = [...list].sort((a, b) => b.ts - a.ts);
   const bySrc = {};
@@ -625,7 +679,9 @@ function buildHomeMix(list) {
     if (map[cat]) map[cat].push(item);
     else (map['سياسة'] = map['سياسة'] || []).push(item);
   });
-  Object.keys(map).forEach(c => { map[c] = scatterBySource(map[c]); });
+  Object.keys(map).forEach(c => {
+    map[c] = c === 'رياضة' ? sortSports(map[c]) : scatterBySource(map[c]);
+  });
   const out = [];
   for (let i = 0; i < 30; i++) {
     for (const c of CAT_ORDER) {
@@ -634,6 +690,7 @@ function buildHomeMix(list) {
   }
   return out;
 }
+
 function renderNews() {
   const search = $('search').value.trim().toLowerCase();
   let rows = displayedNews
@@ -641,7 +698,13 @@ function renderNews() {
     .filter(item => !search || (item.title + ' ' + item.summary).toLowerCase().includes(search));
 
   if (!search) {
-    rows = activeCategory === 'الكل' ? buildHomeMix(rows) : scatterBySource(rows);
+    if (activeCategory === 'الكل') {
+      rows = buildHomeMix(rows);
+    } else if (activeCategory === 'رياضة') {
+      rows = sortSports(rows);
+    } else {
+      rows = scatterBySource(rows);
+    }
   } else {
     rows.sort((a, b) => b.ts - a.ts);
   }
@@ -730,7 +793,7 @@ function renderTicker() {
   track.replaceChildren();
 
   const headlines = [...liveNews]
-    .filter(a => a.title && /[\u0600-\u06FF]/.test(a.title))
+    .filter(a => a.title && /[؀-ۿ]/.test(a.title))
     .sort((a, b) => b.ts - a.ts)
     .slice(0, 15);
 
@@ -782,13 +845,7 @@ async function loadNews() {
     renderTicker();
 
     $('status').textContent =
-      '✅ آخر فحص للأخبار: ' +
-      new Intl.DateTimeFormat('ar', {
-        timeZone: 'Asia/Damascus',
-        hour: '2-digit',
-        minute: '2-digit'
-      }).format(new Date()) +
-      ' بتوقيت دمشق';
+      '✅ آخر فحص للأخبار: ' + getDamascusParts().short + ' بتوقيت دمشق';
   } catch (error) {
     console.error(error);
     $('status').textContent = '⚠️ تعذر تحميل الأخبار. تحقق من news.json';
@@ -800,12 +857,42 @@ async function loadNews() {
 async function loadRates() {
   try {
     const data = await getJson('rates.json');
-    $('usd').textContent = data.usd || 'غير متاح';
-    $('eur').textContent = data.eur || 'غير متاح';
-    $('gold').textContent = data.gold || 'غير متاح';
+    if (data.usd && data.usd !== 'غير متاح') $('usd').textContent = data.usd;
+    if (data.eur && data.eur !== 'غير متاح') $('eur').textContent = data.eur;
+    if (data.gold && data.gold !== 'غير متاح') $('gold').textContent = data.gold;
   } catch (error) {
     console.warn('Rates error', error);
   }
+
+  // جلب حي ومباشر من الليرة اليوم في حال عدم توفر تحديث حديث
+  try {
+    const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://t.me/s/sptoday');
+    const res = await fetch(proxyUrl, { cache: 'no-store' });
+    if (res.ok) {
+      const payload = await res.json();
+      const html = payload.contents || '';
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const msgs = Array.from(doc.querySelectorAll('.tgme_widget_message_text')).reverse();
+      for (const m of msgs) {
+        const t = m.textContent.replace(/\s+/g, ' ').trim();
+        if (t.includes('دمشق') && (t.includes('دولار') || t.includes('مبيع'))) {
+          const u = t.match(/دولار[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)/);
+          const e = t.match(/يورو[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)/);
+          if (u) $('usd').textContent = `شراء ${u[1]} | مبيع ${u[2]}`;
+          if (e) $('eur').textContent = `شراء ${e[1]} | مبيع ${e[2]}`;
+          break;
+        }
+      }
+      for (const m of msgs) {
+        const t = m.textContent.replace(/\s+/g, ' ').trim();
+        const g = t.match(/عيار\s*21[^\d]*(\d{1,3}(?:,\d{3})+)/);
+        if (g) {
+          $('gold').textContent = `${g[1]} ل.س`;
+          break;
+        }
+      }
+    }
+  } catch {}
 }
 
 async function loadArchive() {
@@ -898,7 +985,7 @@ async function openArticle(item) {
       for (const el of [$('modal-title'), $('modal-text')]) {
         const q = el.textContent.trim();
         if (q) {
-        const url ='https://translate.' + 'googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q);
+          const url = 'https://translate.' + 'googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q);
           const res = await fetch(url).then(r => r.json());
           el.textContent = res[0].map(x => x[0]).join('');
         }
