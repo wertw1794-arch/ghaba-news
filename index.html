@@ -153,6 +153,11 @@ header {
   transform: translateY(-1px);
 }
 
+.action-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .rates-bar {
   display: flex;
   align-items: center;
@@ -798,10 +803,16 @@ function scatterBySource(list) {
   return result;
 }
 
+// تثبيت أحدث 3 أخبار زمنياً في الصف الأول من الرئيسية، ثم التنويع بين الأقسام
 function buildHomeMix(list) {
+  const sortedAll = [...list].sort((a, b) => b.ts - a.ts);
+  const top3 = sortedAll.slice(0, 3);
+  const topIds = new Set(top3.map(x => x.id));
+  const rest = sortedAll.filter(x => !topIds.has(x.id));
+
   const map = {};
   CAT_ORDER.forEach(c => { map[c] = []; });
-  list.forEach(item => {
+  rest.forEach(item => {
     const cat = isSyria(item) && (item.category === 'سياسة' || item.category === 'أخبار سوريا')
       ? 'أخبار سوريا'
       : item.category;
@@ -811,7 +822,8 @@ function buildHomeMix(list) {
   Object.keys(map).forEach(c => {
     map[c] = c === 'رياضة' ? sortSportPriority(map[c]) : scatterBySource(map[c]);
   });
-  const out = [];
+
+  const out = [...top3];
   for (let i = 0; i < 30; i++) {
     for (const c of CAT_ORDER) {
       if (map[c] && map[c][i]) out.push(map[c][i]);
@@ -820,7 +832,6 @@ function buildHomeMix(list) {
   return out;
 }
 
-// مشاهدات حقيقية تبدأ من 0 وتُجلب وتُحدّث فعلياً من CounterAPI
 function getRealViews(id) {
   const saved = Number(storageGet('real_views_' + id));
   return Number.isFinite(saved) && saved > 0 ? saved : 0;
@@ -979,9 +990,14 @@ function renderTicker() {
   }
 }
 
-async function loadNews() {
+async function loadNews(manual = false) {
   if (newsLoading) return;
   newsLoading = true;
+  const btn = $('refresh-btn');
+  if (manual && btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري التحديث...';
+  }
 
   try {
     const rows = await getJson('news.json');
@@ -1023,6 +1039,13 @@ async function loadNews() {
     }
   } finally {
     newsLoading = false;
+    if (manual && btn) {
+      btn.textContent = '✅ تم التحديث';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = '🔄 تحديث الأخبار';
+      }, 1500);
+    }
   }
 }
 
@@ -1103,7 +1126,6 @@ async function counter(key, increment = false) {
   }
 }
 
-// زيارات حقيقية للموقع فقط دون أي أرقام افتراضية
 async function loadVisits() {
   const sessionKey = 'ghab_session_counted';
   const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
@@ -1284,9 +1306,11 @@ function updateRelativeTimes() {
   });
 }
 
-$('refresh-btn').onclick = () => {
-  loadNews();
-  loadRates();
+// تحديث فوري وتفاعلي للأخبار والأسعار والصفحة عند الضغط على زر تحديث الأخبار
+$('refresh-btn').onclick = async () => {
+  $('archive').value = 'live';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  await Promise.all([loadNews(true), loadRates(), loadArchive()]);
 };
 
 loadNews();

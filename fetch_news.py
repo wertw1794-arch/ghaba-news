@@ -51,12 +51,14 @@ FEEDS = [
     ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "اقتصاد"),
     ("Forbes", "https://www.forbes.com/business/feed/", "اقتصاد"),
 
-    ("الطبي", "https://altibbi.com/rss.xml", "طب وصحة"),
-    ("ويب طب", "https://www.webteb.com/rss", "طب وصحة"),
-    ("العربية صحة", "https://www.alarabiya.net/medicine-and-health/rss.xml", "طب وصحة"),
-    ("BBC صحة", "https://feeds.bbci.co.uk/news/health/rss.xml", "طب وصحة"),
-    ("Healthline", "https://www.healthline.com/rss/health-news", "طب وصحة"),
-    ("Medical News", "https://www.medicalnewstoday.com/rss", "طب وصحة"),
+    # مصادر طب وصحة سريعة ومباشرة ومضمونة
+    ("الجزيرة صحة", "https://www.aljazeera.net/aljazeerarss/3c66e3fb-a5e0-4790-91be-ddb05ec17198/4e9f594a-03af-4696-ab98-880c58cd6718", "طب وصحة"),
+    ("BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", "طب وصحة"),
+    ("Medical News Today", "https://www.medicalnewstoday.com/rss", "طب وصحة"),
+    ("ScienceDaily Health", "https://www.sciencedaily.com/rss/top/health.xml", "طب وصحة"),
+    ("WHO News", "https://www.who.int/rss-feeds/news-english.xml", "طب وصحة"),
+    ("NIH Health", "https://www.nih.gov/news-events/news-releases/feed.xml", "طب وصحة"),
+    ("CNN Health", "http://rss.cnn.com/rss/edition_health.rss", "طب وصحة"),
 
     ("التقنية بلا حدود", "https://www.unlimit-tech.com/feed/", "تكنولوجيا"),
     ("البوابة التقنية", "https://aitnews.com/feed/", "تكنولوجيا"),
@@ -98,7 +100,6 @@ def update_rates():
     eur_found = False
     gold_found = False
 
-    # 1. المصدر الأساسي: موقع syfatora.com
     try:
         r = requests.get("https://syfatora.com/currency", headers=HDR, timeout=10)
         if r.ok:
@@ -140,7 +141,6 @@ def update_rates():
     except Exception as e:
         print("syfatora gold error:", e)
 
-    # 2. مصادر احتياطية تلقائية مع تنسيق العملة الجديدة والقديمة معاً
     if not (usd_found and eur_found):
         try:
             sp = requests.get("https://sp-today.com/", headers=HDR, timeout=10)
@@ -235,13 +235,14 @@ def grab_feed(item):
     try:
         sep = "&" if "?" in url else "?"
         fresh_url = f"{url}{sep}_t={int(time.time())}"
-        resp = requests.get(fresh_url, headers=HDR, timeout=6)
+        resp = requests.get(fresh_url, headers=HDR, timeout=7)
         parsed = feedparser.parse(resp.content)
         if not parsed.entries:
             parsed = feedparser.parse(url)
         entries = list(parsed.entries)
         entries.sort(key=lambda r: calendar.timegm(r.get("published_parsed") or r.get("updated_parsed") or time.gmtime(0)), reverse=True)
-        for row in entries[:4]:
+        limit = 5 if cat == "طب وصحة" else 4
+        for row in entries[:limit]:
             t = row.get("title", "").strip()
             u = row.get("link", "").strip()
             if not t or not u:
@@ -274,7 +275,7 @@ if __name__ == "__main__":
     all_arts = [art for b in batches for art in b]
     all_arts.sort(key=lambda x: x["ts"], reverse=True)
     seen = set()
-    unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:220]
+    unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:250]
     print(f"Fetched {len(unique)} unique articles")
 
     if len(unique) > 0:
