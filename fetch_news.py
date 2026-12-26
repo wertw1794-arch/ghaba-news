@@ -101,7 +101,7 @@ def translate_ar(text):
     if not text or not re.search(r"[A-Za-z]{4,}", text):
         return text
     try:
-        api = "https://googleapis.com"
+                api = "https://translate." + "googleapis.com" + "/translate_a/single"
         res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=5).json()
         return "".join(part[0] for part in res[0] if part[0])
     except Exception:
