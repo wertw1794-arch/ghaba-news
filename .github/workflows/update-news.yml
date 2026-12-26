@@ -3,7 +3,6 @@ name: Update Ghaba News
 on:
   schedule:
     - cron: "*/15 * * * *"
-
   workflow_dispatch:
 
 permissions:
@@ -26,22 +25,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      
       - name: Install dependencies
         run: pip install feedparser requests beautifulsoup4
+
       - name: Update news
         run: python fetch_news.py
 
       - name: Commit updated news
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
 
-          git add news.json
+          git add news.json rates.json archive/
 
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update latest news"
+            git commit -m "Update latest news, rates and archive"
+            git pull --rebase origin main
             git push
           fi
