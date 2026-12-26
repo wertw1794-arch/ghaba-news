@@ -1273,7 +1273,45 @@ document.addEventListener('visibilitychange',() => {
   s.textContent = `.ticker-text { animation-duration: 85s !important; }`;
   document.head.appendChild(s);
 })();
- 
+ (function() {
+  // 1. تبطئة شريط العاجل لأقصى درجة مريحة للقراءة
+  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
+  if (mq) {
+    mq.setAttribute('scrollamount', '1');
+    mq.setAttribute('scrolldelay', '35');
+    mq.onmouseover = () => mq.stop();
+    mq.onmouseout = () => mq.start();
+  }
+  const st = document.createElement('style');
+  st.textContent = `.ticker-text { animation-duration: 140s !important; }`;
+  document.head.appendChild(st);
+
+  // 2. تعريب الشريط العاجل ومنع ظهور أي خبر غير مترجم فيه
+  function fillArabicTicker() {
+    const tk = document.getElementById('ghaba-marquee') || document.querySelector('marquee') || document.getElementById('breaking-news');
+    const list = (typeof articles !== 'undefined' && Array.isArray(articles)) ? articles : [];
+    const arOnly = list.filter(a => a && a.title && /[\u0600-\u06FF]/.test(a.title));
+    if (tk && arOnly.length) {
+      tk.innerHTML = arOnly.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
+    }
+  }
+  setTimeout(fillArabicTicker, 1200);
+  setInterval(fillArabicTicker, 30000);
+})();
+(function() {
+  const navBar = document.getElementById('nav-bar') || document.querySelector('nav');
+  if (navBar) {
+    navBar.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    navBar.addEventListener('change', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+
 </script>
 
 </body>
