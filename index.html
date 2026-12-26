@@ -1248,6 +1248,20 @@ document.addEventListener('visibilitychange',() => {
   st.textContent = `.ticker-text { animation-duration: 75s !important; }`;
   document.head.appendChild(st);
 })();
+(function() {
+  const h1 = document.querySelector('header h1');
+  if (h1 && !h1.dataset.logoFixed) {
+    h1.dataset.logoFixed = '1';
+    h1.innerHTML = '🌲🌳 ' + h1.textContent.replace(/[🌿🌲🌳🍃]/g, '').trim();
+  }
+  const fallback = 'https://placehold.co';
+  setInterval(() => {
+    document.querySelectorAll('.card img, #modal-img').forEach(img => {
+      if (!img.src || img.src.endsWith('placehold.co')) img.src = fallback;
+      img.onerror = () => { img.src = fallback; };
+    });
+  }, 1000);
+})();
  
 </script>
 
