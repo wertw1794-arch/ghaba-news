@@ -84,37 +84,102 @@ def update_rates():
         except Exception:
             pass
 
-    # سحب أسعار الصرف والذهب مباشرة من موقع syfatora.com/currency
+    got_usd, got_eur, got_gold = False, False, False
+
+    # 1. المصدر الأول: موقع الليرة اليوم (sp-today.com) - العملات
     try:
-        resp = requests.get("https://syfatora.com/currency", headers=HDR, timeout=12)
-        if resp.status_code == 200 and resp.text:
-            text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
-            # الدولار الأمريكي: 14,050 ل.س / 140.50 ل.س
-            m_usd = re.search(r"الدولار الأمريكي[^\d]*(\d{1,3}(?:,\d{3})+)\s*ل\.س\s*/\s*(\d+(?:\.\d+)?)\s*ل\.س", text)
+        r_sp = requests.get("https://sp-today.com/", headers=HDR, timeout=10)
+        if r_sp.status_code == 200 and r_sp.text:
+            sp_txt = BeautifulSoup(r_sp.text, "html.parser").get_text(" ", strip=True)
+            # تطابق: شراء 143.00 14,300 قديمة مبيع 145.00 14,500 قديمة
+            m_usd = re.search(r"شراء\s*(\d+(?:\.\d+)?)\s*(\d{1,3}(?:,\d{3})+)\s*قديمة\s*مبيع\s*(\d+(?:\.\d+)?)\s*(\d{1,3}(?:,\d{3})+)", sp_txt)
             if m_usd:
-                rates["usd"] = f"{m_usd.group(1)} ل.س ({m_usd.group(2)} جديدة)"
+                rates["usd"] = f"شراء {m_usd.group(1)} | مبيع {m_usd.group(3)} ل.س ({m_usd.group(4)} قديمة)"
+                got_usd = True
             else:
-                m_usd2 = re.search(r"1\s*USD\s*=\s*(\d{1,3}(?:,\d{3})+)\s*ل\.س", text)
-                if m_usd2:
-                    rates["usd"] = f"{m_usd2.group(1)} ل.س"
+                m_usd_simple = re.search(r"USD\s*دولار أمريكي\s*(\d+(?:\.\d+)?)\s*(\d+(?:\.\d+)?)", sp_txt)
+                if m_usd_simple:
+                    rates["usd"] = f"شراء {m_usd_simple.group(1)} | مبيع {m_usd_simple.group(2)} ل.س"
+                    got_usd = True
 
-            # اليورو: 14,930 ل.س / 149.30 ل.س
-            m_eur = re.search(r"اليورو[^\d]*(\d{1,3}(?:,\d{3})+)\s*ل\.س\s*/\s*(\d+(?:\.\d+)?)\s*ل\.س", text)
+            m_eur = re.search(r"EUR\s*يورو\s*(\d+(?:\.\d+)?)\s*(\d+(?:\.\d+)?)", sp_txt)
             if m_eur:
-                rates["eur"] = f"{m_eur.group(1)} ل.س ({m_eur.group(2)} جديدة)"
-
-            # الذهب عيار 21: 21K $104.00 14,400 14,700
-            m_gold = re.search(r"21K[^\d]*\$[\d.]+\s*(\d{1,3}(?:,\d{3})+)\s*(\d{1,3}(?:,\d{3})+)", text)
-            if m_gold:
-                rates["gold"] = f"شراء {m_gold.group(1)} | مبيع {m_gold.group(2)} ل.س"
-            else:
-                m_gold2 = re.search(r"عيار\s*21[^\d]*(\d{1,3}(?:,\d{3})+)", text)
-                if m_gold2:
-                    rates["gold"] = f"{m_gold2.group(1)} ل.س"
-            print("Syfatora rates updated:", rates)
+                rates["eur"] = f"شراء {m_eur.group(1)} | مبيع {m_eur.group(2)} ل.س"
+                got_eur = True
     except Exception as e:
-        print(f"Syfatora rates error: {e}")
+        print(f"sp-today currency error: {e}")
 
+    # 2. المصدر الأول للذهب: موقع الليرة اليوم (sp-today.com/gold) + النشرة الرسمية (pma.gov.sy/prices)
+    try:
+        r_gold = requests.get("https://sp-today.com/gold", headers=HDR, timeout=10)
+        if r_gold.status_code == 200 and r_gold.text:
+            g_txt = BeautifulSoup(r_gold.text, "html.parser").get_text(" ", strip=True)
+            # تطابق عيار 21: 21 21K ... 14,600.00 ... 14,900.00
+            m_g21 = re.search(r"21K[^\d]*\$[\d.]+\s*\$[\d.]+\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?)[^\d]+(\d{1,3}(?:,\d{3})+(?:\.\d+)?)", g_txt)
+            if m_g21:
+                buy_g = m_g21.group(1).replace(".00", "")
+                sell_g = m_g21.group(2).replace(".00", "")
+                rates["gold"] = f"شراء {buy_g} | مبيع {sell_g} ل.س"
+                got_gold = True
+    except Exception as e:
+        print(f"sp-today gold error: {e}")
+
+    if not got_gold:
+        try:
+            r_pma = requests.get("https://pma.gov.sy/prices", headers=HDR, timeout=10)
+            if r_pma.status_code == 200 and r_pma.text:
+                pma_txt = BeautifulSoup(r_pma.text, "html.parser").get_text(" ", strip=True)
+                m_pma = re.search(r"ذهب عيار 21\s*ليرة سورية\s*مبيع\s*(\d{1,3}(?:,\d{3})+)\s*شراء\s*(\d{1,3}(?:,\d{3})+)", pma_txt)
+                if m_pma:
+                    rates["gold"] = f"شراء {m_pma.group(2)} | مبيع {m_pma.group(1)} ل.س"
+                    got_gold = True
+        except Exception as e:
+            print(f"PMA gold error: {e}")
+
+    # 3. المصدر الثاني (تلفزيون سوريا syria.tv) في حال تعذر الليرة اليوم
+    if not (got_usd and got_eur):
+        try:
+            r_tv = requests.get("https://www.syria.tv/amp-exchange-rate", headers=HDR, timeout=10)
+            if r_tv.status_code == 200 and r_tv.text:
+                tv_txt = BeautifulSoup(r_tv.text, "html.parser").get_text(" ", strip=True)
+                if not got_usd:
+                    u_tv = re.search(r"دولار أمريكي\.\s*(\d+)\.\s*(\d+)", tv_txt)
+                    if u_tv:
+                        rates["usd"] = f"شراء {u_tv.group(2)} | مبيع {u_tv.group(1)} ل.س"
+                        got_usd = True
+                if not got_eur:
+                    e_tv = re.search(r"يورو\.\s*(\d+)\.\s*(\d+)", tv_txt)
+                    if e_tv:
+                        rates["eur"] = f"شراء {e_tv.group(2)} | مبيع {e_tv.group(1)} ل.س"
+                        got_eur = True
+        except Exception as e:
+            print(f"syria.tv rates error: {e}")
+
+    # 4. المصدر الثالث: موقع syfatora.com/currency
+    if not (got_usd and got_eur and got_gold):
+        try:
+            r_sy = requests.get("https://syfatora.com/currency", headers=HDR, timeout=10)
+            if r_sy.status_code == 200 and r_sy.text:
+                sy_txt = BeautifulSoup(r_sy.text, "html.parser").get_text(" ", strip=True)
+                if not got_usd:
+                    u_sy = re.search(r"الدولار الأمريكي[^\d]{0,40}(\d{1,3}(?:,\d{3})+)(?:\s*ل\.س)?(?:\s*/\s*(\d+(?:\.\d+)?))?", sy_txt)
+                    if u_sy:
+                        rates["usd"] = f"{u_sy.group(1)} ل.س" + (f" ({u_sy.group(2)} جديدة)" if u_sy.group(2) else "")
+                        got_usd = True
+                if not got_eur:
+                    e_sy = re.search(r"اليورو[^\d]{0,40}(\d{1,3}(?:,\d{3})+)(?:\s*ل\.س)?(?:\s*/\s*(\d+(?:\.\d+)?))?", sy_txt)
+                    if e_sy:
+                        rates["eur"] = f"{e_sy.group(1)} ل.س" + (f" ({e_sy.group(2)} جديدة)" if e_sy.group(2) else "")
+                        got_eur = True
+                if not got_gold:
+                    g_sy = re.search(r"21K[^\d]{0,40}\$[\d.]+\s*(\d{1,3}(?:,\d{3})+)\s*(\d{1,3}(?:,\d{3})+)", sy_txt)
+                    if g_sy:
+                        rates["gold"] = f"شراء {g_sy.group(1)} | مبيع {g_sy.group(2)} ل.س"
+                        got_gold = True
+        except Exception as e:
+            print(f"syfatora error: {e}")
+
+    print("Final updated rates:", rates)
     rates["updated"] = datetime.now(timezone.utc).isoformat()
     with open("rates.json", "w", encoding="utf-8") as f:
         json.dump(rates, f, ensure_ascii=False, indent=2)
@@ -124,7 +189,6 @@ def translate_ar(text):
         return text
     try:
         api = "https://translate." + "googleapis.com" + "/translate_a/single"
-        # تقسيم النصوص الطويلة إلى فقرات لضمان ترجمة المقال الكامل دون انقطاع
         chunks = [text[i:i+1400] for i in range(0, len(text), 1400)]
         out_parts = []
         for ch in chunks:
@@ -153,7 +217,6 @@ def get_img(entry):
     return ""
 
 def extract_full_text(row, url):
-    # 1. استخراج المحتوى الكامل المتاح داخل تغذية RSS أولاً
     raw_html = ""
     if row.get("content"):
         raw_html = " ".join(c.get("value", "") for c in row.content if c.get("value"))
@@ -165,7 +228,6 @@ def extract_full_text(row, url):
     if not rss_text:
         rss_text = soup.get_text(" ", strip=True)
 
-    # 2. إذا كان النص قصيراً، نحاول جلب فقرات المقال الكاملة من صفحة الخبر
     if len(rss_text) < 450 and url:
         try:
             page = requests.get(url, headers=HDR, timeout=5)

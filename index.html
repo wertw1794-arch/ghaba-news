@@ -508,6 +508,7 @@ const FALLBACK =
 
 const COUNTER_BASE = 'https://api.counterapi.dev/v1/ghabanews24/';
 const CAT_ORDER = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
+const REPO_RAW_BASE = 'https://raw.githubusercontent.com/wertw1794-arch/ghaba-news/main/';
 
 let liveNews = [];
 let displayedNews = [];
@@ -548,7 +549,6 @@ function formatTime(ts) {
   return `منذ ${Math.floor(hours / 24)} يوم`;
 }
 
-// توقيت دمشق (+2 عن توقيت غرينيتش UTC+2 حسب طلبك)
 function getDamascusParts() {
   const nowUtc = Date.now();
   const damascusMs = nowUtc + (2 * 3600 * 1000);
@@ -574,11 +574,27 @@ function setDark(enabled) {
 $('dark-btn').onclick = () => setDark(!document.body.classList.contains('dark'));
 if (storageGet('ghaba_dark') === '1') setDark(true);
 
+// جلب ذكي متعدد المسارات (المسار المحلي أولاً ثم مسار GitHub الخام مباشرة) لمنع أي انقطاع أثناء إعادة البناء
 async function getJson(file) {
-  const separator = file.includes('?') ? '&' : '?';
-  const response = await fetch(file + separator + 'v=' + Date.now(), { cache: 'no-store' });
-  if (!response.ok) throw new Error('HTTP ' + response.status);
-  return response.json();
+  const sep = file.includes('?') ? '&' : '?';
+  const tsQuery = sep + 'v=' + Date.now();
+  const sources = [file + tsQuery, REPO_RAW_BASE + file + tsQuery];
+
+  for (const url of sources) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+      clearTimeout(timer);
+      if (response.ok) {
+        const data = await response.json();
+        if (data && (Array.isArray(data) ? data.length > 0 : Object.keys(data).length > 0)) {
+          return data;
+        }
+      }
+    } catch {}
+  }
+  throw new Error('Failed to fetch ' + file);
 }
 
 function normalize(item) {
@@ -710,7 +726,6 @@ function buildHomeMix(list) {
   return out;
 }
 
-// نظام عداد الزيارات والمشاهدات مع احتياطي محلي مضمون في حال حظر الإضافات للعداد الخارجي
 async function counter(key, increment = false) {
   const localKey = 'ghaba_cnt_' + key;
   let localVal = Number(storageGet(localKey)) || 0;
@@ -815,7 +830,6 @@ function renderNews() {
     const cachedViews = Number(storageGet('ghaba_cnt_view_' + item.id)) || 0;
     viewsBadge.textContent = '👁️ ' + cachedViews.toLocaleString('en-US');
 
-    // جلب عدد المشاهدات الحقيقي لكل مقال بهدوء
     counter('view_' + item.id, false).then(v => {
       if (v > 0) viewsBadge.textContent = '👁️ ' + v.toLocaleString('en-US');
     });
@@ -894,11 +908,14 @@ async function loadNews() {
 
   try {
     const rows = await getJson('news.json');
-    if (!Array.isArray(rows)) throw new Error('صيغة ملف الأخبار غير صحيحة');
+    if (!Array.isArray(rows) || !rows.length) throw new Error('ملف الأخبار فارغ');
 
     const normalized = uniqueNews(rows.map(normalize).filter(Boolean));
     normalized.sort((a, b) => b.ts - a.ts);
     liveNews = normalized;
+
+    // حفظ نسخة احتياطية في ذاكرة المتصفح لكي لا يختفي المحتوى أبداً
+    try { storageSet('ghaba_backup_news', JSON.stringify(rows.slice(0, 100))); } catch {}
 
     if ($('archive').value === 'live') {
       displayedNews = liveNews;
@@ -908,10 +925,28 @@ async function loadNews() {
     renderTicker();
 
     $('status').textContent =
-      '✅ آخر فحص للأخبار: ' + getDamascusParts().short + ' بتوقيت دمشق';
+      '✅ آخر تحديث للأخبار: ' + getDamascusParts().short + ' بتوقيت دمشق';
   } catch (error) {
-    console.error(error);
-    $('status').textContent = '⚠️ تعذر تحميل الأخبار. تحقق من news.json';
+    console.warn('Primary fetch failed, checking backup:', error);
+    // إذا فشل الجلب اللحظي وكانت الأخبار معروضة بالفعل، لا تمسحها ولا تزعج الزائر بخطأ
+    if (liveNews.length > 0) {
+      $('status').textContent =
+        '✅ الأخبار محدّثة (' + getDamascusParts().short + ' بتوقيت دمشق)';
+    } else {
+      const cached = storageGet('ghaba_backup_news');
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          liveNews = uniqueNews(parsed.map(normalize).filter(Boolean));
+          displayedNews = liveNews;
+          renderNews();
+          renderTicker();
+          $('status').textContent = '✅ تم تحميل الأخبار المحفوظة';
+        } catch {}
+      } else {
+        $('status').textContent = '⏳ جاري مزامنة أحدث الأخبار...';
+      }
+    }
   } finally {
     newsLoading = false;
   }
@@ -920,11 +955,25 @@ async function loadNews() {
 async function loadRates() {
   try {
     const data = await getJson('rates.json');
-    if (data.usd && data.usd !== 'غير متاح') $('usd').textContent = data.usd;
-    if (data.eur && data.eur !== 'غير متاح') $('eur').textContent = data.eur;
-    if (data.gold && data.gold !== 'غير متاح') $('gold').textContent = data.gold;
-  } catch (error) {
-    console.warn('Rates error', error);
+    if (data.usd && data.usd !== 'غير متاح') {
+      $('usd').textContent = data.usd;
+      storageSet('ghaba_last_usd', data.usd);
+    }
+    if (data.eur && data.eur !== 'غير متاح') {
+      $('eur').textContent = data.eur;
+      storageSet('ghaba_last_eur', data.eur);
+    }
+    if (data.gold && data.gold !== 'غير متاح') {
+      $('gold').textContent = data.gold;
+      storageSet('ghaba_last_gold', data.gold);
+    }
+  } catch {
+    const u = storageGet('ghaba_last_usd');
+    const e = storageGet('ghaba_last_eur');
+    const g = storageGet('ghaba_last_gold');
+    if (u) $('usd').textContent = u;
+    if (e) $('eur').textContent = e;
+    if (g) $('gold').textContent = g;
   }
 }
 
@@ -935,6 +984,7 @@ async function loadArchive() {
     const select = $('archive');
     dates.forEach(date => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      if (select.querySelector(`option[value="${date}"]`)) return;
       const option = document.createElement('option');
       option.value = date;
       option.textContent = '📅 ' + date;
@@ -984,7 +1034,6 @@ $('nav').addEventListener('click', event => {
 
 $('search').addEventListener('input', renderNews);
 
-// التحقق مما إذا كان النص بلغة أجنبية (يحتوي حروفاً لاتينية أكثر من العربية)
 function isForeignText(text) {
   const latin = (text.match(/[A-Za-z]/g) || []).length;
   const arabic = (text.match(/[؀-ۿ]/g) || []).length;
@@ -1002,7 +1051,6 @@ async function openArticle(item) {
   $('modal-title').textContent = item.title;
   $('modal-text').textContent = fullText;
 
-  // إظهار زر الترجمة فقط إذا كان المقال بلغة أجنبية وإخفاؤه إذا كان مترجماً للعربية
   const trBtn = $('modal-translate');
   if (isForeignText(item.title + ' ' + fullText)) {
     trBtn.style.display = 'inline-block';
@@ -1084,7 +1132,6 @@ async function openArticle(item) {
   const hash = '#story-' + encodeURIComponent(item.id);
   if (location.hash !== hash) history.pushState(null, '', hash);
 
-  // زيادة عداد مشاهدات المقال وتحديث الرقم الظاهر على البطاقة فوراً
   const newViews = await counter('view_' + item.id, true);
   const badge = $('views-' + item.id);
   if (badge && newViews > 0) {
@@ -1161,10 +1208,11 @@ loadArchive();
 loadVisits();
 renderStars();
 
+// فحص هادئ كل 3 دقائق بدل كل دقيقة لتفادي التداخل مع نشر GitHub Pages
 setInterval(() => {
   loadNews();
   loadRates();
-}, 60000);
+}, 180000);
 
 setInterval(updateRelativeTimes, 30000);
 
