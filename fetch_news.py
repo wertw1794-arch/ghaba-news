@@ -163,8 +163,8 @@ if __name__ == "__main__":
         def tr_row(x):
             x["title"] = translate_ar(x["title"])
             x["summary"] = translate_ar(x["summary"])
-     if not x["image"]:
-            x["image"] = "https://placehold.co" + "/800x450/0b4f32/ffffff?text=" + requests.utils.quote(x["category"])
+            if not x["image"]:
+                x["image"] = "https://placehold.co" + "/800x450/0b4f32/ffffff?text=" + requests.utils.quote(x["category"])
             return x
 
         unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=30).map(tr_row, unique))
