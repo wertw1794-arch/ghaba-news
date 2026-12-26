@@ -1363,6 +1363,63 @@ document.addEventListener('visibilitychange',() => {
     });
   }
 })();
+(function() {
+  function mixHome(list) {
+    const map = {};
+    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
+    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
+    const out = [];
+    for (let i = 0; i < 25; i++) {
+      for (const c of cats) {
+        if (map[c] && map[c][i]) out.push(map[c][i]);
+      }
+    }
+    return out;
+  }
+
+  function applyFixes(data) {
+    window.articles = data;
+    const arList = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
+    const tk = document.querySelector('.ticker') || document.querySelector('.tk');
+    if (tk && arList.length) {
+      tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
+      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
+        ${arList.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
+      </marquee>`;
+    }
+    const active = document.querySelector('nav button.active');
+    const isHome = !active || active.textContent.trim() === 'الرئيسية' || active.textContent.trim() === 'الكل';
+    if (isHome && typeof drawCards === 'function') {
+      drawCards(mixHome(data));
+    }
+  }
+
+  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(d => {
+    if (Array.isArray(d) && d.length) applyFixes(d);
+  }).catch(() => {});
+
+  fetch('rates.json?v=' + Date.now()).then(r => r.json()).then(r => {
+    const u = document.getElementById('usd-rate') || document.getElementById('u');
+    const e = document.getElementById('eur-rate') || document.getElementById('e');
+    const g = document.getElementById('gold-rate') || document.getElementById('g');
+    if (u && r.usd) u.textContent = r.usd;
+    if (e && r.eur) e.textContent = r.eur;
+    if (g && r.gold) g.textContent = r.gold;
+  }).catch(() => {});
+
+  const nav = document.querySelector('nav');
+  if (nav) {
+    nav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const t = e.target.textContent.trim();
+        if ((t === 'الرئيسية' || t === 'الكل') && window.articles && typeof drawCards === 'function') {
+          setTimeout(() => drawCards(mixHome(window.articles)), 60);
+        }
+      }
+    });
+  }
+})();
 
 </script>
 
