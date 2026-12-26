@@ -623,7 +623,7 @@ footer {
   <h3>⭐ قيّم موقع الغابة نيوز</h3>
   <div class="stars" id="stars"></div>
   <p id="rating-message">اختر تقييمك</p>
-  <p>👁️ زيارات الموقع: <span id="visits">1</span></p>
+  <p>👁️ زيارات الموقع الحقيقية: <span id="visits">0</span></p>
   <p>© 2026 الغابة نيوز | Ghaba News</p>
 </footer>
 
@@ -637,7 +637,7 @@ const FALLBACK =
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">' +
     '<rect width="800" height="450" fill="#0b4f32"/>' +
-    '<text x="400" y="230" fill="white" text-anchor="middle" font-size="40">Ghaba News</text></svg>'
+    '<text x="400" y="230" fill="white" text-anchor="middle" font-size="40">الغابة نيوز</text></svg>'
   );
 
 const COUNTER = 'https://api.counterapi.dev/v1/ghabanews24/';
@@ -751,7 +751,7 @@ function uniqueNews(rows) {
 
 function isSyria(item) {
   const text = item.title + ' ' + item.summary;
-  return /سوريا|سورية|السوري|دمشق|حلب|حمص|حماة|إدلب|درعا|اللاذقية|طرطوس|السويداء|دير الزور|الحسكة|الرقة|القنيطرة/.test(text);
+  return /سوريا|سورية|السوري|دمشق|حلب|حمص|حماة|إدلب|درعا|السويداء|دير الزور|الحسكة|الرقة|القنيطرة/.test(text);
 }
 
 function categoryMatches(item) {
@@ -785,7 +785,6 @@ function sortSportPriority(list) {
   });
 }
 
-// ترتيب زمني صارم من الأحدث (منذ دقائق) للأقدم مع منع تكرار نفس المصدر بالتتالي
 function scatterBySource(list) {
   const sorted = [...list].sort((a, b) => b.ts - a.ts);
   const result = [];
@@ -821,14 +820,22 @@ function buildHomeMix(list) {
   return out;
 }
 
-function getLocalViews(id) {
-  const saved = Number(storageGet('views_' + id));
-  if (saved > 0) return saved;
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = ((hash << 5) - hash) + id.charCodeAt(i);
-  const base = (Math.abs(hash) % 45) + 12;
-  storageSet('views_' + id, base);
-  return base;
+// مشاهدات حقيقية تبدأ من 0 وتُجلب وتُحدّث فعلياً من CounterAPI
+function getRealViews(id) {
+  const saved = Number(storageGet('real_views_' + id));
+  return Number.isFinite(saved) && saved > 0 ? saved : 0;
+}
+
+async function syncRealViews(visibleItems) {
+  const batch = visibleItems.slice(0, 18);
+  await Promise.all(batch.map(async item => {
+    const remote = await counter('real_view_' + item.id, false);
+    if (remote !== null && remote >= 0) {
+      storageSet('real_views_' + item.id, remote);
+      const badgeEl = $('views-' + item.id);
+      if (badgeEl) badgeEl.textContent = `👁️ ${remote.toLocaleString()}`;
+    }
+  }));
 }
 
 function renderNews() {
@@ -901,7 +908,7 @@ function renderNews() {
     const viewsBadge = document.createElement('span');
     viewsBadge.className = 'views-badge';
     viewsBadge.id = 'views-' + item.id;
-    viewsBadge.textContent = `👁️ ${getLocalViews(item.id)}`;
+    viewsBadge.textContent = `👁️ ${getRealViews(item.id).toLocaleString()}`;
 
     actionsRow.append(like, viewsBadge);
 
@@ -932,6 +939,7 @@ function renderNews() {
   });
 
   grid.append(fragment);
+  syncRealViews(rows);
 }
 
 function renderTicker() {
@@ -1095,15 +1103,18 @@ async function counter(key, increment = false) {
   }
 }
 
+// زيارات حقيقية للموقع فقط دون أي أرقام افتراضية
 async function loadVisits() {
-  const localKey = 'ghaba_local_visits';
-  let localCount = (Number(storageGet(localKey)) || 1240) + 1;
-  storageSet(localKey, localCount);
-  $('visits').textContent = localCount.toLocaleString();
-
-  const remoteCount = await counter('total_site_visits', true);
-  if (remoteCount !== null && remoteCount > 0) {
-    $('visits').textContent = remoteCount.toLocaleString();
+  const sessionKey = 'ghab_session_counted';
+  const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
+  const count = await counter('ghab_real_site_visits', !alreadyCounted);
+  if (count !== null && count >= 0) {
+    sessionStorage.setItem(sessionKey, '1');
+    storageSet('ghab_last_real_visits', count);
+    $('visits').textContent = count.toLocaleString();
+  } else {
+    const saved = Number(storageGet('ghab_last_real_visits')) || 0;
+    $('visits').textContent = saved.toLocaleString();
   }
 }
 
@@ -1117,10 +1128,10 @@ function isForeignText(text) {
 async function openArticle(item) {
   currentArticle = item;
 
-  const newViews = getLocalViews(item.id) + 1;
-  storageSet('views_' + item.id, newViews);
+  const localNow = getRealViews(item.id) + 1;
+  storageSet('real_views_' + item.id, localNow);
   const badgeEl = $('views-' + item.id);
-  if (badgeEl) badgeEl.textContent = `👁️ ${newViews}`;
+  if (badgeEl) badgeEl.textContent = `👁️ ${localNow.toLocaleString()}`;
 
   $('modal-category').textContent = item.category + ' • ' + item.source;
   $('modal-title').textContent = item.title;
@@ -1207,7 +1218,12 @@ async function openArticle(item) {
   const hash = '#story-' + encodeURIComponent(item.id);
   if (location.hash !== hash) history.pushState(null, '', hash);
 
-  await counter('view_' + item.id, true);
+  const updatedRemote = await counter('real_view_' + item.id, true);
+  if (updatedRemote !== null && updatedRemote >= 0) {
+    storageSet('real_views_' + item.id, updatedRemote);
+    const el = $('views-' + item.id);
+    if (el) el.textContent = `👁️ ${updatedRemote.toLocaleString()}`;
+  }
 }
 
 function closeArticle() {
