@@ -1506,6 +1506,94 @@ document.addEventListener('visibilitychange',() => {
 })();
 
 </script>
+<script>
+(function() {
+  function scatter(list) {
+    const bySrc = {};
+    list.forEach(a => { const s = a.source || 'عام'; (bySrc[s] = bySrc[s] || []).push(a); });
+    const srcs = Object.keys(bySrc).sort(() => Math.random() - 0.5);
+    const out = [];
+    for (let i = 0; i < 30; i++) {
+      for (const s of srcs) if (bySrc[s][i]) out.push(bySrc[s][i]);
+    }
+    return out;
+  }
+
+  function homeMix(list) {
+    const map = {};
+    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
+    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
+    cats.forEach(c => { if (map[c]) map[c] = scatter(map[c]); });
+    const out = [];
+    for (let i = 0; i < 25; i++) {
+      for (const c of cats) if (map[c] && map[c][i]) out.push(map[c][i]);
+    }
+    return out;
+  }
+
+  function startGhaba() {
+    document.querySelectorAll('*').forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes('تعذر تحميل الأخبار')) el.remove();
+    });
+
+    fetch('news.json?t=' + Date.now()).then(r => r.json()).then(data => {
+      if (!Array.isArray(data) || !data.length) return;
+      window.articles = data;
+
+      const ar = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
+      const tk = document.querySelector('.ticker') || document.querySelector('.tk');
+      if (tk && ar.length) {
+        tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
+        <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
+          ${ar.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
+        </marquee>`;
+      }
+
+      if (typeof drawCards === 'function') drawCards(homeMix(data));
+    }).catch(() => {});
+
+    const nav = document.querySelector('nav');
+    if (nav) {
+      nav.addEventListener('click', e => {
+        if (e.target.tagName === 'BUTTON' && window.articles && typeof drawCards === 'function') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          const c = e.target.textContent.trim();
+          setTimeout(() => {
+            drawCards((c === 'الرئيسية' || c === 'الكل') ? homeMix(window.articles) : scatter(window.articles.filter(x => x.category === c)));
+          }, 50);
+        }
+      });
+    }
+
+    // زر ترجمة المقالات الأجنبية داخل نافذة القراءة
+    setInterval(() => {
+      const mTitle = document.getElementById('modal-title') || document.getElementById('mt');
+      const mBody = document.getElementById('modal-body') || document.getElementById('mdsc');
+      if (mTitle && mBody && !document.getElementById('ghaba-tr-btn')) {
+        const btn = document.createElement('button');
+        btn.id = 'ghaba-tr-btn';
+        btn.textContent = '🌐 ترجمة المقال للعربية';
+        btn.style.cssText = 'background:#0b4f32;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;margin:10px 0;cursor:pointer;display:block;';
+        btn.onclick = async () => {
+          btn.textContent = 'جاري الترجمة...';
+          for (const el of [mTitle, mBody]) {
+            const q = el.textContent.trim();
+            if (q) {
+              const res = await fetch('https://googleapis.com' + encodeURIComponent(q)).then(r => r.json());
+              el.textContent = res[0].map(x => x[0]).join('');
+            }
+          }
+          btn.textContent = '✅ تمت الترجمة للعربية';
+        };
+        mTitle.parentNode.insertBefore(btn, mTitle.nextSibling);
+      }
+    }, 500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startGhaba);
+  else startGhaba();
+})();
+</script>
 
 </body>
 </html>
