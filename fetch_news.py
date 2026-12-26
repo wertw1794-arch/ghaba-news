@@ -51,7 +51,6 @@ FEEDS = [
     ("BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "اقتصاد"),
     ("Forbes", "https://www.forbes.com/business/feed/", "اقتصاد"),
 
-    # مصادر طب وصحة سريعة ومباشرة ومضمونة
     ("الجزيرة صحة", "https://www.aljazeera.net/aljazeerarss/3c66e3fb-a5e0-4790-91be-ddb05ec17198/4e9f594a-03af-4696-ab98-880c58cd6718", "طب وصحة"),
     ("BBC Health", "https://feeds.bbci.co.uk/news/health/rss.xml", "طب وصحة"),
     ("Medical News Today", "https://www.medicalnewstoday.com/rss", "طب وصحة"),
@@ -191,8 +190,12 @@ def translate_ar(text):
         return text
     try:
         api = "https://translate." + "googleapis.com/translate_a/single"
-        res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text[:1800]}, timeout=6).json()
-        return "".join(part[0] for part in res[0] if part[0])
+        chunks = [text[i:i+1500] for i in range(0, min(len(text), 4500), 1500)]
+        out_parts = []
+        for ch in chunks:
+            res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": ch}, timeout=6).json()
+            out_parts.append("".join(part[0] for part in res[0] if part[0]))
+        return "".join(out_parts)
     except Exception:
         return text
 
@@ -213,6 +216,32 @@ def get_img(entry):
     if im and im.get("src", "").startswith("http"):
         return im["src"]
     return ""
+
+def fetch_article_page(url, fallback_text):
+    if len(fallback_text) >= 600 or not url:
+        return fallback_text
+    try:
+        r = requests.get(url, headers=HDR, timeout=5)
+        if not r.ok:
+            return fallback_text
+        soup = BeautifulSoup(r.text, "html.parser")
+        for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form", "iframe"]):
+            tag.decompose()
+        container = soup.find("article") or soup.find("main") or soup.body
+        if not container:
+            return fallback_text
+        paras = []
+        for p in container.find_all("p"):
+            txt = p.get_text(" ", strip=True)
+            if len(txt) > 45 and not re.search(r"(اشترك|تابعنا|حقوق النشر|جميع الحقوق|اقرأ أيضاً|مواضيع ذات صلة|cookies|privacy policy|subscribe)", txt, re.I):
+                paras.append(txt)
+        sep = chr(10) + chr(10)
+        scraped = sep.join(paras[:15]).strip()
+        if len(scraped) > len(fallback_text):
+            return scraped[:4000]
+    except Exception:
+        pass
+    return fallback_text
 
 def extract_full_text(row):
     parts = []
@@ -247,8 +276,8 @@ def grab_feed(item):
             u = row.get("link", "").strip()
             if not t or not u:
                 continue
-            full_content = extract_full_text(row)
-            short_summary = full_content.replace(chr(10), " ")[:220]
+            rss_text = extract_full_text(row)
+            short_summary = rss_text.replace(chr(10), " ")[:220]
             st = row.get("published_parsed") or row.get("updated_parsed")
             ep = int(calendar.timegm(st)) if st else int(time.time())
             rc = cat
@@ -258,7 +287,7 @@ def grab_feed(item):
                 "id": hashlib.md5(u.encode()).hexdigest()[:12],
                 "title": t,
                 "summary": short_summary,
-                "content": full_content,
+                "content": rss_text,
                 "url": u,
                 "image": get_img(row),
                 "source": src,
@@ -279,13 +308,14 @@ if __name__ == "__main__":
     print(f"Fetched {len(unique)} unique articles")
 
     if len(unique) > 0:
-        def tr_row(x):
+        def enrich_and_tr(x):
+            x["content"] = fetch_article_page(x["url"], x["content"])
             x["title"] = translate_ar(x["title"])
             x["summary"] = translate_ar(x["summary"])
             x["content"] = translate_ar(x["content"])
             return x
 
-        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=30).map(tr_row, unique))
+        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=35).map(enrich_and_tr, unique))
         os.makedirs("archive", exist_ok=True)
         day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

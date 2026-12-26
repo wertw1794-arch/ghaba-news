@@ -647,7 +647,6 @@ const FALLBACK =
 
 const COUNTER = 'https://api.counterapi.dev/v1/ghabanews24/';
 const RAW_BASE = 'https://raw.githubusercontent.com/wertw1794-arch/ghaba-news/main/';
-const CAT_ORDER = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
 
 let liveNews = [];
 let displayedNews = [];
@@ -790,46 +789,9 @@ function sortSportPriority(list) {
   });
 }
 
-function scatterBySource(list) {
-  const sorted = [...list].sort((a, b) => b.ts - a.ts);
-  const result = [];
-  const pool = [...sorted];
-  while (pool.length) {
-    const lastSrc = result.length ? result[result.length - 1].source : null;
-    let pickIdx = pool.findIndex(item => item.source !== lastSrc);
-    if (pickIdx === -1) pickIdx = 0;
-    result.push(pool.splice(pickIdx, 1)[0]);
-  }
-  return result;
-}
-
-// تثبيت أحدث 3 أخبار زمنياً في الصف الأول من الرئيسية، ثم التنويع بين الأقسام
-function buildHomeMix(list) {
-  const sortedAll = [...list].sort((a, b) => b.ts - a.ts);
-  const top3 = sortedAll.slice(0, 3);
-  const topIds = new Set(top3.map(x => x.id));
-  const rest = sortedAll.filter(x => !topIds.has(x.id));
-
-  const map = {};
-  CAT_ORDER.forEach(c => { map[c] = []; });
-  rest.forEach(item => {
-    const cat = isSyria(item) && (item.category === 'سياسة' || item.category === 'أخبار سوريا')
-      ? 'أخبار سوريا'
-      : item.category;
-    if (map[cat]) map[cat].push(item);
-    else (map['سياسة'] = map['سياسة'] || []).push(item);
-  });
-  Object.keys(map).forEach(c => {
-    map[c] = c === 'رياضة' ? sortSportPriority(map[c]) : scatterBySource(map[c]);
-  });
-
-  const out = [...top3];
-  for (let i = 0; i < 30; i++) {
-    for (const c of CAT_ORDER) {
-      if (map[c] && map[c][i]) out.push(map[c][i]);
-    }
-  }
-  return out;
+// ترتيب زمني صارم من الأحدث للأقدم في جميع الأقسام والرئيسية
+function sortChronological(list) {
+  return [...list].sort((a, b) => b.ts - a.ts);
 }
 
 function getRealViews(id) {
@@ -837,16 +799,23 @@ function getRealViews(id) {
   return Number.isFinite(saved) && saved > 0 ? saved : 0;
 }
 
+let visibleRowsCache = [];
+
 async function syncRealViews(visibleItems) {
-  const batch = visibleItems.slice(0, 18);
-  await Promise.all(batch.map(async item => {
-    const remote = await counter('real_view_' + item.id, false);
-    if (remote !== null && remote >= 0) {
-      storageSet('real_views_' + item.id, remote);
-      const badgeEl = $('views-' + item.id);
-      if (badgeEl) badgeEl.textContent = `👁️ ${remote.toLocaleString()}`;
-    }
-  }));
+  const targets = visibleItems || visibleRowsCache;
+  if (!targets || !targets.length) return;
+  const batch = targets.slice(0, 40);
+  for (let i = 0; i < batch.length; i += 10) {
+    const slice = batch.slice(i, i + 10);
+    await Promise.all(slice.map(async item => {
+      const remote = await counter('real_view_' + item.id, false);
+      if (remote !== null && remote >= 0) {
+        storageSet('real_views_' + item.id, remote);
+        const badgeEl = $('views-' + item.id);
+        if (badgeEl) badgeEl.textContent = `👁️ ${remote.toLocaleString()}`;
+      }
+    }));
+  }
 }
 
 function renderNews() {
@@ -855,14 +824,13 @@ function renderNews() {
     .filter(categoryMatches)
     .filter(item => !search || (item.title + ' ' + item.content).toLowerCase().includes(search));
 
-  if (!search) {
-    if (activeCategory === 'الكل') rows = buildHomeMix(rows);
-    else if (activeCategory === 'رياضة') rows = sortSportPriority(rows);
-    else rows = scatterBySource(rows);
+  if (!search && activeCategory === 'رياضة') {
+    rows = sortSportPriority(rows);
   } else {
-    rows.sort((a, b) => b.ts - a.ts);
+    rows = sortChronological(rows);
   }
 
+  visibleRowsCache = rows;
   const grid = $('news');
   grid.replaceChildren();
 
@@ -1006,7 +974,7 @@ async function loadNews(manual = false) {
     const normalized = uniqueNews(rows.map(normalize).filter(Boolean));
     normalized.sort((a, b) => b.ts - a.ts);
     liveNews = normalized;
-    storageSet('ghaba_cached_news', JSON.stringify(rows.slice(0, 120)));
+    storageSet('ghaba_cached_news', JSON.stringify(rows.slice(0, 150)));
 
     if ($('archive').value === 'live') {
       displayedNews = liveNews;
@@ -1117,7 +1085,8 @@ $('search').addEventListener('input', renderNews);
 
 async function counter(key, increment = false) {
   try {
-    const response = await fetch(COUNTER + encodeURIComponent(key) + (increment ? '/up' : ''));
+    const endpoint = COUNTER + encodeURIComponent(key) + (increment ? '/up' : '') + '?_=' + Date.now();
+    const response = await fetch(endpoint, { cache: 'no-store' });
     if (!response.ok) return null;
     const data = await response.json();
     return Number.isFinite(Number(data.count)) ? Number(data.count) : null;
@@ -1126,12 +1095,13 @@ async function counter(key, increment = false) {
   }
 }
 
-async function loadVisits() {
+async function loadVisits(forceRefresh = false) {
   const sessionKey = 'ghab_session_counted';
   const alreadyCounted = sessionStorage.getItem(sessionKey) === '1';
-  const count = await counter('ghab_real_site_visits', !alreadyCounted);
+  const shouldIncrement = !alreadyCounted && !forceRefresh;
+  const count = await counter('ghab_real_site_visits', shouldIncrement);
   if (count !== null && count >= 0) {
-    sessionStorage.setItem(sessionKey, '1');
+    if (shouldIncrement) sessionStorage.setItem(sessionKey, '1');
     storageSet('ghab_last_real_visits', count);
     $('visits').textContent = count.toLocaleString();
   } else {
@@ -1255,6 +1225,7 @@ function closeArticle() {
   if (location.hash.startsWith('#story-')) {
     history.replaceState(null, '', location.pathname + location.search);
   }
+  syncRealViews();
 }
 
 $('close').onclick = closeArticle;
@@ -1306,11 +1277,10 @@ function updateRelativeTimes() {
   });
 }
 
-// تحديث فوري وتفاعلي للأخبار والأسعار والصفحة عند الضغط على زر تحديث الأخبار
 $('refresh-btn').onclick = async () => {
   $('archive').value = 'live';
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  await Promise.all([loadNews(true), loadRates(), loadArchive()]);
+  await Promise.all([loadNews(true), loadRates(), loadArchive(), loadVisits(true), syncRealViews()]);
 };
 
 loadNews();
@@ -1324,12 +1294,21 @@ setInterval(() => {
   loadRates();
 }, 180000);
 
+setInterval(() => {
+  if (!document.hidden) {
+    loadVisits(true);
+    syncRealViews();
+  }
+}, 20000);
+
 setInterval(updateRelativeTimes, 30000);
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     loadNews();
     loadRates();
+    loadVisits(true);
+    syncRealViews();
   }
 });
 </script>
