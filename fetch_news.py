@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 HDR = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "application/rss+xml, application/xml, text/xml, */*;q=0.8",
+    "Accept": "application/rss+xml, application/xml, text/xml, text/html, */*;q=0.8",
     "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
 }
 
@@ -84,39 +84,36 @@ def update_rates():
         except Exception:
             pass
 
-    # المصدر الأساسي: البث العام لقناة الليرة اليوم
+    # سحب أسعار الصرف والذهب مباشرة من موقع syfatora.com/currency
     try:
-        html = requests.get("https://t.me/s/sptoday", headers=HDR, timeout=10).text
-        msgs = BeautifulSoup(html, "html.parser").select(".tgme_widget_message_text")
-        for m in reversed(msgs):
-            t = m.get_text(" ", strip=True)
-            if "دمشق" in t and ("دولار" in t or "مبيع" in t):
-                u = re.search(r"دولار[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", t)
-                e = re.search(r"يورو[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", t)
-                if u:
-                    rates["usd"] = f"شراء {u.group(1)} | مبيع {u.group(2)}"
-                if e:
-                    rates["eur"] = f"شراء {e.group(1)} | مبيع {e.group(2)}"
-                break
-        for m in reversed(msgs):
-            t = m.get_text(" ", strip=True)
-            g = re.search(r"عيار\s*21[^\d]*(\d{1,3}(?:,\d{3})+)", t)
-            if g:
-                rates["gold"] = f"{g.group(1)} ل.س"
-                break
-    except Exception as e:
-        print(f"Telegram rates error: {e}")
-
-    # مصدر احتياطي في حال تعذر تيليغرام
-    if rates["usd"] == "غير متاح":
-        try:
-            sp_html = requests.get("https://sp-today.com/en/currency/us_dollar/city/damascus", headers=HDR, timeout=10).text
-            sp_text = BeautifulSoup(sp_html, "html.parser").get_text(" ", strip=True)
-            m_usd = re.search(r"Buy\s*(\d[\d,]+)\s*Sell\s*(\d[\d,]+)", sp_text)
+        resp = requests.get("https://syfatora.com/currency", headers=HDR, timeout=12)
+        if resp.status_code == 200 and resp.text:
+            text = BeautifulSoup(resp.text, "html.parser").get_text(" ", strip=True)
+            # الدولار الأمريكي: 14,050 ل.س / 140.50 ل.س
+            m_usd = re.search(r"الدولار الأمريكي[^\d]*(\d{1,3}(?:,\d{3})+)\s*ل\.س\s*/\s*(\d+(?:\.\d+)?)\s*ل\.س", text)
             if m_usd:
-                rates["usd"] = f"شراء {m_usd.group(1)} | مبيع {m_usd.group(2)}"
-        except Exception:
-            pass
+                rates["usd"] = f"{m_usd.group(1)} ل.س ({m_usd.group(2)} جديدة)"
+            else:
+                m_usd2 = re.search(r"1\s*USD\s*=\s*(\d{1,3}(?:,\d{3})+)\s*ل\.س", text)
+                if m_usd2:
+                    rates["usd"] = f"{m_usd2.group(1)} ل.س"
+
+            # اليورو: 14,930 ل.س / 149.30 ل.س
+            m_eur = re.search(r"اليورو[^\d]*(\d{1,3}(?:,\d{3})+)\s*ل\.س\s*/\s*(\d+(?:\.\d+)?)\s*ل\.س", text)
+            if m_eur:
+                rates["eur"] = f"{m_eur.group(1)} ل.س ({m_eur.group(2)} جديدة)"
+
+            # الذهب عيار 21: 21K $104.00 14,400 14,700
+            m_gold = re.search(r"21K[^\d]*\$[\d.]+\s*(\d{1,3}(?:,\d{3})+)\s*(\d{1,3}(?:,\d{3})+)", text)
+            if m_gold:
+                rates["gold"] = f"شراء {m_gold.group(1)} | مبيع {m_gold.group(2)} ل.س"
+            else:
+                m_gold2 = re.search(r"عيار\s*21[^\d]*(\d{1,3}(?:,\d{3})+)", text)
+                if m_gold2:
+                    rates["gold"] = f"{m_gold2.group(1)} ل.س"
+            print("Syfatora rates updated:", rates)
+    except Exception as e:
+        print(f"Syfatora rates error: {e}")
 
     rates["updated"] = datetime.now(timezone.utc).isoformat()
     with open("rates.json", "w", encoding="utf-8") as f:
@@ -127,8 +124,13 @@ def translate_ar(text):
         return text
     try:
         api = "https://translate." + "googleapis.com" + "/translate_a/single"
-        res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=5).json()
-        return "".join(part[0] for part in res[0] if part[0])
+        # تقسيم النصوص الطويلة إلى فقرات لضمان ترجمة المقال الكامل دون انقطاع
+        chunks = [text[i:i+1400] for i in range(0, len(text), 1400)]
+        out_parts = []
+        for ch in chunks:
+            res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": ch}, timeout=6).json()
+            out_parts.append("".join(part[0] for part in res[0] if part[0]))
+        return "".join(out_parts)
     except Exception:
         return text
 
@@ -150,6 +152,37 @@ def get_img(entry):
         return im["src"]
     return ""
 
+def extract_full_text(row, url):
+    # 1. استخراج المحتوى الكامل المتاح داخل تغذية RSS أولاً
+    raw_html = ""
+    if row.get("content"):
+        raw_html = " ".join(c.get("value", "") for c in row.content if c.get("value"))
+    if not raw_html:
+        raw_html = row.get("summary", row.get("description", ""))
+
+    soup = BeautifulSoup(raw_html, "html.parser")
+    rss_text = "\n\n".join(p.get_text(" ", strip=True) for p in soup.find_all(["p", "div"]) if len(p.get_text(strip=True)) > 30)
+    if not rss_text:
+        rss_text = soup.get_text(" ", strip=True)
+
+    # 2. إذا كان النص قصيراً، نحاول جلب فقرات المقال الكاملة من صفحة الخبر
+    if len(rss_text) < 450 and url:
+        try:
+            page = requests.get(url, headers=HDR, timeout=5)
+            if page.status_code == 200 and page.text:
+                psoup = BeautifulSoup(page.text, "html.parser")
+                for tag in psoup(["script", "style", "nav", "header", "footer", "aside"]):
+                    tag.decompose()
+                container = psoup.find("article") or psoup.find("main") or psoup
+                paras = [p.get_text(" ", strip=True) for p in container.find_all("p") if len(p.get_text(strip=True)) > 45]
+                if len(paras) >= 2:
+                    fetched_text = "\n\n".join(paras[:18])
+                    if len(fetched_text) > len(rss_text):
+                        return fetched_text
+        except Exception:
+            pass
+    return rss_text
+
 def grab_feed(item):
     src, url, cat = item
     out = []
@@ -170,16 +203,18 @@ def grab_feed(item):
             u = row.get("link", "").strip()
             if not t or not u:
                 continue
-            d = BeautifulSoup(row.get("summary", row.get("description", "")), "html.parser").get_text(" ", strip=True)[:220]
+            full_content = extract_full_text(row, u)
+            short_summary = re.sub(r"\s+", " ", full_content).strip()[:220]
             st = row.get("published_parsed") or row.get("updated_parsed")
             ep = int(calendar.timegm(st)) if st else int(time.time())
             rc = cat
             if cat in ("أخبار سوريا", "سياسة"):
-                rc = "أخبار سوريا" if SYRIA_RE.search(t + " " + d) else "سياسة"
+                rc = "أخبار سوريا" if SYRIA_RE.search(t + " " + short_summary) else "سياسة"
             out.append({
                 "id": hashlib.md5(u.encode()).hexdigest()[:12],
                 "title": t,
-                "summary": d,
+                "summary": short_summary,
+                "content": full_content,
                 "url": u,
                 "image": get_img(row),
                 "source": src,
@@ -203,6 +238,7 @@ if __name__ == "__main__":
         def tr_row(x):
             x["title"] = translate_ar(x["title"])
             x["summary"] = translate_ar(x["summary"])
+            x["content"] = translate_ar(x["content"])
             return x
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
