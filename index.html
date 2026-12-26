@@ -1579,7 +1579,7 @@ document.addEventListener('visibilitychange',() => {
           for (const el of [mTitle, mBody]) {
             const q = el.textContent.trim();
             if (q) {
-              const res = await fetch('https://googleapis.com' + encodeURIComponent(q)).then(r => r.json());
+              const res = await fetch('https://googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q)).then(r => r.json());
               el.textContent = res[0].map(x => x[0]).join('');
             }
           }
