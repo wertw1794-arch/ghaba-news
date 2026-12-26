@@ -1420,6 +1420,90 @@ document.addEventListener('visibilitychange',() => {
     });
   }
 })();
+(function() {
+  // 1. بعثرة الأخبار بحيث لا تأتي أخبار مصدر واحد متتالية أبداً
+  function scatterSources(list) {
+    const bySrc = {};
+    list.forEach(a => {
+      const s = a.source || 'عام';
+      (bySrc[s] = bySrc[s] || []).push(a);
+    });
+    const srcs = Object.keys(bySrc).sort(() => Math.random() - 0.5);
+    const out = [];
+    let added = true;
+    let idx = 0;
+    while (added) {
+      added = false;
+      for (const s of srcs) {
+        if (bySrc[s][idx]) {
+          out.push(bySrc[s][idx]);
+          added = true;
+        }
+      }
+      idx++;
+    }
+    return out;
+  }
+
+  // 2. توزيع الصفحة الرئيسية (خبر من كل قسم + مصادر مبعثرة)
+  function buildHomeMix(list) {
+    const map = {};
+    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
+    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
+    cats.forEach(c => { if (map[c]) map[c] = scatterSources(map[c]); });
+    const out = [];
+    for (let i = 0; i < 30; i++) {
+      for (const c of cats) {
+        if (map[c] && map[c][i]) out.push(map[c][i]);
+      }
+    }
+    return out;
+  }
+
+  // 3. إزالة رسالة الخطأ وتغذية شريط العاجل العربي البطيء جداً
+  function renderClean(data) {
+    window.articles = data;
+    document.querySelectorAll('div, p, span').forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes('تعذر تحميل الأخبار')) {
+        el.style.display = 'none';
+      }
+    });
+
+    const arList = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
+    const tk = document.querySelector('.ticker') || document.querySelector('.tk');
+    if (tk && arList.length) {
+      tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
+      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
+        ${arList.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
+      </marquee>`;
+    }
+
+    const active = document.querySelector('nav button.active');
+    const cat = active ? active.textContent.trim() : 'الرئيسية';
+    if (typeof drawCards === 'function') {
+      if (cat === 'الرئيسية' || cat === 'الكل') drawCards(buildHomeMix(data));
+      else drawCards(scatterSources(data.filter(x => x.category === cat)));
+    }
+  }
+
+  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(d => {
+    if (Array.isArray(d) && d.length) renderClean(d);
+  }).catch(() => {});
+
+  const nav = document.querySelector('nav');
+  if (nav) {
+    nav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON' && window.articles && typeof drawCards === 'function') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const cat = e.target.textContent.trim();
+        setTimeout(() => {
+          if (cat === 'الرئيسية' || cat === 'الكل') drawCards(buildHomeMix(window.articles));
+          else drawCards(scatterSources(window.articles.filter(x => x.category === cat)));
+        }, 60);
+      }
+    });
+  }
+})();
 
 </script>
 
