@@ -147,8 +147,8 @@ def grab_feed(item):
                 "title": t, "summary": d, "url": u, "image": get_img(row),
                 "source": src, "category": rc, "ts": ep
             })
-    except Exception:
-        pass
+        except Exception as e:
+        print(f"Error in {src}: {e}")
     return out
 
 if __name__ == "__main__":
@@ -157,18 +157,22 @@ if __name__ == "__main__":
     mixed = [art for i in range(3) for b in batches if i < len(b) for art in [b[i]]]
     seen = set()
     unique = [x for x in mixed if not (x["id"] in seen or seen.add(x["id"]))][:200]
+    print(f"Fetched {len(unique)} unique articles")
 
-    def tr_row(x):
-        x["title"] = translate_ar(x["title"])
-        x["summary"] = translate_ar(x["summary"])
-        if not x["image"]:
-            x["image"] = "https://placehold.co" + requests.utils.quote(x["category"])
-        return x
+    if len(unique) > 0:
+        def tr_row(x):
+            x["title"] = translate_ar(x["title"])
+            x["summary"] = translate_ar(x["summary"])
+            if not x["image"]:
+            x["image"] = "https://placehold.co" + "/800x450/0b4f32/ffffff?text=" + requests.utils.quote(x["category"])
+            return x
 
-    unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=30).map(tr_row, unique))
-    os.makedirs("archive", exist_ok=True)
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    days = sorted([f[:-5] for f in os.listdir("archive") if f.endswith(".json") and f != "index.json"], reverse=True)
-    json.dump(days, open("archive/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=30).map(tr_row, unique))
+        os.makedirs("archive", exist_ok=True)
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        days = sorted([f[:-5] for f in os.listdir("archive") if f.endswith(".json") and f != "index.json"], reverse=True)
+        json.dump(days, open("archive/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    else:
+        print("Warning: 0 articles fetched, keeping existing news.json")
