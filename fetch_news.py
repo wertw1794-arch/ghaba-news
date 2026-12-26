@@ -242,24 +242,28 @@ def get_best_image(row, url):
     return f"https://thum.io{url}"
 
 def scrape_rates():
-    old = {"usd": "مبيع 14,400 | شراء 14,200", "eur": "مبيع 15,750 | شراء 15,400", "gold": "1,150,000 ل.س"}
+    old = {"usd": "جاري التحديث...", "eur": "جاري التحديث...", "gold": "جاري التحديث..."}
     if os.path.exists("rates.json"):
-        try: old.update(json.load(open("rates.json", encoding="utf-8")))
-        except Exception: pass
-    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0"}
+        try:
+            old.update(json.load(open("rates.json", encoding="utf-8")))
+        except Exception:
+            pass
     try:
-        r = requests.get("https://syria.tv", headers=hdr, timeout=15)
+        # السحب من البث العام لقناة الليرة اليوم على تيليغرام (سريع ومفتوح 100%)
+        r = requests.get("https://t.me" + "/s/sptoday", headers=HDR, timeout=15)
         txt = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
-        u = re.search(r"دولار أمريكي\s*(\d[\d,.]+)\s*(\d[\d,.]+)", txt)
-        e = re.search(r"يورو\s*(\d[\d,.]+)\s*(\d[\d,.]+)", txt)
-        if u: old["usd"] = f"مبيع {u.group(1)} | شراء {u.group(2)}"
-        if e: old["eur"] = f"مبيع {e.group(1)} | شراء {e.group(2)}"
-    except Exception: pass
-    try:
-        rg = requests.get("https://sp-today.com", headers=hdr, timeout=12)
-        mg = re.search(r"عيار\s*21.*?(\d{1,3}(?:,\d{3})+)", rg.text, re.S)
-        if mg: old["gold"] = f"{mg.group(1)} ل.س"
-    except Exception: pass
+        # استخراج أحدث أسعار دمشق (دولار، يورو، ذهب عيار 21)
+        u = re.findall(r"دولار\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        e = re.findall(r"يورو\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        g = re.findall(r"عيار\s*21[^\d]*(\d[\d,.]+)", txt)
+        if u:
+            old["usd"] = f"شراء {u[-1][0]} | مبيع {u[-1][1]}"
+        if e:
+            old["eur"] = f"شراء {e[-1][0]} | مبيع {e[-1][1]}"
+        if g:
+            old["gold"] = f"{g[-1]} ل.س"
+    except Exception:
+        pass
     old["updated"] = datetime.now(timezone.utc).isoformat()
     json.dump(old, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
