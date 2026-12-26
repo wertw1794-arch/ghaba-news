@@ -1311,6 +1311,58 @@ document.addEventListener('visibilitychange',() => {
     });
   }
 })();
+(function() {
+  // 1. فرض تبطئة شريط العاجل لأقصى درجة مريحة وتغذيته بالعربية فقط
+  function fixTicker(list) {
+    const tkBox = document.querySelector('.ticker') || document.querySelector('.tk');
+    const arList = (list || []).filter(a => a && a.title && /[\u0600-\u06FF]/.test(a.title));
+    if (tkBox && arList.length) {
+      tkBox.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
+      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="40" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
+        ${arList.slice(0, 16).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
+      </marquee>`;
+    }
+  }
+
+  // 2. توزيع الصفحة الرئيسية (الرئيسية = خبر من كل قسم بالتناوب وليس قسماً واحداً)
+  function mixByCategory(list) {
+    const byCat = {};
+    list.forEach(a => { (byCat[a.category] = byCat[a.category] || []).push(a); });
+    const cats = Object.keys(byCat);
+    const out = [];
+    for (let i = 0; i < 40; i++) {
+      for (const c of cats) {
+        if (byCat[c][i]) out.push(byCat[c][i]);
+      }
+    }
+    return out;
+  }
+
+  // 3. إعادة تحميل الأخبار وتطبيق التوزيع والشريط والصعود للأعلى
+  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(data => {
+    if (!Array.isArray(data) || !data.length) return;
+    window.articles = data;
+    fixTicker(data);
+    const activeBtn = document.querySelector('nav button.active');
+    const isHome = !activeBtn || activeBtn.textContent.trim() === 'الرئيسية' || activeBtn.textContent.trim() === 'الكل';
+    if (isHome && typeof drawCards === 'function') {
+      drawCards(mixByCategory(data));
+    }
+  }).catch(() => {});
+
+  const nav = document.querySelector('nav');
+  if (nav) {
+    nav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const txt = e.target.textContent.trim();
+        if ((txt === 'الرئيسية' || txt === 'الكل') && window.articles && typeof drawCards === 'function') {
+          setTimeout(() => drawCards(mixByCategory(window.articles)), 50);
+        }
+      }
+    });
+  }
+})();
 
 </script>
 
