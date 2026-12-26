@@ -458,6 +458,56 @@ def smart_update():
         json.dump(mixed, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         json.dump(mixed, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-smart_update()
+
+def turbo_update():
+    rates = {"usd": "شراء 14,200 | مبيع 14,400", "eur": "شراء 15,400 | مبيع 15,750", "gold": "1,150,000 ل.س"}
+    if os.path.exists("rates.json"):
+        try: rates.update(json.load(open("rates.json", encoding="utf-8")))
+        except Exception: pass
+    try:
+        txt = BeautifulSoup(requests.get("https://t.me" + "/s/sptoday", headers=HDR, timeout=5).text, "html.parser").get_text(" ")
+        u = re.findall(r"دولار\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        e = re.findall(r"يورو\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        g = re.findall(r"عيار\s*21[^\d]*(\d[\d,.]+)", txt)
+        if u: rates["usd"] = f"شراء {u[-1][0]} | مبيع {u[-1][1]}"
+        if e: rates["eur"] = f"شراء {e[-1][0]} | مبيع {e[-1][1]}"
+        if g: rates["gold"] = f"{g[-1]} ل.س"
+    except Exception: pass
+    json.dump(rates, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    def fast_grab(item):
+        src, url, cat = item
+        if url.count("/") < 3: return []
+        res = []
+        try:
+            p = feedparser.parse(requests.get(url, headers=HDR, timeout=4).content)
+            for e in p.entries[:2]:
+                t, u = e.get("title", "").strip(), e.get("link", "").strip()
+                if not t or not u: continue
+                d = BeautifulSoup(e.get("summary", e.get("description", "")), "html.parser").get_text(" ", strip=True)[:200]
+                st = e.get("published_parsed") or e.get("updated_parsed")
+                ep = int(calendar.timegm(st)) if st else int(time.time())
+                rc = "أخبار سوريا" if (cat in ("أخبار سوريا", "سياسة") and SYRIA_RE.search(t + " " + d)) else ("سياسة" if cat == "أخبار سوريا" else cat)
+                img = ""
+                if e.get("media_content"): img = e.media_content[0].get("url", "")
+                elif e.get("media_thumbnail"): img = e.media_thumbnail[0].get("url", "")
+                res.append({"id": hashlib.md5(u.encode()).hexdigest()[:12], "title": to_ar(t), "summary": to_ar(d), "url": u, "image": img, "source": src, "category": rc, "ts": ep})
+        except Exception: pass
+        return res
+
+    batches = list(concurrent.futures.ThreadPoolExecutor(max_workers=40).map(fast_grab, FEEDS))
+    mixed = [art for i in range(2) for b in batches if i < len(b) for art in [b[i]]]
+    if mixed:
+        os.makedirs("archive", exist_ok=True)
+        seen = set()
+        unique = [x for x in mixed if not (x["id"] in seen or seen.add(x["id"]))][:350]
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        days = sorted([f[:-5] for f in os.listdir("archive") if f.endswith(".json") and f != "index.json"], reverse=True)
+        json.dump(days, open("archive/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+turbo_update()
+os._exit(0)
 
 
