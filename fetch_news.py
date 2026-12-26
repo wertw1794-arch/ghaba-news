@@ -349,3 +349,39 @@ def translate_existing():
             json.dump(rows[:400] if fn == "news.json" else rows, open(fn, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 translate_existing()
+def fast_refresh():
+    quick_feeds = [
+        ("تلفزيون سوريا", "https://syria.tv" + "/rss", "أخبار سوريا"),
+        ("عنب بلدي", "https://enabbaladi.net" + "/feed", "أخبار سوريا"),
+        ("وكالة سانا", "https://sana.sy" + "/?feed=rss2", "أخبار سوريا"),
+        ("الجزيرة نت", "https://aljazeera.net" + "/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "سياسة"),
+        ("العربي الجديد", "https://alaraby.co.uk" + "/rss", "سياسة"),
+        ("الشرق الأوسط", "https://aawsat.com" + "/feed", "سياسة"),
+        ("BBC عربي", "https://bbci.co.uk" + "/arabic/rss.xml", "عالمي"),
+        ("فرانس 24", "https://france24.com" + "/ar/rss", "عالمي"),
+        ("DW عربية", "https://dw.com" + "/rdf/rss-ar-all", "عالمي"),
+        ("CNBC عربية", "https://cnbcarabia.com" + "/rss", "اقتصاد"),
+        ("الشرق بلومبرغ", "https://asharqbusiness.com" + "/rss.xml", "اقتصاد"),
+        ("الطبي", "https://altibbi.com" + "/rss.xml", "طب وصحة"),
+        ("BBC صحة", "https://bbci.co.uk" + "/news/health/rss.xml", "طب وصحة"),
+        ("في الجول", "https://filgoal.com" + "/rss/News.aspx", "رياضة"),
+        ("كووورة", "https://kooora.com" + "/rss.aspx", "رياضة"),
+        ("التقنية بلا حدود", "https://unlimit-tech.com" + "/feed/", "تكنولوجيا"),
+        ("عالم التقنية", "https://tech-wd.com" + "/wd/feed/", "تكنولوجيا"),
+        ("عربي بوست", "https://arabicpost.net" + "/feed/", "تريندات منوعات"),
+        ("سيدتي", "https://sayidaty.net" + "/rss.xml", "تريندات منوعات"),
+    ]
+    fresh = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=15) as ex:
+        for batch in ex.map(pull_feed, quick_feeds):
+            fresh.extend(batch)
+    if fresh:
+        seen = set()
+        unique = [x for x in fresh if not (x["id"] in seen or seen.add(x["id"]))]
+        unique.sort(key=lambda x: x.get("ts", 0), reverse=True)
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+fast_refresh()
+
