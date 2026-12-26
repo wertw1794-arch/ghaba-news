@@ -7,74 +7,74 @@ HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0"}
 SYRIA_RE = re.compile(r"سوريا|سوري|دمشق|حلب|حمص|حماة|اللاذقية|طرطوس|إدلب|درعا|السويداء|دير الزور|الحسكة|الرقة|القنيطرة|تدمر|منبج|عفرين|الليرة السورية|سانا")
 
 FEEDS = [
-    ("beIN SPORTS", "https://beinsports.com" + "/ar-mena/rss.xml", "رياضة"),
-    ("في الجول", "https://filgoal.com" + "/rss/News.aspx", "رياضة"),
-    ("كووورة", "https://kooora.com" + "/rss.aspx", "رياضة"),
-    ("يلا كورة", "https://yallakora.com" + "/rss/News.aspx", "رياضة"),
-    ("العربية رياضة", "https://alarabiya.net" + "/sport/rss.xml", "رياضة"),
-    ("BBC Sport", "https://bbci.co.uk" + "/sport/rss.xml", "رياضة"),
-    ("Sky Sports", "https://skysports.com" + "/rss/12040", "رياضة"),
-    ("ESPN", "https://espn.com" + "/espn/rss/news", "رياضة"),
+    ("beIN SPORTS", "https://beinsports.com", "رياضة"),
+    ("في الجول", "https://filgoal.com", "رياضة"),
+    ("كووورة", "https://kooora.com", "رياضة"),
+    ("يلا كورة", "https://yallakora.com", "رياضة"),
+    ("العربية رياضة", "https://alarabiya.net", "رياضة"),
+    ("BBC Sport", "https://bbci.co.uk", "رياضة"),
+    ("Sky Sports", "https://skysports.com", "رياضة"),
+    ("ESPN", "https://espn.com", "رياضة"),
 
-    ("تلفزيون سوريا", "https://syria.tv" + "/rss", "أخبار سوريا"),
-    ("عنب بلدي", "https://enabbaladi.net" + "/feed", "أخبار سوريا"),
-    ("وكالة سانا", "https://sana.sy" + "/?feed=rss2", "أخبار سوريا"),
-    ("سوريا على طول", "https://syriadirect.org" + "/ar/feed/", "أخبار سوريا"),
-    ("نورث برس", "https://npasyria.com" + "/feed/", "أخبار سوريا"),
-    ("حلب اليوم", "https://halabtodaytv.net" + "/feed", "أخبار سوريا"),
+    ("تلفزيون سوريا", "https://syria.tv", "أخبار سوريا"),
+    ("عنب بلدي", "https://enabbaladi.net", "أخبار سوريا"),
+    ("وكالة سانا", "https://sana.sy", "أخبار سوريا"),
+    ("سوريا على طول", "https://syriadirect.org", "أخبار سوريا"),
+    ("نورث برس", "https://npasyria.com", "أخبار سوريا"),
+    ("حلب اليوم", "https://halabtodaytv.net", "أخبار سوريا"),
 
-    ("الجزيرة نت", "https://aljazeera.net" + "/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "سياسة"),
-    ("العربية", "https://alarabiya.net" + "/tools/mrss", "سياسة"),
-    ("سكاي نيوز عربية", "https://skynewsarabia.com" + "/rss.xml", "سياسة"),
-    ("العربي الجديد", "https://alaraby.co.uk" + "/rss", "سياسة"),
-    ("الشرق الأوسط", "https://aawsat.com" + "/feed", "سياسة"),
-    ("القدس العربي", "https://alquds.co.uk" + "/feed/", "سياسة"),
+    ("الجزيرة نت", "https://aljazeera.net", "سياسة"),
+    ("العربية", "https://alarabiya.net", "سياسة"),
+    ("سكاي نيوز عربية", "https://skynewsarabia.com", "سياسة"),
+    ("العربي الجديد", "https://alaraby.co.uk", "سياسة"),
+    ("الشرق الأوسط", "https://aawsat.com", "سياسة"),
+    ("القدس العربي", "https://alquds.co.uk", "سياسة"),
 
-    ("BBC عربي", "https://bbci.co.uk" + "/arabic/rss.xml", "عالمي"),
-    ("فرانس 24", "https://france24.com" + "/ar/rss", "عالمي"),
-    ("DW عربية", "https://dw.com" + "/rdf/rss-ar-all", "عالمي"),
-    ("روسيا اليوم RT", "https://rt.com" + "/rss/", "عالمي"),
-    ("The Guardian", "https://theguardian.com" + "/world/rss", "عالمي"),
-    ("NY Times", "https://nytimes.com" + "/services/xml/rss/nyt/World.xml", "عالمي"),
+    ("BBC عربي", "https://bbci.co.uk", "عالمي"),
+    ("فرانس 24", "https://france24.com", "عالمي"),
+    ("DW عربية", "https://dw.com", "عالمي"),
+    ("روسيا اليوم RT", "https://rt.com", "عالمي"),
+    ("The Guardian", "https://theguardian.com", "عالمي"),
+    ("NY Times", "https://nytimes.com", "عالمي"),
 
-    ("الشرق بلومبرغ", "https://asharqbusiness.com" + "/rss.xml", "اقتصاد"),
-    ("CNBC عربية", "https://cnbcarabia.com" + "/rss", "اقتصاد"),
-    ("الاقتصادية", "https://aleqt.com" + "/rss.xml", "اقتصاد"),
-    ("العربية أسواق", "https://alarabiya.net" + "/aswaq/rss.xml", "اقتصاد"),
-    ("BBC Business", "https://bbci.co.uk" + "/news/business/rss.xml", "اقتصاد"),
-    ("Forbes", "https://forbes.com" + "/business/feed/", "اقتصاد"),
+    ("الشرق بلومبرغ", "https://asharqbusiness.com", "اقتصاد"),
+    ("CNBC عربية", "https://cnbcarabia.com", "اقتصاد"),
+    ("الاقتصادية", "https://aleqt.com", "اقتصاد"),
+    ("العربية أسواق", "https://alarabiya.net", "اقتصاد"),
+    ("BBC Business", "https://bbci.co.uk", "اقتصاد"),
+    ("Forbes", "https://forbes.com", "اقتصاد"),
 
-    ("الطبي", "https://altibbi.com" + "/rss.xml", "طب وصحة"),
-    ("ويب طب", "https://webteb.com" + "/rss", "طب وصحة"),
-    ("العربية صحة", "https://alarabiya.net" + "/medicine-and-health/rss.xml", "طب وصحة"),
-    ("BBC صحة", "https://bbci.co.uk" + "/news/health/rss.xml", "طب وصحة"),
-    ("Healthline", "https://healthline.com" + "/rss/health-news", "طب وصحة"),
-    ("Medical News", "https://medicalnewstoday.com" + "/rss", "طب وصحة"),
+    ("الطبي", "https://altibbi.com", "طب وصحة"),
+    ("ويب طب", "https://webteb.com", "طب وصحة"),
+    ("العربية صحة", "https://alarabiya.net", "طب وصحة"),
+    ("BBC صحة", "https://bbci.co.uk", "طب وصحة"),
+    ("Healthline", "https://healthline.com", "طب وصحة"),
+    ("Medical News", "https://medicalnewstoday.com", "طب وصحة"),
 
-    ("التقنية بلا حدود", "https://unlimit-tech.com" + "/feed/", "تكنولوجيا"),
-    ("البوابة التقنية", "https://aitnews.com" + "/feed/", "تكنولوجيا"),
-    ("عالم التقنية", "https://tech-wd.com" + "/wd/feed/", "تكنولوجيا"),
-    ("عرب هاردوير", "https://arabhardware.net" + "/feed", "تكنولوجيا"),
-    ("The Verge", "https://theverge.com" + "/rss/index.xml", "تكنولوجيا"),
-    ("TechCrunch", "https://techcrunch.com" + "/feed/", "تكنولوجيا"),
+    ("التقنية بلا حدود", "https://unlimit-tech.com", "تكنولوجيا"),
+    ("البوابة التقنية", "https://aitnews.com", "تكنولوجيا"),
+    ("عالم التقنية", "https://tech-wd.com", "تكنولوجيا"),
+    ("عرب هاردوير", "https://arabhardware.net", "تكنولوجيا"),
+    ("The Verge", "https://theverge.com", "تكنولوجيا"),
+    ("TechCrunch", "https://techcrunch.com", "تكنولوجيا"),
 
-    ("عربي بوست", "https://arabicpost.net" + "/feed/", "تريندات منوعات"),
-    ("سيدتي", "https://sayidaty.net" + "/rss.xml", "تريندات منوعات"),
-    ("أراجيك", "https://arageek.com" + "/feed", "تريندات منوعات"),
-    ("رصيف 22", "https://raseef22.net" + "/rss", "تريندات منوعات"),
-    ("العربية منوعات", "https://alarabiya.net" + "/last-page/rss.xml", "تريندات منوعات"),
-    ("BBC Culture", "https://bbc.com" + "/culture/feed.rss", "تريندات منوعات"),
+    ("عربي بوست", "https://arabicpost.net", "تريندات منوعات"),
+    ("سيدتي", "https://sayidaty.net", "تريندات منوعات"),
+    ("أراجيك", "https://arageek.com", "تريندات منوعات"),
+    ("رصيف 22", "https://raseef22.net", "تريندات منوعات"),
+    ("العربية منوعات", "https://alarabiya.net", "تريندات منوعات"),
+    ("BBC Culture", "https://bbc.com", "تريندات منوعات"),
 ]
 
 def update_rates():
-    rates = {"usd": "شراء 14,200 | مبيع 14,400", "eur": "شراء 15,400 | مبيع 15,750", "gold": "1,150,000 ل.س"}
+    rates = {"usd": "غير متاح", "eur": "غير متاح", "gold": "غير متاح"}
     if os.path.exists("rates.json"):
         try:
             rates.update(json.load(open("rates.json", encoding="utf-8")))
         except Exception:
             pass
     try:
-        html = requests.get("https://t.me" + "/s/sptoday", headers=HDR, timeout=6).text
+        html = requests.get("https://t.me", headers=HDR, timeout=8).text
         msgs = BeautifulSoup(html, "html.parser").select(".tgme_widget_message_text")
         for m in reversed(msgs):
             t = m.get_text(" ", strip=True)
@@ -101,8 +101,8 @@ def translate_ar(text):
     if not text or not re.search(r"[A-Za-z]{4,}", text):
         return text
     try:
-        api = "https://googleapis.com" + "/translate_a/single"
-        res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=4).json()
+        api = "https://googleapis.com"
+        res = requests.get(api, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=5).json()
         return "".join(part[0] for part in res[0] if part[0])
     except Exception:
         return text
@@ -129,14 +129,14 @@ def grab_feed(item):
     src, url, cat = item
     out = []
     try:
-        resp = requests.get(url, headers=HDR, timeout=4)
+        resp = requests.get(url, headers=HDR, timeout=5)
         parsed = feedparser.parse(resp.content)
         for row in parsed.entries[:3]:
             t = row.get("title", "").strip()
             u = row.get("link", "").strip()
             if not t or not u:
                 continue
-            d = BeautifulSoup(row.get("summary", row.get("description", "")), "html.parser").get_text(" ", strip=True)[:200]
+            d = BeautifulSoup(row.get("summary", row.get("description", "")), "html.parser").get_text(" ", strip=True)[:220]
             st = row.get("published_parsed") or row.get("updated_parsed")
             ep = int(calendar.timegm(st)) if st else int(time.time())
             rc = cat
@@ -162,7 +162,7 @@ if __name__ == "__main__":
         x["title"] = translate_ar(x["title"])
         x["summary"] = translate_ar(x["summary"])
         if not x["image"]:
-            x["image"] = "https://placehold.co" + "/800x450/0b4f32/ffffff?text=" + requests.utils.quote(x["category"])
+            x["image"] = "https://placehold.co" + requests.utils.quote(x["category"])
         return x
 
     unique = list(concurrent.futures.ThreadPoolExecutor(max_workers=30).map(tr_row, unique))
