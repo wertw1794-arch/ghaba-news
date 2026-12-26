@@ -2,463 +2,424 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>الغابة نيوز | Ghaba News</title>
 
 <style>
 :root {
-  --primary:#0b4f32;
-  --accent:#10b981;
-  --bg:#f4f7f5;
-  --card:#fff;
-  --text:#1e293b;
-  --muted:#64748b;
-  --border:#e2e8f0;
+  --primary: #0b4f32;
+  --accent: #10b981;
+  --bg: #f4f7f5;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
 }
 
 body.dark {
-  --bg:#0f172a;
-  --card:#1e293b;
-  --text:#f1f5f9;
-  --muted:#94a3b8;
-  --border:#334155;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
 }
 
-* {box-sizing:border-box}
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px/1.7 system-ui,Tahoma,sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.7;
 }
 
-button,input,select {font:inherit}
-button {cursor:pointer}
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
 
 header {
-  background:linear-gradient(135deg,#073823,var(--primary));
-  color:white;
-  padding:16px;
+  background: linear-gradient(135deg, #073823, #0b4f32);
+  color: white;
+  padding: 20px;
 }
 
 .header-inner {
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:16px;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-h1 {font-size:26px;margin:0}
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
 
 header p {
-  color:#d1fae5;
-  font-size:13px;
-  margin:2px 0;
+  margin: 5px 0;
+  color: #d1fae5;
+  font-size: 13px;
 }
 
-.header-left {
-  display:flex;
-  gap:12px;
-  align-items:center;
-  flex-wrap:wrap;
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.tools-col {display:grid;gap:8px}
-
-.search-input {
-  border:0;
-  border-radius:22px;
-  padding:8px 14px;
-  width:210px;
+.search-box {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  width: 220px;
 }
 
-.dark-btn {
-  background:#ffffff25;
-  color:white;
-  border:1px solid #ffffff55;
-  border-radius:20px;
-  padding:7px 14px;
+.dark-btn, .refresh-btn {
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: #ffffff25;
+  color: white;
+  border: 1px solid #ffffff55;
 }
 
-.rates-box {
-  background:#0004;
-  border:1px solid #ffffff30;
-  border-radius:12px;
-  padding:9px 14px;
-  min-width:245px;
-  font-size:13px;
+.rates {
+  background: #0004;
+  border-radius: 12px;
+  padding: 10px 15px;
+  font-size: 13px;
 }
 
-.rates-top {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  color:#a7f3d0;
-  font-weight:800;
-  border-bottom:1px solid #ffffff33;
-  padding-bottom:5px;
+.rates div {
+  margin: 3px 0;
 }
-
-.clock-tag {
-  background:#fde047;
-  color:#1e293b;
-  border-radius:6px;
-  padding:0 7px;
-  direction:ltr;
-}
-
-.rate-line {
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-}
-
-.rate-line b {color:#34d399}
 
 nav {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:var(--card);
-  padding:10px 16px;
-  box-shadow:0 2px 8px #0001;
-  overflow-x:auto;
-  white-space:nowrap;
-  text-align:center;
-  border-bottom:1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card);
+  padding: 12px;
+  text-align: center;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
 }
 
 nav button {
-  border:0;
-  background:transparent;
-  color:var(--text);
-  font-weight:700;
-  border-radius:20px;
-  padding:7px 12px;
-  margin:2px;
+  background: transparent;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 20px;
+  color: var(--text);
+  font-weight: bold;
 }
 
 nav button.active,
 nav button:hover {
-  background:var(--primary);
-  color:white;
+  background: var(--primary);
+  color: white;
 }
 
 nav select {
-  border:1px solid var(--border);
-  border-radius:20px;
-  background:var(--bg);
-  color:var(--text);
-  padding:7px;
-  max-width:220px;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
 .container {
-  max-width:1200px;
-  margin:18px auto;
-  padding:0 16px;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 15px;
 }
 
 .ticker {
-  display:flex;
-  align-items:stretch;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-bottom:3px solid var(--accent);
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:20px;
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
 }
 
 .ticker-label {
-  background:#dc2626;
-  color:white;
-  padding:10px 15px;
-  font-weight:800;
-  white-space:nowrap;
-  z-index:1;
+  background: #dc2626;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .ticker-window {
-  overflow:hidden;
-  flex:1;
-  min-width:0;
-  display:flex;
-  align-items:center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .ticker-track {
-  display:flex;
-  gap:32px;
-  width:max-content;
-  white-space:nowrap;
-  animation:marquee 50s linear infinite;
-  padding:8px 16px;
+  display: flex;
+  width: max-content;
+  animation: tickerMove 55s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 35px;
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+
+.ticker-group a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .ticker:hover .ticker-track {
-  animation-play-state:paused;
+  animation-play-state: paused;
 }
 
-.ticker-track a {
-  color:var(--text);
-  text-decoration:none;
-  font-weight:700;
-}
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
 
-@keyframes marquee {
-  from {transform:translateX(-50%)}
-  to {transform:translateX(0)}
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .ticker-track {
-    animation:none;
-    white-space:normal;
-    flex-wrap:wrap;
+  to {
+    transform: translateX(50%);
   }
 }
 
+.status {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));
-  gap:20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 20px;
 }
 
 .card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 4px 12px #0001;
-  display:flex;
-  flex-direction:column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px #0001;
 }
 
-.card>img {
-  width:100%;
-  height:200px;
-  object-fit:cover;
-  background:#0b4f32;
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #0b4f32;
 }
 
 .card-body {
-  padding:16px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
-}
-
-.card-top-meta,
-.card-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .badge {
-  background:#d1fae5;
-  color:#065f46;
-  border-radius:12px;
-  padding:3px 10px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.stats-inline {
-  display:flex;
-  gap:8px;
-  align-items:center;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.card-like-btn,
-.react-btn {
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  border-radius:20px;
-  padding:5px 10px;
-}
-
-.liked,
-.react-btn.voted {
-  background:#fee2e2;
-  color:#b91c1c;
-  border-color:#ef4444;
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .card h3 {
-  font-size:17px;
-  line-height:1.6;
-  margin:12px 0 8px;
+  font-size: 17px;
+  margin: 12px 0;
 }
 
 .card p {
-  font-size:14px;
-  color:var(--muted);
-  margin:0 0 14px;
-  flex:1;
-  display:-webkit-box;
-  -webkit-line-clamp:3;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+  color: var(--muted);
+  font-size: 14px;
+  flex: 1;
 }
 
 .card-footer {
-  border-top:1px solid var(--border);
-  padding-top:12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
 .read-btn {
-  border:0;
-  border-radius:8px;
-  background:var(--primary);
-  color:white;
-  font-weight:700;
-  padding:8px 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
 }
 
-.meta-col {
-  text-align:left;
-  font-size:12px;
-  color:var(--muted);
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: left;
 }
 
 .time-ago {
-  display:block;
-  color:var(--accent);
-  font-weight:700;
+  display: block;
+  color: var(--accent);
+}
+
+.like-btn {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 4px 10px;
+}
+
+.like-btn.liked {
+  background: #fee2e2;
+  color: #dc2626;
 }
 
 .modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#000b;
-  overflow:auto;
-  padding:16px;
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 20px;
 }
 
-.modal.open {display:block}
+.modal.open {
+  display: block;
+}
 
 .modal-content {
-  background:var(--card);
-  max-width:780px;
-  margin:24px auto;
-  border-radius:14px;
-  overflow:hidden;
+  background: var(--card);
+  max-width: 780px;
+  margin: 20px auto;
+  border-radius: 14px;
+  overflow: hidden;
 }
 
 .modal-header {
-  background:var(--primary);
-  color:white;
-  padding:12px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+  background: var(--primary);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
 }
 
 .close-btn {
-  background:none;
-  color:white;
-  border:0;
-  font-size:28px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 26px;
 }
 
-.modal-body {padding:22px}
+.modal-body {
+  padding: 20px;
+}
 
 .modal-body img {
-  width:100%;
-  max-height:420px;
-  object-fit:cover;
-  border-radius:10px;
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
 }
-
-.modal-body h2 {font-size:23px}
 
 .article-text {
-  white-space:pre-line;
-  line-height:2;
+  white-space: pre-line;
+  line-height: 2;
 }
 
-.source-box {
-  background:#10b98115;
-  border-right:4px solid var(--primary);
-  padding:14px;
-  border-radius:8px;
-  margin:20px 0;
+.source-link {
+  display: block;
+  margin: 20px 0;
+  color: var(--accent);
 }
-
-.source-box a {color:var(--accent)}
 
 .reactions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  border-top:1px solid var(--border);
-  padding-top:14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reactions button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.reactions button.selected {
+  background: #d1fae5;
+  color: #065f46;
 }
 
 footer {
-  text-align:center;
-  border-top:1px solid var(--border);
-  padding:28px 16px;
-  margin-top:40px;
-  color:var(--muted);
-  display:grid;
-  justify-items:center;
-  gap:12px;
-}
-
-.rating-box,
-.site-counter {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:10px 20px;
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  color: var(--muted);
 }
 
 .stars button {
-  font-size:27px;
-  border:0;
-  background:none;
-  color:#cbd5e1;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #cbd5e1;
 }
 
-.stars button.active {color:#f59e0b}
-
-.site-counter {
-  color:var(--primary);
-  font-weight:800;
+.stars button.active {
+  color: #f59e0b;
 }
 
-.notice {
-  grid-column:1/-1;
-  text-align:center;
-  padding:24px;
-  color:var(--muted);
+@media (max-width: 600px) {
+  .header-tools {
+    width: 100%;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .rates {
+    width: 100%;
+  }
 }
 
-button:focus-visible,
-a:focus-visible,
-select:focus-visible {
-  outline:3px solid var(--accent);
-  outline-offset:2px;
-}
-
-@media(max-width:600px) {
-  .header-left,.tools-col {width:100%}
-  .search-input {width:100%}
-  .rates-box {width:100%}
-  .modal-body {padding:14px}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
 }
 </style>
 </head>
@@ -467,49 +428,41 @@ select:focus-visible {
 
 <header>
   <div class="header-inner">
+
     <div>
-      <h1>الغابة نيوز | Ghaba News</h1>
-      <p>مُجمّع الأخبار السورية والمحلية والسياسة والطب والاقتصاد والرياضة والتكنولوجيا والترندات</p>
+      <h1>🌿 الغابة نيوز | Ghaba News</h1>
+      <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
     </div>
 
-    <div class="header-left">
-      <div class="tools-col">
-        <input
-          class="search-input"
-          id="search-box"
-          type="search"
-          placeholder="🔍 ابحث في الأخبار..."
-          aria-label="البحث في الأخبار"
-        >
-        <button class="dark-btn" id="dark-toggle">🌙 الوضع الليلي</button>
+    <div class="header-tools">
+
+      <input
+        id="search"
+        class="search-box"
+        placeholder="🔍 ابحث في الأخبار..."
+        aria-label="البحث في الأخبار"
+      >
+
+      <button class="refresh-btn" id="refresh-btn">
+        🔄 تحديث الأخبار
+      </button>
+
+      <button class="dark-btn" id="dark-btn">
+        🌙 الوضع الليلي
+      </button>
+
+      <div class="rates">
+        <div id="clock">دمشق --:--:--</div>
+        <div>💵 الدولار: <b id="usd">غير متاح</b></div>
+        <div>💶 اليورو: <b id="eur">غير متاح</b></div>
+        <div>🪙 الذهب 21: <b id="gold">غير متاح</b></div>
       </div>
 
-      <div class="rates-box">
-        <div class="rates-top">
-          <span>📊 النشرة الاقتصادية</span>
-          <span class="clock-tag" id="live-clock">--:--:--</span>
-        </div>
-
-        <div class="rate-line">
-          <span>💵 الدولار:</span>
-          <b id="rate-usd">غير متاح</b>
-        </div>
-
-        <div class="rate-line">
-          <span>💶 اليورو:</span>
-          <b id="rate-eur">غير متاح</b>
-        </div>
-
-        <div class="rate-line">
-          <span>🪙 الذهب عيار 21:</span>
-          <b id="rate-gold">غير متاح</b>
-        </div>
-      </div>
     </div>
   </div>
 </header>
 
-<nav id="nav-bar" aria-label="أقسام الأخبار">
+<nav id="nav">
   <button class="active" data-cat="الكل">الرئيسية</button>
   <button data-cat="أخبار سوريا">أخبار سوريا</button>
   <button data-cat="سياسة">سياسة</button>
@@ -520,71 +473,63 @@ select:focus-visible {
   <button data-cat="تكنولوجيا">تكنولوجيا</button>
   <button data-cat="تريندات منوعات">تريندات منوعات</button>
 
-  <select id="archive-select" aria-label="الأرشيف">
-    <option value="live">📅 أرشيف الأيام (اليوم)</option>
+  <select id="archive">
+    <option value="live">📅 أخبار اليوم</option>
   </select>
 </nav>
 
 <main class="container">
+
   <div class="ticker">
-    <div class="ticker-label">عاجل الآن</div>
+    <div class="ticker-label">🔴 عاجل الآن</div>
     <div class="ticker-window">
-      <div class="ticker-track" id="breaking-news">
-        جاري تحميل أحدث العناوين...
+      <div id="ticker-track" class="ticker-track">
+        جاري تحميل العناوين...
       </div>
     </div>
   </div>
 
-  <div class="grid" id="news-grid" aria-live="polite">
-    <p class="notice">جاري تحميل الأخبار...</p>
+  <div class="status" id="status">
+    جاري تحميل أحدث الأخبار...
   </div>
+
+  <div class="grid" id="news"></div>
+
 </main>
 
-<div
-  class="modal"
-  id="article-modal"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="modal-title"
->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-content">
+
     <div class="modal-header">
-      <span id="modal-cat"></span>
-      <button class="close-btn" id="close-modal" aria-label="إغلاق">×</button>
+      <span id="modal-category"></span>
+      <button class="close-btn" id="close">×</button>
     </div>
 
     <div class="modal-body">
-      <img id="modal-img" alt="صورة الخبر">
+      <img id="modal-image" alt="صورة الخبر">
       <h2 id="modal-title"></h2>
-      <div class="article-text" id="modal-desc"></div>
+      <div class="article-text" id="modal-text"></div>
 
-      <div class="source-box">
-        <strong>المصدر الأصلي: </strong>
-        <a
-          id="modal-link"
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-        >افتح الخبر الأصلي ↗</a>
-      </div>
+      <a
+        id="modal-source"
+        class="source-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >قراءة الخبر من المصدر الأصلي ↗</a>
 
-      <div class="reactions" id="modal-reactions"></div>
+      <div class="reactions" id="reactions"></div>
     </div>
+
   </div>
 </div>
 
 <footer>
-  <div class="rating-box">
-    <strong>قيّم تجربتك في موقع الغابة نيوز</strong>
-    <div class="stars" id="star-rating" aria-label="تقييم الموقع"></div>
-    <div id="rating-msg">اضغط على النجوم للتقييم</div>
-  </div>
+  <h3>⭐ قيّم موقع الغابة نيوز</h3>
+  <div class="stars" id="stars"></div>
+  <p id="rating-message">اختر تقييمك</p>
 
-  <div class="site-counter">
-    👁️ إجمالي زيارات الموقع:
-    <span id="site-visits">غير متاح</span>
-  </div>
-
-  <div>جميع الحقوق محفوظة © 2026 - الغابة نيوز (Ghaba News)</div>
+  <p>👁️ زيارات الموقع: <span id="visits">غير متاح</span></p>
+  <p>© 2026 الغابة نيوز | Ghaba News</p>
 </footer>
 
 <script>
@@ -592,725 +537,707 @@ select:focus-visible {
 
 const $ = id => document.getElementById(id);
 
-const COUNTER_BASE = 'https://api.counterapi.dev/v1/ghabanews24/';
-
-const FALLBACK = 'data:image/svg+xml;charset=UTF-8,' +
+const FALLBACK =
+  'data:image/svg+xml,' +
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">' +
     '<rect width="800" height="450" fill="#0b4f32"/>' +
-    '<text x="400" y="230" text-anchor="middle" fill="white" ' +
-    'font-family="sans-serif" font-size="42">Ghaba News</text></svg>'
+    '<text x="400" y="230" fill="white" text-anchor="middle" ' +
+    'font-size="40">Ghaba News</text></svg>'
   );
 
-let liveArticles = [];
-let shownArticles = [];
-let currentCat = 'الكل';
-let selectedArticle = null;
-let lastFocus = null;
-let requestSerial = 0;
+const COUNTER = 'https://api.counterapi.dev/v1/ghabanews24/';
 
-const safeStore = {
-  get(k) {
-    try { return localStorage.getItem(k) }
-    catch { return null }
-  },
-  set(k,v) {
-    try { localStorage.setItem(k,String(v)) }
-    catch {}
-  },
-  remove(k) {
-    try { localStorage.removeItem(k) }
-    catch {}
-  }
-};
+let liveNews = [];
+let displayedNews = [];
+let activeCategory = 'الكل';
+let currentArticle = null;
+let requestId = 0;
+let newsLoading = false;
 
-function safeUrl(value) {
+function storageGet(key) {
   try {
-    const u = new URL(value,location.href);
-    return ['http:','https:'].includes(u.protocol) ? u.href : null;
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function hashId(str) {
-  let h = 2166136261;
-  for (const c of str) {
-    h ^= c.charCodeAt(0);
-    h = Math.imul(h,16777619);
-  }
-  return 'art_' + (h >>> 0).toString(36);
+function storageSet(key,value) {
+  try {
+    localStorage.setItem(key,String(value));
+  } catch {}
 }
 
-function normalize(row) {
-  if (!row || typeof row !== 'object') return null;
+function validUrl(value) {
+  try {
+    const url = new URL(value,location.href);
 
-  const title = String(row.title || '').trim();
-  if (!title) return null;
+    if (['https:','http:'].includes(url.protocol)) {
+      return url.href;
+    }
+  } catch {}
 
-  const link = safeUrl(row.url || row.link);
-  const iso = row.iso || row.pubDate || row.date || '';
-
-  let ts = Number(row.ts) || 0;
-
-  if (ts > 1e12) ts = Math.floor(ts / 1000);
-
-  if (!ts && iso) {
-    const d = Date.parse(iso);
-    if (Number.isFinite(d)) ts = Math.floor(d / 1000);
-  }
-
-  const id = hashId(link || row.id || title);
-
-  return {
-    id,
-    title,
-    summary:String(
-      row.summary || row.description || row.content || ''
-    ).replace(/<[^>]*>/g,' ').trim(),
-    image:safeUrl(row.image || row.thumbnail) || FALLBACK,
-    category:String(row.category || 'غير مصنف'),
-    source:String(row.source || 'مصدر غير محدد'),
-    link,
-    ts,
-    iso,
-    views:0,
-    likes:0
-  };
+  return null;
 }
 
-function ago(ts) {
+function formatTime(ts) {
   if (!ts) return 'منذ قليل';
 
-  const m = Math.max(
+  const minutes = Math.max(
     0,
     Math.floor((Date.now() - ts * 1000) / 60000)
   );
 
-  if (m < 1) return 'الآن';
-  if (m === 1) return 'منذ دقيقة';
-  if (m === 2) return 'منذ دقيقتين';
-  if (m < 11) return `منذ ${m} دقائق`;
-  if (m < 60) return `منذ ${m} دقيقة`;
+  if (minutes < 1) return 'الآن';
+  if (minutes === 1) return 'منذ دقيقة';
+  if (minutes === 2) return 'منذ دقيقتين';
+  if (minutes < 11) return `منذ ${minutes} دقائق`;
+  if (minutes < 60) return `منذ ${minutes} دقيقة`;
 
-  const h = Math.floor(m / 60);
+  const hours = Math.floor(minutes / 60);
 
-  if (h === 1) return 'منذ ساعة';
-  if (h === 2) return 'منذ ساعتين';
-  if (h < 11) return `منذ ${h} ساعات`;
-  if (h < 24) return `منذ ${h} ساعة`;
+  if (hours === 1) return 'منذ ساعة';
+  if (hours === 2) return 'منذ ساعتين';
+  if (hours < 11) return `منذ ${hours} ساعات`;
+  if (hours < 24) return `منذ ${hours} ساعة`;
 
-  return `منذ ${Math.floor(h / 24)} يوم`;
+  return `منذ ${Math.floor(hours / 24)} يوم`;
 }
 
 function clock() {
-  try {
-    $('live-clock').textContent =
-      'دمشق ' +
-      new Intl.DateTimeFormat('en-GB',{
-        timeZone:'Asia/Damascus',
-        hour:'2-digit',
-        minute:'2-digit',
-        second:'2-digit',
-        hour12:false
-      }).format(new Date());
-  } catch {
-    $('live-clock').textContent = 'التوقيت غير متاح';
-  }
+  $('clock').textContent =
+    'دمشق ' +
+    new Intl.DateTimeFormat('en-GB',{
+      timeZone:'Asia/Damascus',
+      hour:'2-digit',
+      minute:'2-digit',
+      second:'2-digit',
+      hour12:false
+    }).format(new Date());
 }
 
 clock();
 setInterval(clock,1000);
 
-function setTheme(dark) {
-  document.body.classList.toggle('dark',dark);
+function setDark(enabled) {
+  document.body.classList.toggle('dark',enabled);
 
-  $('dark-toggle').textContent = dark
+  $('dark-btn').textContent = enabled
     ? '☀️ الوضع النهاري'
     : '🌙 الوضع الليلي';
 
-  safeStore.set('ghaba_dark',dark ? '1' : '0');
+  storageSet('ghaba_dark',enabled ? '1' : '0');
 }
 
-$('dark-toggle').addEventListener('click',() =>
-  setTheme(!document.body.classList.contains('dark'))
-);
+$('dark-btn').onclick = () => {
+  setDark(!document.body.classList.contains('dark'));
+};
 
-if (safeStore.get('ghaba_dark') === '1') setTheme(true);
+if (storageGet('ghaba_dark') === '1') {
+  setDark(true);
+}
 
-async function fetchJson(path) {
-  const r = await fetch(
-    path + (path.includes('?') ? '&' : '?') + 't=' + Date.now(),
+async function getJson(file) {
+  const separator = file.includes('?') ? '&' : '?';
+
+  const response = await fetch(
+    file + separator + 'v=' + Date.now(),
     {cache:'no-store'}
   );
 
-  if (!r.ok) throw Error('HTTP ' + r.status);
+  if (!response.ok) {
+    throw new Error('HTTP ' + response.status);
+  }
 
-  return r.json();
+  return response.json();
 }
 
-async function loadRates() {
-  try {
-    const d = await fetchJson('rates.json');
+function normalize(item) {
+  if (!item || !item.title) return null;
 
-    if (d && typeof d === 'object') {
-      for (const [key,id] of [
-        ['usd','rate-usd'],
-        ['eur','rate-eur'],
-        ['gold','rate-gold']
-      ]) {
-        if (d[key] != null && String(d[key]).trim()) {
-          $(id).textContent = String(d[key]);
-        }
-      }
+  const url = validUrl(item.url || item.link);
+
+  let ts = Number(item.ts) || 0;
+
+  if (ts > 1e12) {
+    ts = Math.floor(ts / 1000);
+  }
+
+  if (!ts && (item.iso || item.date)) {
+    const parsed = Date.parse(item.iso || item.date);
+
+    if (Number.isFinite(parsed)) {
+      ts = Math.floor(parsed / 1000);
     }
-  } catch(e) {
-    console.warn('Rates unavailable',e);
   }
+
+  return {
+    id:String(item.id || url || item.title),
+    title:String(item.title),
+    summary:String(item.summary || item.description || ''),
+    image:validUrl(item.image) || FALLBACK,
+    url,
+    source:String(item.source || 'مصدر غير محدد'),
+    category:String(item.category || 'أخبار عامة'),
+    ts,
+    views:0,
+    likes:0
+  };
 }
 
-async function stat(key,increment=false) {
-  try {
-    const r = await fetch(
-      COUNTER_BASE +
-      encodeURIComponent(key) +
-      (increment ? '/up' : '')
-    );
+function uniqueNews(rows) {
+  const seen = new Set();
 
-    if (!r.ok) throw Error('Counter failed');
+  return rows.filter(item => {
+    const key = item.url || item.id;
 
-    const d = await r.json();
+    if (seen.has(key)) return false;
 
-    return Number.isFinite(Number(d.count))
-      ? Number(d.count)
-      : null;
-  } catch {
-    return null;
-  }
+    seen.add(key);
+    return true;
+  });
 }
 
-async function visit() {
-  const n = await stat('total_site_visits',true);
+function isSyria(item) {
+  const text = item.title + ' ' + item.summary;
 
-  if (n !== null) {
-    $('site-visits').textContent = n.toLocaleString('ar');
-  }
+  return /سوريا|سورية|السوري|دمشق|حلب|حمص|حماة|إدلب|درعا|اللاذقية|طرطوس|السويداء|دير الزور|الحسكة|الرقة|القنيطرة/.test(text);
 }
 
-function categoryMatch(a) {
-  if (currentCat === 'الكل') return true;
+function categoryMatches(item) {
+  if (activeCategory === 'الكل') return true;
 
-  if (currentCat === 'تريندات منوعات') {
+  if (activeCategory === 'أخبار سوريا') {
+    return isSyria(item);
+  }
+
+  if (activeCategory === 'سياسة') {
+    return [
+      'سياسة',
+      'أخبار عامة',
+      'أخبار إقليمية'
+    ].includes(item.category) && !isSyria(item);
+  }
+
+  if (activeCategory === 'عالمي') {
+    return [
+      'عالمي',
+      'أخبار دولية'
+    ].includes(item.category);
+  }
+
+  if (activeCategory === 'تريندات منوعات') {
     return [
       'تريندات منوعات',
-      'منوعات وغرائب',
-      'ترند'
-    ].includes(a.category);
+      'ترند',
+      'منوعات وغرائب'
+    ].includes(item.category);
   }
 
-  if (currentCat === 'عالمي') {
-    return ['عالمي','أخبار دولية'].includes(a.category);
-  }
-
-  return a.category === currentCat;
+  return item.category === activeCategory;
 }
 
-function render() {
-  const q = $('search-box').value
-    .trim()
-    .toLocaleLowerCase('ar');
+function renderNews() {
+  const search = $('search').value.trim().toLowerCase();
 
-  const list = shownArticles
-    .filter(a =>
-      categoryMatch(a) &&
-      (
-        !q ||
-        (a.title + ' ' + a.summary + ' ' + a.source)
-          .toLocaleLowerCase('ar')
-          .includes(q)
-      )
+  const rows = displayedNews
+    .filter(categoryMatches)
+    .filter(item =>
+      !search ||
+      (item.title + ' ' + item.summary)
+        .toLowerCase()
+        .includes(search)
     )
     .sort((a,b) => b.ts - a.ts);
 
-  const grid = $('news-grid');
+  const grid = $('news');
   grid.replaceChildren();
 
-  if (!list.length) {
-    const p = document.createElement('p');
-    p.className = 'notice';
-
-    p.textContent = shownArticles.length
-      ? 'لا توجد أخبار مطابقة للبحث أو القسم.'
-      : 'لا توجد أخبار متاحة حالياً. تأكد من وجود ملف news.json.';
-
-    grid.append(p);
+  if (!rows.length) {
+    const message = document.createElement('p');
+    message.textContent = 'لا توجد أخبار مطابقة حالياً.';
+    grid.append(message);
     return;
   }
 
-  const frag = document.createDocumentFragment();
+  const fragment = document.createDocumentFragment();
 
-  for (const a of list) {
+  rows.forEach(item => {
     const card = document.createElement('article');
     card.className = 'card';
 
-    const img = document.createElement('img');
-    img.src = a.image;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.onerror = () => {
-      img.onerror = null;
-      img.src = FALLBACK;
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.loading = 'lazy';
+    image.alt = '';
+
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = FALLBACK;
     };
 
     const body = document.createElement('div');
     body.className = 'card-body';
 
-    const top = document.createElement('div');
-    top.className = 'card-top-meta';
-
     const badge = document.createElement('span');
     badge.className = 'badge';
-    badge.textContent = a.category;
-
-    const stats = document.createElement('div');
-    stats.className = 'stats-inline';
-
-    const views = document.createElement('span');
-    views.textContent = '👁️ ';
-
-    const v = document.createElement('b');
-    v.textContent = a.views || '—';
-    views.append(v);
-
-    const like = document.createElement('button');
-    like.className = 'card-like-btn' +
-      (safeStore.get('voted_like_' + a.id) ? ' liked' : '');
-
-    like.textContent = '❤️ ' + (a.likes || '—');
-
-    like.addEventListener('click',() => toggleLike(a,like));
-
-    stats.append(views,like);
-    top.append(badge,stats);
+    badge.textContent = item.category;
 
     const title = document.createElement('h3');
-    title.textContent = a.title;
+    title.textContent = item.title;
 
     const summary = document.createElement('p');
-    summary.textContent = a.summary;
+    summary.textContent = item.summary;
 
-    const foot = document.createElement('div');
-    foot.className = 'card-footer';
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
 
-    const btn = document.createElement('button');
-    btn.className = 'read-btn';
-    btn.textContent = 'اقرأ الخبر';
-
-    btn.addEventListener('click',() => openStory(a));
+    const read = document.createElement('button');
+    read.className = 'read-btn';
+    read.textContent = 'اقرأ الخبر';
+    read.onclick = () => openArticle(item);
 
     const meta = document.createElement('div');
-    meta.className = 'meta-col';
+    meta.className = 'meta';
 
-    const source = document.createElement('span');
-    source.textContent = a.source;
+    const source = document.createElement('div');
+    source.textContent = item.source;
 
     const time = document.createElement('span');
     time.className = 'time-ago';
-    time.dataset.ts = a.ts;
-    time.textContent = ago(a.ts);
+    time.dataset.ts = item.ts;
+    time.textContent = formatTime(item.ts);
 
     meta.append(source,time);
-    foot.append(btn,meta);
 
-    body.append(top,title,summary,foot);
-    card.append(img,body);
-    frag.append(card);
-  }
+    const like = document.createElement('button');
+    like.className = 'like-btn';
+    like.textContent = '❤️ إعجاب';
 
-  grid.append(frag);
+    if (storageGet('like_' + item.id)) {
+      like.classList.add('liked');
+    }
+
+    like.onclick = async () => {
+      const key = 'like_' + item.id;
+
+      if (storageGet(key)) return;
+
+      storageSet(key,'1');
+      like.classList.add('liked');
+      like.disabled = true;
+
+      await counter('like_' + item.id,true);
+    };
+
+    footer.append(read,meta);
+    body.append(badge,title,summary,like,footer);
+    card.append(image,body);
+    fragment.append(card);
+  });
+
+  grid.append(fragment);
 }
 
-function updateTicker(rows) {
-  const track = $('breaking-news');
+function renderTicker() {
+  const track = $('ticker-track');
   track.replaceChildren();
 
-  const top = rows.slice(0,15);
+  const headlines = [...liveNews]
+    .sort((a,b) => b.ts - a.ts)
+    .slice(0,15);
 
-  if (!top.length) {
-    track.textContent = 'لا توجد عناوين حالياً';
+  if (!headlines.length) {
+    track.textContent = 'لا توجد عناوين متاحة';
+    track.style.animation = 'none';
     return;
   }
 
-  for (let repeat=0;repeat<2;repeat++) {
-    for (const a of top) {
-      const link = document.createElement('a');
-      link.href = '#story-' + a.id;
-      link.textContent = '🔴 ' + a.title;
+  track.style.animation = '';
 
-      link.addEventListener('click',e => {
-        e.preventDefault();
-        openStory(a);
-      });
+  for (let copy=0;copy<2;copy++) {
+    const group = document.createElement('div');
+    group.className = 'ticker-group';
 
-      track.append(link);
+    if (copy === 1) {
+      group.setAttribute('aria-hidden','true');
     }
+
+    headlines.forEach(item => {
+      const link = document.createElement('a');
+      link.href = '#story-' + encodeURIComponent(item.id);
+      link.textContent = '🔴 ' + item.title;
+
+      link.onclick = event => {
+        event.preventDefault();
+        openArticle(item);
+      };
+
+      group.append(link);
+    });
+
+    track.append(group);
   }
 }
 
 async function loadNews() {
-  const archive = $('archive-select').value;
+  if (newsLoading) return;
 
-  if (archive !== 'live') return;
+  newsLoading = true;
 
   try {
-    const rows = await fetchJson('news.json');
+    const rows = await getJson('news.json');
 
     if (!Array.isArray(rows)) {
-      throw Error('Expected array');
+      throw new Error('صيغة ملف الأخبار غير صحيحة');
     }
 
-    liveArticles = dedupe(
+    const normalized = uniqueNews(
       rows.map(normalize).filter(Boolean)
     );
 
-    shownArticles = liveArticles;
+    normalized.sort((a,b) => b.ts - a.ts);
 
-    render();
-    updateTicker(liveArticles);
-    restoreHash();
+    liveNews = normalized;
 
-  } catch(e) {
-    console.warn('News unavailable',e);
+    if ($('archive').value === 'live') {
+      displayedNews = liveNews;
+      renderNews();
+    }
 
-    if (!shownArticles.length) render();
+    renderTicker();
+
+    $('status').textContent =
+      '✅ آخر فحص للأخبار: ' +
+      new Intl.DateTimeFormat('ar',{
+        timeZone:'Asia/Damascus',
+        hour:'2-digit',
+        minute:'2-digit'
+      }).format(new Date()) +
+      ' بتوقيت دمشق';
+
+  } catch(error) {
+    console.error(error);
+
+    $('status').textContent =
+      '⚠️ تعذر تحميل الأخبار. تحقق من news.json';
+  } finally {
+    newsLoading = false;
   }
 }
 
-function dedupe(rows) {
-  const seen = new Set();
+async function loadRates() {
+  try {
+    const data = await getJson('rates.json');
 
-  return rows.filter(a => {
-    if (seen.has(a.id)) return false;
-    seen.add(a.id);
-    return true;
-  });
+    $('usd').textContent = data.usd || 'غير متاح';
+    $('eur').textContent = data.eur || 'غير متاح';
+    $('gold').textContent = data.gold || 'غير متاح';
+
+  } catch(error) {
+    console.warn('Rates error',error);
+  }
 }
 
-async function loadArchiveIndex() {
+async function loadArchive() {
   try {
-    const dates = await fetchJson('archive/index.json');
+    const dates = await getJson('archive/index.json');
 
     if (!Array.isArray(dates)) return;
 
-    for (const d of dates) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) continue;
+    const select = $('archive');
 
-      const opt = document.createElement('option');
-      opt.value = d;
-      opt.textContent = '📅 ' + d;
+    dates.forEach(date => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
 
-      $('archive-select').append(opt);
-    }
-  } catch(e) {
-    console.info('Archive index unavailable');
+      const option = document.createElement('option');
+      option.value = date;
+      option.textContent = '📅 ' + date;
+
+      select.append(option);
+    });
+  } catch(error) {
+    console.warn('Archive unavailable',error);
   }
 }
 
-$('archive-select').addEventListener('change',async e => {
-  const value = e.target.value;
-  const serial = ++requestSerial;
+$('archive').onchange = async function() {
+  const value = this.value;
+  const id = ++requestId;
 
   if (value === 'live') {
-    shownArticles = liveArticles;
-    render();
+    displayedNews = liveNews;
+    renderNews();
     return;
   }
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
 
   try {
-    const rows = await fetchJson('archive/' + value + '.json');
+    const rows = await getJson('archive/' + value + '.json');
 
-    if (
-      serial !== requestSerial ||
-      $('archive-select').value !== value
-    ) return;
+    if (id !== requestId) return;
 
     if (!Array.isArray(rows)) {
-      throw Error('Expected array');
+      throw new Error('Invalid archive');
     }
 
-    shownArticles = dedupe(
+    displayedNews = uniqueNews(
       rows.map(normalize).filter(Boolean)
     );
 
-    render();
+    renderNews();
 
   } catch {
-    if (serial === requestSerial) {
-      shownArticles = [];
-      render();
-      alert('تعذر تحميل أرشيف هذا اليوم');
-    }
+    alert('تعذر تحميل الأرشيف');
   }
+};
+
+$('nav').addEventListener('click',event => {
+  const button = event.target.closest('button[data-cat]');
+
+  if (!button) return;
+
+  activeCategory = button.dataset.cat;
+
+  document.querySelectorAll('#nav button').forEach(btn => {
+    btn.classList.toggle('active',btn === button);
+  });
+
+  renderNews();
 });
 
-$('nav-bar').addEventListener('click',e => {
-  const btn = e.target.closest('button[data-cat]');
+$('search').addEventListener('input',renderNews);
 
-  if (!btn) return;
+async function counter(key,increment=false) {
+  try {
+    const response = await fetch(
+      COUNTER +
+      encodeURIComponent(key) +
+      (increment ? '/up' : '')
+    );
 
-  currentCat = btn.dataset.cat;
+    if (!response.ok) return null;
 
-  document.querySelectorAll('#nav-bar button').forEach(b =>
-    b.classList.toggle('active',b === btn)
-  );
+    const data = await response.json();
 
-  render();
-});
+    return Number.isFinite(Number(data.count))
+      ? Number(data.count)
+      : null;
 
-$('search-box').addEventListener('input',render);
-
-async function toggleLike(a,btn) {
-  const key = 'voted_like_' + a.id;
-
-  if (safeStore.get(key)) {
-    alert('تم تسجيل إعجابك سابقاً بهذا الخبر.');
-    return;
+  } catch {
+    return null;
   }
-
-  safeStore.set(key,'1');
-  btn.classList.add('liked');
-  btn.disabled = true;
-
-  const n = await stat('like_' + a.id,true);
-
-  if (n !== null) {
-    a.likes = n;
-  } else {
-    a.likes = (a.likes || 0) + 1;
-  }
-
-  btn.textContent = '❤️ ' + a.likes;
 }
 
-async function openStory(a,push=true) {
-  selectedArticle = a;
-  lastFocus = document.activeElement;
+async function loadVisits() {
+  const count = await counter('total_site_visits',true);
 
-  $('modal-cat').textContent =
-    a.category + ' • ' + a.source;
+  if (count !== null) {
+    $('visits').textContent = count.toLocaleString();
+  }
+}
 
-  $('modal-title').textContent = a.title;
+async function openArticle(item) {
+  currentArticle = item;
 
-  $('modal-desc').textContent = a.summary ||
-    'لا يتوفر نص كامل لهذا الخبر. يمكنك قراءة التفاصيل في المصدر الأصلي.';
+  $('modal-category').textContent =
+    item.category + ' • ' + item.source;
 
-  const img = $('modal-img');
-  img.src = a.image;
+  $('modal-title').textContent = item.title;
 
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = FALLBACK;
+  $('modal-text').textContent =
+    item.summary ||
+    'لا يتوفر ملخص لهذا الخبر. يمكنك قراءة التفاصيل في المصدر الأصلي.';
+
+  const image = $('modal-image');
+  image.src = item.image;
+
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = FALLBACK;
   };
 
-  const link = $('modal-link');
+  const source = $('modal-source');
 
-  link.textContent = a.link
-    ? 'المصدر الأصلي: ' + a.source + ' ↗'
-    : 'رابط المصدر غير متوفر';
-
-  if (a.link) {
-    link.href = a.link;
-    link.hidden = false;
+  if (item.url) {
+    source.href = item.url;
+    source.hidden = false;
   } else {
-    link.removeAttribute('href');
-    link.hidden = true;
+    source.removeAttribute('href');
+    source.hidden = true;
   }
 
-  const reactions = $('modal-reactions');
+  const reactions = $('reactions');
   reactions.replaceChildren();
 
-  for (const [type,label] of [
+  [
     ['like','👍 أعجبني'],
-    ['imp','🔥 مهم'],
+    ['important','🔥 مهم'],
     ['wow','😮 مفاجئ']
-  ]) {
-    const btn = document.createElement('button');
+  ].forEach(([type,label]) => {
+    const button = document.createElement('button');
+    button.textContent = label;
 
-    btn.className = 'react-btn' +
-      (
-        safeStore.get('modal_vote_' + a.id) === type
-          ? ' voted'
-          : ''
-      );
+    const key = 'reaction_' + item.id;
 
-    btn.textContent = label;
+    if (storageGet(key) === type) {
+      button.classList.add('selected');
+    }
 
-    btn.addEventListener('click',() => {
-      safeStore.set('modal_vote_' + a.id,type);
+    button.onclick = () => {
+      storageSet(key,type);
 
-      reactions.querySelectorAll('.react-btn').forEach(b =>
-        b.classList.remove('voted')
-      );
+      reactions.querySelectorAll('button').forEach(btn => {
+        btn.classList.remove('selected');
+      });
 
-      btn.classList.add('voted');
-    });
+      button.classList.add('selected');
+    };
 
-    reactions.append(btn);
-  }
+    reactions.append(button);
+  });
 
   const share = document.createElement('button');
-  share.className = 'react-btn';
   share.textContent = '🔗 نسخ رابط الخبر';
 
-  share.addEventListener('click',async () => {
-    const url =
-      location.href.split('#')[0] + '#story-' + a.id;
+  share.onclick = async () => {
+    const link =
+      location.href.split('#')[0] +
+      '#story-' +
+      encodeURIComponent(item.id);
 
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(link);
       share.textContent = '✅ تم نسخ الرابط';
     } catch {
-      prompt('انسخ الرابط:',url);
+      prompt('انسخ الرابط:',link);
     }
-  });
+  };
 
   reactions.append(share);
 
-  $('article-modal').classList.add('open');
+  $('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
-  $('close-modal').focus();
 
-  if (push && location.hash !== '#story-' + a.id) {
-    history.pushState(
-      {story:a.id},
-      '',
-      '#story-' + a.id
-    );
+  const hash = '#story-' + encodeURIComponent(item.id);
+
+  if (location.hash !== hash) {
+    history.pushState(null,'',hash);
   }
 
-  if (!a._counted) {
-    a._counted = true;
-
-    const n = await stat(a.id,true);
-
-    if (n !== null) {
-      a.views = n;
-      render();
-    }
-  }
+  await counter(item.id,true);
 }
 
-function closeStory(clearHash=true) {
-  $('article-modal').classList.remove('open');
+function closeArticle() {
+  $('modal').classList.remove('open');
   document.body.style.overflow = '';
-  selectedArticle = null;
+  currentArticle = null;
 
-  if (clearHash && location.hash.startsWith('#story-')) {
+  if (location.hash.startsWith('#story-')) {
     history.replaceState(
       null,
       '',
       location.pathname + location.search
     );
   }
-
-  if (lastFocus?.isConnected) lastFocus.focus();
 }
 
-$('close-modal').addEventListener('click',() => closeStory());
+$('close').onclick = closeArticle;
 
-$('article-modal').addEventListener('click',e => {
-  if (e.target === $('article-modal')) closeStory();
+$('modal').onclick = event => {
+  if (event.target === $('modal')) closeArticle();
+};
+
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape') closeArticle();
 });
 
-document.addEventListener('keydown',e => {
-  if (
-    e.key === 'Escape' &&
-    $('article-modal').classList.contains('open')
-  ) {
-    closeStory();
-  }
-});
-
-function restoreHash() {
-  const id = decodeURIComponent(location.hash.slice(7));
-
+function restoreArticle() {
   if (!location.hash.startsWith('#story-')) {
-    if (selectedArticle) closeStory(false);
+    if (currentArticle) {
+      $('modal').classList.remove('open');
+      document.body.style.overflow = '';
+      currentArticle = null;
+    }
     return;
   }
 
-  const a =
-    liveArticles.find(x => x.id === id) ||
-    shownArticles.find(x => x.id === id);
+  const id = decodeURIComponent(location.hash.slice(7));
 
-  if (a && selectedArticle?.id !== id) {
-    openStory(a,false);
+  const item = liveNews.find(article => article.id === id);
+
+  if (item && currentArticle?.id !== id) {
+    openArticle(item);
   }
 }
 
-window.addEventListener('popstate',restoreHash);
-window.addEventListener('hashchange',restoreHash);
+window.addEventListener('popstate',restoreArticle);
 
 function renderStars() {
-  const n = Number(safeStore.get('ghaba_star_vote')) || 0;
-  const box = $('star-rating');
+  const saved = Number(storageGet('ghaba_rating')) || 0;
+  const box = $('stars');
 
   box.replaceChildren();
 
   for (let i=1;i<=5;i++) {
-    const b = document.createElement('button');
+    const button = document.createElement('button');
+    button.textContent = '★';
 
-    b.textContent = '★';
-    b.className = i <= n ? 'active' : '';
+    if (i <= saved) button.classList.add('active');
 
-    b.setAttribute('aria-label',i + ' من 5 نجوم');
+    button.onclick = async () => {
+      const previous = Number(storageGet('ghaba_rating')) || 0;
 
-    b.addEventListener('click',async () => {
-      const previous =
-        Number(safeStore.get('ghaba_star_vote')) || 0;
-
-      safeStore.set('ghaba_star_vote',i);
+      storageSet('ghaba_rating',i);
       renderStars();
 
-      $('rating-msg').textContent =
-        'شكراً لتقييمك (' + i + ' من 5 نجوم) ⭐';
-
       if (!previous) {
-        await stat('star_votes_count',true);
+        await counter('star_votes_count',true);
       }
-    });
+    };
 
-    box.append(b);
+    box.append(button);
   }
 
-  if (n) {
-    $('rating-msg').textContent =
-      'تقييمك: ' + n + ' من 5 نجوم ⭐';
+  if (saved) {
+    $('rating-message').textContent =
+      'شكراً لتقييمك: ' + saved + ' من 5 نجوم ⭐';
   }
 }
 
-renderStars();
-
-function refreshRelativeTimes() {
-  document.querySelectorAll('.time-ago[data-ts]').forEach(el => {
-    el.textContent = ago(Number(el.dataset.ts));
+function updateRelativeTimes() {
+  document.querySelectorAll('.time-ago').forEach(element => {
+    element.textContent = formatTime(Number(element.dataset.ts));
   });
 }
 
-loadRates();
+$('refresh-btn').onclick = () => {
+  loadNews();
+  loadRates();
+};
+
 loadNews();
-loadArchiveIndex();
-visit();
+loadRates();
+loadArchive();
+loadVisits();
+renderStars();
 
 setInterval(() => {
   loadNews();
   loadRates();
-},120000);
+},60000);
 
-setInterval(refreshRelativeTimes,30000);
+setInterval(updateRelativeTimes,30000);
 
+document.addEventListener('visibilitychange',() => {
+  if (!document.hidden) {
+    loadNews();
+    loadRates();
+  }
+});
 </script>
+
 </body>
 </html>
