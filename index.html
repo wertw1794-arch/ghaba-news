@@ -1237,6 +1237,18 @@ document.addEventListener('visibilitychange',() => {
     loadRates();
   }
 });
+ (function() {
+  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
+  if (mq) {
+    mq.setAttribute('scrollamount', '2');
+    mq.onmouseover = () => mq.stop();
+    mq.onmouseout = () => mq.start();
+  }
+  const st = document.createElement('style');
+  st.textContent = `.ticker-text { animation-duration: 75s !important; }`;
+  document.head.appendChild(st);
+})();
+ 
 </script>
 
 </body>
