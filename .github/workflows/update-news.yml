@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Update news
-        run: python update_news.py
+        run: python fetch_news.py
 
       - name: Commit updated news
         run: |
