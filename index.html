@@ -63,15 +63,22 @@ header {
   gap: 15px;
 }
 
+.brand {
+  text-align: right;
+}
+
 .brand h1 {
   margin: 0;
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .brand p {
-  margin: 4px 0 0;
+  margin: 4px 36px 0 0;
   color: #d1fae5;
   font-size: 13.5px;
 }
@@ -515,6 +522,7 @@ footer {
     width: 100%;
     justify-content: space-between;
   }
+  .brand p { margin-right: 0; }
   .search-box { width: 100%; }
   .rate-pill { flex: 1 1 calc(50% - 10px); justify-content: center; }
   .clock-box { width: 100%; justify-content: center; }
@@ -531,7 +539,7 @@ footer {
   <div class="header-inner">
     <div class="header-top">
       <div class="brand">
-        <h1>🌲 الغابة نيوز | Ghaba News</h1>
+        <h1><span>🌲</span><span>الغابة نيوز | Ghaba News</span></h1>
         <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
       </div>
 
@@ -558,7 +566,7 @@ footer {
           <b id="eur">جاري التحديث...</b>
         </div>
         <div class="rate-pill">
-          <span class="lbl">🪙 الذهب 21:</span>
+          <span class="lbl">🪙 غرام الذهب 21:</span>
           <b id="gold">جاري التحديث...</b>
         </div>
       </div>
@@ -777,28 +785,18 @@ function sortSportPriority(list) {
   });
 }
 
+// ترتيب زمني صارم من الأحدث (منذ دقائق) للأقدم مع منع تكرار نفس المصدر بالتتالي
 function scatterBySource(list) {
   const sorted = [...list].sort((a, b) => b.ts - a.ts);
-  const bySrc = {};
-  sorted.forEach(a => {
-    const s = a.source || 'عام';
-    (bySrc[s] = bySrc[s] || []).push(a);
-  });
-  const srcs = Object.keys(bySrc);
-  const out = [];
-  let idx = 0;
-  let added = true;
-  while (added) {
-    added = false;
-    for (const s of srcs) {
-      if (bySrc[s][idx]) {
-        out.push(bySrc[s][idx]);
-        added = true;
-      }
-    }
-    idx++;
+  const result = [];
+  const pool = [...sorted];
+  while (pool.length) {
+    const lastSrc = result.length ? result[result.length - 1].source : null;
+    let pickIdx = pool.findIndex(item => item.source !== lastSrc);
+    if (pickIdx === -1) pickIdx = 0;
+    result.push(pool.splice(pickIdx, 1)[0]);
   }
-  return out;
+  return result;
 }
 
 function buildHomeMix(list) {

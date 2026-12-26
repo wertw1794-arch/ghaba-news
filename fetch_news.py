@@ -5,7 +5,8 @@ from datetime import datetime, timezone
 
 HDR = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-    "Accept-Language": "ar,en-US;q=0.9,en;q=0.8"
+    "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+    "Cache-Control": "no-cache"
 }
 
 SYRIA_RE = re.compile(r"سوريا|سوري|دمشق|حلب|حمص|حماة|اللاذقية|طرطوس|إدلب|درعا|السويداء|دير الزور|الحسكة|الرقة|القنيطرة|تدمر|منبج|عفرين|الليرة السورية|سانا")
@@ -29,6 +30,7 @@ FEEDS = [
     ("حلب اليوم", "https://halabtodaytv.net/feed", "أخبار سوريا"),
 
     ("الجزيرة نت", "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "سياسة"),
+    ("الجزيرة عاجل", "https://www.aljazeera.net/xml/rss/all.xml", "سياسة"),
     ("العربية", "https://www.alarabiya.net/tools/mrss", "سياسة"),
     ("سكاي نيوز عربية", "https://www.skynewsarabia.com/rss.xml", "سياسة"),
     ("العربي الجديد", "https://www.alaraby.co.uk/rss", "سياسة"),
@@ -71,13 +73,18 @@ FEEDS = [
     ("BBC Culture", "https://www.bbc.com/culture/feed.rss", "تريندات منوعات"),
 ]
 
-def fmt_pair(new_val_str):
+def fmt_pair(val_str):
     try:
-        val = float(new_val_str.replace(",", ""))
-        old_val = int(round(val * 100))
-        return f"{val:,.2f} ل.س ({old_val:,} قديمة)"
+        val = float(val_str.replace(",", ""))
+        if val >= 1000:
+            new_val = val / 100.0
+            old_val = int(round(val))
+        else:
+            new_val = val
+            old_val = int(round(val * 100))
+        return f"{new_val:,.2f} جديدة | {old_val:,} قديمة"
     except Exception:
-        return f"{new_val_str} ل.س"
+        return f"{val_str} ل.س"
 
 def update_rates():
     rates = {"usd": "غير متاح", "eur": "غير متاح", "gold": "غير متاح"}
@@ -133,7 +140,7 @@ def update_rates():
     except Exception as e:
         print("syfatora gold error:", e)
 
-    # 2. مصادر احتياطية تلقائية في حال تعذر أي قيمة
+    # 2. مصادر احتياطية تلقائية مع تنسيق العملة الجديدة والقديمة معاً
     if not (usd_found and eur_found):
         try:
             sp = requests.get("https://sp-today.com/", headers=HDR, timeout=10)
@@ -142,12 +149,12 @@ def update_rates():
                 if not usd_found:
                     mu = re.search(r"الدولار\s*الأمريكي[^\d]*(\d[\d,.]+)[^\d]+(\d[\d,.]+)", sptxt)
                     if mu:
-                        rates["usd"] = f"شراء {mu.group(1)} | مبيع {mu.group(2)} ل.س"
+                        rates["usd"] = fmt_pair(mu.group(2))
                         usd_found = True
                 if not eur_found:
                     me = re.search(r"اليورو[^\d]*(\d[\d,.]+)[^\d]+(\d[\d,.]+)", sptxt)
                     if me:
-                        rates["eur"] = f"شراء {me.group(1)} | مبيع {me.group(2)} ل.س"
+                        rates["eur"] = fmt_pair(me.group(2))
                         eur_found = True
         except Exception:
             pass
@@ -226,11 +233,15 @@ def grab_feed(item):
     src, url, cat = item
     out = []
     try:
-        resp = requests.get(url, headers=HDR, timeout=6)
+        sep = "&" if "?" in url else "?"
+        fresh_url = f"{url}{sep}_t={int(time.time())}"
+        resp = requests.get(fresh_url, headers=HDR, timeout=6)
         parsed = feedparser.parse(resp.content)
         if not parsed.entries:
             parsed = feedparser.parse(url)
-        for row in parsed.entries[:3]:
+        entries = list(parsed.entries)
+        entries.sort(key=lambda r: calendar.timegm(r.get("published_parsed") or r.get("updated_parsed") or time.gmtime(0)), reverse=True)
+        for row in entries[:4]:
             t = row.get("title", "").strip()
             u = row.get("link", "").strip()
             if not t or not u:
@@ -260,9 +271,10 @@ def grab_feed(item):
 if __name__ == "__main__":
     update_rates()
     batches = list(concurrent.futures.ThreadPoolExecutor(max_workers=40).map(grab_feed, FEEDS))
-    mixed = [art for i in range(3) for b in batches if i < len(b) for art in [b[i]]]
+    all_arts = [art for b in batches for art in b]
+    all_arts.sort(key=lambda x: x["ts"], reverse=True)
     seen = set()
-    unique = [x for x in mixed if not (x["id"] in seen or seen.add(x["id"]))][:200]
+    unique = [x for x in all_arts if not (x["id"] in seen or seen.add(x["id"]))][:220]
     print(f"Fetched {len(unique)} unique articles")
 
     if len(unique) > 0:
