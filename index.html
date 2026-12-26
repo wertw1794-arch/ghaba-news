@@ -1252,7 +1252,7 @@ document.addEventListener('visibilitychange',() => {
   const h1 = document.querySelector('header h1');
   if (h1 && !h1.dataset.logoFixed) {
     h1.dataset.logoFixed = '1';
-    h1.innerHTML = '🌲🌳 ' + h1.textContent.replace(/[🌿🌲🌳🍃]/g, '').trim();
+    h1.innerHTML = '🌲 ' + h1.textContent.replace(/[🌿🌲🌳🍃]/g, '').trim();
   }
   const fallback = 'https://placehold.co';
   setInterval(() => {
@@ -1261,6 +1261,17 @@ document.addEventListener('visibilitychange',() => {
       img.onerror = () => { img.src = fallback; };
     });
   }, 1000);
+})();
+ (function() {
+  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
+  if (mq) {
+    mq.setAttribute('scrollamount', '2');
+    mq.onmouseover = () => mq.stop();
+    mq.onmouseout = () => mq.start();
+  }
+  const s = document.createElement('style');
+  s.textContent = `.ticker-text { animation-duration: 85s !important; }`;
+  document.head.appendChild(s);
 })();
  
 </script>
