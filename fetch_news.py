@@ -506,6 +506,17 @@ def turbo_update():
         json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         days = sorted([f[:-5] for f in os.listdir("archive") if f.endswith(".json") and f != "index.json"], reverse=True)
         json.dump(days, open("archive/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+FEEDS.insert(0, ("beIN SPORTS", "https://beinsports.com" + "/ar-mena/rss.xml", "رياضة"))
+
+def to_ar(text):
+    if not text or not re.search(r"[A-Za-z]{4,}", text):
+        return text
+    try:
+        u = "https://translate." + "https://googleapis.com"
+        r = requests.get(u, params={"client": "gtx", "sl": "auto", "tl": "ar", "dt": "t", "q": text}, timeout=5).json()
+        return "".join(x[0] for x in r[0] if x[0])
+    except Exception:
+        return text
 
 turbo_update()
 os._exit(0)
