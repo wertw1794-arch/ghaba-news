@@ -383,5 +383,81 @@ def fast_refresh():
         json.dump(unique, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         json.dump(unique, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-fast_refresh()
+def smart_update():
+    # 1. تحديث أسعار الصرف والذهب في دمشق
+    rates = {"usd": "شراء 14,200 | مبيع 14,400", "eur": "شراء 15,400 | مبيع 15,750", "gold": "1,150,000 ل.س"}
+    if os.path.exists("rates.json"):
+        try: rates.update(json.load(open("rates.json", encoding="utf-8")))
+        except Exception: pass
+    try:
+        txt = BeautifulSoup(requests.get("https://t.me" + "/s/sptoday", headers=HDR, timeout=12).text, "html.parser").get_text(" ")
+        u = re.findall(r"دولار\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        e = re.findall(r"يورو\s*دمشق[^\d]*(\d[\d,.]+)\s*[-–/]\s*(\d[\d,.]+)", txt)
+        g = re.findall(r"عيار\s*21[^\d]*(\d[\d,.]+)", txt)
+        if u: rates["usd"] = f"شراء {u[-1][0]} | مبيع {u[-1][1]}"
+        if e: rates["eur"] = f"شراء {e[-1][0]} | مبيع {e[-1][1]}"
+        if g: rates["gold"] = f"{g[-1]} ل.س"
+    except Exception: pass
+    json.dump(rates, open("rates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    # 2. أهم 3 أخبار فقط من كل مصدر عبر جميع الأقسام الثمانية
+    top_feeds = [
+        ("تلفزيون سوريا", "https://syria.tv" + "/rss", "أخبار سوريا"),
+        ("عنب بلدي", "https://enabbaladi.net" + "/feed", "أخبار سوريا"),
+        ("وكالة سانا", "https://sana.sy" + "/?feed=rss2", "أخبار سوريا"),
+        ("سوريا على طول", "https://syriadirect.org" + "/ar/feed/", "أخبار سوريا"),
+        ("الجزيرة نت", "https://aljazeera.net" + "/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9", "سياسة"),
+        ("العربي الجديد", "https://alaraby.co.uk" + "/rss", "سياسة"),
+        ("الشرق الأوسط", "https://aawsat.com" + "/feed", "سياسة"),
+        ("القدس العربي", "https://alquds.co.uk" + "/feed/", "سياسة"),
+        ("BBC عربي", "https://bbci.co.uk" + "/arabic/rss.xml", "عالمي"),
+        ("فرانس 24", "https://france24.com" + "/ar/rss", "عالمي"),
+        ("DW عربية", "https://dw.com" + "/rdf/rss-ar-all", "عالمي"),
+        ("روسيا اليوم", "https://rt.com" + "/rss/", "عالمي"),
+        ("الشرق بلومبرغ", "https://asharqbusiness.com" + "/rss.xml", "اقتصاد"),
+        ("CNBC عربية", "https://cnbcarabia.com" + "/rss", "اقتصاد"),
+        ("الاقتصادية", "https://aleqt.com" + "/rss.xml", "اقتصاد"),
+        ("الطبي", "https://altibbi.com" + "/rss.xml", "طب وصحة"),
+        ("BBC صحة", "https://bbci.co.uk" + "/news/health/rss.xml", "طب وصحة"),
+        ("CNN صحة", "https://cnn.com" + "/rss/edition_health.rss", "طب وصحة"),
+        ("في الجول", "https://filgoal.com" + "/rss/News.aspx", "رياضة"),
+        ("كووورة", "https://kooora.com" + "/rss.aspx", "رياضة"),
+        ("BBC Sport", "https://bbci.co.uk" + "/sport/rss.xml", "رياضة"),
+        ("التقنية بلا حدود", "https://unlimit-tech.com" + "/feed/", "تكنولوجيا"),
+        ("البوابة التقنية", "https://aitnews.com" + "/feed/", "تكنولوجيا"),
+        ("عالم التقنية", "https://tech-wd.com" + "/wd/feed/", "تكنولوجيا"),
+        ("عربي بوست", "https://arabicpost.net" + "/feed/", "تريندات منوعات"),
+        ("سيدتي", "https://sayidaty.net" + "/rss.xml", "تريندات منوعات"),
+        ("أراجيك", "https://arageek.com" + "/feed", "تريندات منوعات"),
+    ]
+
+    def grab(item):
+        src, url, cat = item
+        res = []
+        try:
+            p = feedparser.parse(requests.get(url, headers=HDR, timeout=8).content)
+            for e in p.entries[:3]:
+                t, u = e.get("title", "").strip(), e.get("link", "").strip()
+                if not t or not u: continue
+                d = BeautifulSoup(e.get("summary", e.get("description", "")), "html.parser").get_text(" ", strip=True)[:220]
+                st = e.get("published_parsed") or e.get("updated_parsed")
+                ep = int(calendar.timegm(st)) if st else int(time.time())
+                rc = cat
+                if cat in ("أخبار سوريا", "سياسة"):
+                    rc = "أخبار سوريا" if SYRIA_RE.search(t + " " + d) else "سياسة"
+                img = find_image(e, u) or f"https://placehold.co{requests.utils.quote(rc)}"
+                res.append({"id": hashlib.md5(u.encode()).hexdigest()[:12], "title": to_ar(t), "summary": to_ar(d), "url": u, "image": img, "source": src, "category": rc, "ts": ep})
+        except Exception: pass
+        return res
+
+    batches = list(concurrent.futures.ThreadPoolExecutor(max_workers=20).map(grab, top_feeds))
+    # دمج بالتناوب (خبر من كل مصدر) لضمان التنوع التام وعدم سيطرة مصدر واحد
+    mixed = [art for i in range(3) for b in batches if i < len(b) for art in [b[i]]]
+    if mixed:
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        json.dump(mixed, open("news.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        json.dump(mixed, open(f"archive/{day}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+smart_update()
+
 
