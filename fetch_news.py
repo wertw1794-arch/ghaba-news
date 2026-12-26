@@ -147,7 +147,7 @@ def grab_feed(item):
                 "title": t, "summary": d, "url": u, "image": get_img(row),
                 "source": src, "category": rc, "ts": ep
             })
-        except Exception as e:
+    except Exception as e:
         print(f"Error in {src}: {e}")
     return out
 
