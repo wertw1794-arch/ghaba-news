@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>الغابة نيوز | Ghaba News</title>
-
 <style>
 :root {
   --primary: #0b4f32;
@@ -25,9 +23,7 @@ body.dark {
   --border: #334155;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -37,13 +33,8 @@ body {
   line-height: 1.7;
 }
 
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
 
 header {
   background: linear-gradient(135deg, #073823, #0b4f32);
@@ -61,16 +52,8 @@ header {
   gap: 20px;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 27px;
-}
-
-header p {
-  margin: 5px 0;
-  color: #d1fae5;
-  font-size: 13px;
-}
+header h1 { margin: 0; font-size: 27px; }
+header p { margin: 5px 0; color: #d1fae5; font-size: 13px; }
 
 .header-tools {
   display: flex;
@@ -101,9 +84,7 @@ header p {
   font-size: 13px;
 }
 
-.rates div {
-  margin: 3px 0;
-}
+.rates div { margin: 3px 0; }
 
 nav {
   position: sticky;
@@ -126,8 +107,7 @@ nav button {
   font-weight: bold;
 }
 
-nav button.active,
-nav button:hover {
+nav button.active, nav button:hover {
   background: var(--primary);
   color: white;
 }
@@ -175,7 +155,7 @@ nav select {
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerMove 55s linear infinite;
+  animation: tickerMove 110s linear infinite;
 }
 
 .ticker-group {
@@ -192,18 +172,11 @@ nav select {
   font-weight: bold;
 }
 
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
-}
+.ticker:hover .ticker-track { animation-play-state: paused; }
 
 @keyframes tickerMove {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
 }
 
 .status {
@@ -245,6 +218,7 @@ nav select {
 
 .badge {
   display: inline-block;
+  align-self: flex-start;
   background: #d1fae5;
   color: #065f46;
   border-radius: 12px;
@@ -253,20 +227,13 @@ nav select {
   font-weight: bold;
 }
 
-.card h3 {
-  font-size: 17px;
-  margin: 12px 0;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-  flex: 1;
-}
+.card h3 { font-size: 17px; margin: 12px 0; }
+.card p { color: var(--muted); font-size: 14px; flex: 1; }
 
 .card-footer {
   border-top: 1px solid var(--border);
   padding-top: 12px;
+  margin-top: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -287,12 +254,10 @@ nav select {
   text-align: left;
 }
 
-.time-ago {
-  display: block;
-  color: var(--accent);
-}
+.time-ago { display: block; color: var(--accent); }
 
 .like-btn {
+  align-self: flex-start;
   border: 1px solid var(--border);
   border-radius: 15px;
   background: var(--bg);
@@ -304,7 +269,6 @@ nav select {
   background: #fee2e2;
   color: #dc2626;
 }
-
 .modal {
   display: none;
   position: fixed;
@@ -315,9 +279,7 @@ nav select {
   padding: 20px;
 }
 
-.modal.open {
-  display: block;
-}
+.modal.open { display: block; }
 
 .modal-content {
   background: var(--card);
@@ -333,6 +295,7 @@ nav select {
   padding: 15px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .close-btn {
@@ -342,15 +305,24 @@ nav select {
   font-size: 26px;
 }
 
-.modal-body {
-  padding: 20px;
-}
+.modal-body { padding: 20px; }
 
 .modal-body img {
   width: 100%;
   max-height: 400px;
   object-fit: cover;
   border-radius: 10px;
+}
+
+.tr-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 10px 0;
+  display: inline-block;
 }
 
 .article-text {
@@ -398,58 +370,30 @@ footer {
   color: #cbd5e1;
 }
 
-.stars button.active {
-  color: #f59e0b;
-}
+.stars button.active { color: #f59e0b; }
 
 @media (max-width: 600px) {
-  .header-tools {
-    width: 100%;
-  }
-
-  .search-box {
-    width: 100%;
-  }
-
-  .rates {
-    width: 100%;
-  }
+  .header-tools, .search-box, .rates { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
+  .ticker-track { animation: none; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="header-inner">
-
     <div>
-      <h1>🌿 الغابة نيوز | Ghaba News</h1>
+      <h1>🌲 الغابة نيوز | Ghaba News</h1>
       <p>الأخبار السورية والعالمية والاقتصاد والرياضة والتكنولوجيا</p>
     </div>
 
     <div class="header-tools">
-
-      <input
-        id="search"
-        class="search-box"
-        placeholder="🔍 ابحث في الأخبار..."
-        aria-label="البحث في الأخبار"
-      >
-
-      <button class="refresh-btn" id="refresh-btn">
-        🔄 تحديث الأخبار
-      </button>
-
-      <button class="dark-btn" id="dark-btn">
-        🌙 الوضع الليلي
-      </button>
+      <input id="search" class="search-box" placeholder="🔍 ابحث في الأخبار..." aria-label="البحث في الأخبار">
+      <button class="refresh-btn" id="refresh-btn">🔄 تحديث الأخبار</button>
+      <button class="dark-btn" id="dark-btn">🌙 الوضع الليلي</button>
 
       <div class="rates">
         <div id="clock">دمشق --:--:--</div>
@@ -457,7 +401,6 @@ footer {
         <div>💶 اليورو: <b id="eur">غير متاح</b></div>
         <div>🪙 الذهب 21: <b id="gold">غير متاح</b></div>
       </div>
-
     </div>
   </div>
 </header>
@@ -479,47 +422,31 @@ footer {
 </nav>
 
 <main class="container">
-
   <div class="ticker">
     <div class="ticker-label">🔴 عاجل الآن</div>
     <div class="ticker-window">
-      <div id="ticker-track" class="ticker-track">
-        جاري تحميل العناوين...
-      </div>
+      <div id="ticker-track" class="ticker-track">جاري تحميل العناوين...</div>
     </div>
   </div>
 
-  <div class="status" id="status">
-    جاري تحميل أحدث الأخبار...
-  </div>
-
+  <div class="status" id="status">جاري تحميل أحدث الأخبار...</div>
   <div class="grid" id="news"></div>
-
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-content">
-
     <div class="modal-header">
       <span id="modal-category"></span>
       <button class="close-btn" id="close">×</button>
     </div>
-
     <div class="modal-body">
       <img id="modal-image" alt="صورة الخبر">
       <h2 id="modal-title"></h2>
+      <button class="tr-btn" id="modal-translate">🌐 ترجمة المقال للعربية</button>
       <div class="article-text" id="modal-text"></div>
-
-      <a
-        id="modal-source"
-        class="source-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >قراءة الخبر من المصدر الأصلي ↗</a>
-
+      <a id="modal-source" class="source-link" target="_blank" rel="noopener noreferrer">قراءة الخبر من المصدر الأصلي ↗</a>
       <div class="reactions" id="reactions"></div>
     </div>
-
   </div>
 </div>
 
@@ -527,11 +454,9 @@ footer {
   <h3>⭐ قيّم موقع الغابة نيوز</h3>
   <div class="stars" id="stars"></div>
   <p id="rating-message">اختر تقييمك</p>
-
   <p>👁️ زيارات الموقع: <span id="visits">غير متاح</span></p>
   <p>© 2026 الغابة نيوز | Ghaba News</p>
 </footer>
-
 <script>
 'use strict';
 
@@ -540,13 +465,13 @@ const $ = id => document.getElementById(id);
 const FALLBACK =
   'data:image/svg+xml,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450">' +
+    '<svg xmlns="http://w3.org" width="800" height="450">' +
     '<rect width="800" height="450" fill="#0b4f32"/>' +
-    '<text x="400" y="230" fill="white" text-anchor="middle" ' +
-    'font-size="40">Ghaba News</text></svg>'
+    '<text x="400" y="230" fill="white" text-anchor="middle" font-size="40">Ghaba News</text></svg>'
   );
 
-const COUNTER = 'https://api.counterapi.dev/v1/ghabanews24/';
+const COUNTER = 'https://counterapi.dev';
+const CAT_ORDER = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
 
 let liveNews = [];
 let displayedNews = [];
@@ -556,144 +481,93 @@ let requestId = 0;
 let newsLoading = false;
 
 function storageGet(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
+  try { return localStorage.getItem(key); } catch { return null; }
 }
 
-function storageSet(key,value) {
-  try {
-    localStorage.setItem(key,String(value));
-  } catch {}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, String(value)); } catch {}
 }
 
 function validUrl(value) {
   try {
-    const url = new URL(value,location.href);
-
-    if (['https:','http:'].includes(url.protocol)) {
-      return url.href;
-    }
+    const url = new URL(value, location.href);
+    if (['https:', 'http:'].includes(url.protocol)) return url.href;
   } catch {}
-
   return null;
 }
 
 function formatTime(ts) {
   if (!ts) return 'منذ قليل';
-
-  const minutes = Math.max(
-    0,
-    Math.floor((Date.now() - ts * 1000) / 60000)
-  );
-
+  const minutes = Math.max(0, Math.floor((Date.now() - ts * 1000) / 60000));
   if (minutes < 1) return 'الآن';
   if (minutes === 1) return 'منذ دقيقة';
   if (minutes === 2) return 'منذ دقيقتين';
   if (minutes < 11) return `منذ ${minutes} دقائق`;
   if (minutes < 60) return `منذ ${minutes} دقيقة`;
-
   const hours = Math.floor(minutes / 60);
-
   if (hours === 1) return 'منذ ساعة';
   if (hours === 2) return 'منذ ساعتين';
   if (hours < 11) return `منذ ${hours} ساعات`;
   if (hours < 24) return `منذ ${hours} ساعة`;
-
   return `منذ ${Math.floor(hours / 24)} يوم`;
 }
 
 function clock() {
   $('clock').textContent =
     'دمشق ' +
-    new Intl.DateTimeFormat('en-GB',{
-      timeZone:'Asia/Damascus',
-      hour:'2-digit',
-      minute:'2-digit',
-      second:'2-digit',
-      hour12:false
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Damascus',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
     }).format(new Date());
 }
-
 clock();
-setInterval(clock,1000);
+setInterval(clock, 1000);
 
 function setDark(enabled) {
-  document.body.classList.toggle('dark',enabled);
-
-  $('dark-btn').textContent = enabled
-    ? '☀️ الوضع النهاري'
-    : '🌙 الوضع الليلي';
-
-  storageSet('ghaba_dark',enabled ? '1' : '0');
+  document.body.classList.toggle('dark', enabled);
+  $('dark-btn').textContent = enabled ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+  storageSet('ghaba_dark', enabled ? '1' : '0');
 }
 
-$('dark-btn').onclick = () => {
-  setDark(!document.body.classList.contains('dark'));
-};
-
-if (storageGet('ghaba_dark') === '1') {
-  setDark(true);
-}
+$('dark-btn').onclick = () => setDark(!document.body.classList.contains('dark'));
+if (storageGet('ghaba_dark') === '1') setDark(true);
 
 async function getJson(file) {
   const separator = file.includes('?') ? '&' : '?';
-
-  const response = await fetch(
-    file + separator + 'v=' + Date.now(),
-    {cache:'no-store'}
-  );
-
-  if (!response.ok) {
-    throw new Error('HTTP ' + response.status);
-  }
-
+  const response = await fetch(file + separator + 'v=' + Date.now(), { cache: 'no-store' });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.json();
 }
 
 function normalize(item) {
   if (!item || !item.title) return null;
-
   const url = validUrl(item.url || item.link);
-
   let ts = Number(item.ts) || 0;
-
-  if (ts > 1e12) {
-    ts = Math.floor(ts / 1000);
-  }
-
+  if (ts > 1e12) ts = Math.floor(ts / 1000);
   if (!ts && (item.iso || item.date)) {
     const parsed = Date.parse(item.iso || item.date);
-
-    if (Number.isFinite(parsed)) {
-      ts = Math.floor(parsed / 1000);
-    }
+    if (Number.isFinite(parsed)) ts = Math.floor(parsed / 1000);
   }
-
   return {
-    id:String(item.id || url || item.title),
-    title:String(item.title),
-    summary:String(item.summary || item.description || ''),
-    image:validUrl(item.image) || FALLBACK,
+    id: String(item.id || url || item.title),
+    title: String(item.title),
+    summary: String(item.summary || item.description || ''),
+    image: validUrl(item.image) || FALLBACK,
     url,
-    source:String(item.source || 'مصدر غير محدد'),
-    category:String(item.category || 'أخبار عامة'),
-    ts,
-    views:0,
-    likes:0
+    source: String(item.source || 'مصدر غير محدد'),
+    category: String(item.category || 'أخبار عامة'),
+    ts
   };
 }
 
 function uniqueNews(rows) {
   const seen = new Set();
-
   return rows.filter(item => {
     const key = item.url || item.id;
-
     if (seen.has(key)) return false;
-
     seen.add(key);
     return true;
   });
@@ -701,55 +575,76 @@ function uniqueNews(rows) {
 
 function isSyria(item) {
   const text = item.title + ' ' + item.summary;
-
   return /سوريا|سورية|السوري|دمشق|حلب|حمص|حماة|إدلب|درعا|اللاذقية|طرطوس|السويداء|دير الزور|الحسكة|الرقة|القنيطرة/.test(text);
 }
 
 function categoryMatches(item) {
   if (activeCategory === 'الكل') return true;
-
-  if (activeCategory === 'أخبار سوريا') {
-    return isSyria(item);
-  }
-
+  if (activeCategory === 'أخبار سوريا') return isSyria(item);
   if (activeCategory === 'سياسة') {
-    return [
-      'سياسة',
-      'أخبار عامة',
-      'أخبار إقليمية'
-    ].includes(item.category) && !isSyria(item);
+    return ['سياسة', 'أخبار عامة', 'أخبار إقليمية'].includes(item.category) && !isSyria(item);
   }
-
-  if (activeCategory === 'عالمي') {
-    return [
-      'عالمي',
-      'أخبار دولية'
-    ].includes(item.category);
-  }
-
+  if (activeCategory === 'عالمي') return ['عالمي', 'أخبار دولية'].includes(item.category);
   if (activeCategory === 'تريندات منوعات') {
-    return [
-      'تريندات منوعات',
-      'ترند',
-      'منوعات وغرائب'
-    ].includes(item.category);
+    return ['تريندات منوعات', 'ترند', 'منوعات وغرائب'].includes(item.category);
   }
-
   return item.category === activeCategory;
 }
 
+function scatterBySource(list) {
+  const sorted = [...list].sort((a, b) => b.ts - a.ts);
+  const bySrc = {};
+  sorted.forEach(a => {
+    const s = a.source || 'عام';
+    (bySrc[s] = bySrc[s] || []).push(a);
+  });
+  const srcs = Object.keys(bySrc);
+  const out = [];
+  let idx = 0;
+  let added = true;
+  while (added) {
+    added = false;
+    for (const s of srcs) {
+      if (bySrc[s][idx]) {
+        out.push(bySrc[s][idx]);
+        added = true;
+      }
+    }
+    idx++;
+  }
+  return out;
+}
+
+function buildHomeMix(list) {
+  const map = {};
+  CAT_ORDER.forEach(c => { map[c] = []; });
+  list.forEach(item => {
+    const cat = isSyria(item) && (item.category === 'سياسة' || item.category === 'أخبار سوريا')
+      ? 'أخبار سوريا'
+      : item.category;
+    if (map[cat]) map[cat].push(item);
+    else (map['سياسة'] = map['سياسة'] || []).push(item);
+  });
+  Object.keys(map).forEach(c => { map[c] = scatterBySource(map[c]); });
+  const out = [];
+  for (let i = 0; i < 30; i++) {
+    for (const c of CAT_ORDER) {
+      if (map[c] && map[c][i]) out.push(map[c][i]);
+    }
+  }
+  return out;
+}
 function renderNews() {
   const search = $('search').value.trim().toLowerCase();
-
-  const rows = displayedNews
+  let rows = displayedNews
     .filter(categoryMatches)
-    .filter(item =>
-      !search ||
-      (item.title + ' ' + item.summary)
-        .toLowerCase()
-        .includes(search)
-    )
-    .sort((a,b) => b.ts - a.ts);
+    .filter(item => !search || (item.title + ' ' + item.summary).toLowerCase().includes(search));
+
+  if (!search) {
+    rows = activeCategory === 'الكل' ? buildHomeMix(rows) : scatterBySource(rows);
+  } else {
+    rows.sort((a, b) => b.ts - a.ts);
+  }
 
   const grid = $('news');
   grid.replaceChildren();
@@ -771,11 +666,7 @@ function renderNews() {
     image.src = item.image;
     image.loading = 'lazy';
     image.alt = '';
-
-    image.onerror = () => {
-      image.onerror = null;
-      image.src = FALLBACK;
-    };
+    image.onerror = () => { image.onerror = null; image.src = FALLBACK; };
 
     const body = document.createElement('div');
     body.className = 'card-body';
@@ -809,31 +700,25 @@ function renderNews() {
     time.dataset.ts = item.ts;
     time.textContent = formatTime(item.ts);
 
-    meta.append(source,time);
+    meta.append(source, time);
 
     const like = document.createElement('button');
     like.className = 'like-btn';
     like.textContent = '❤️ إعجاب';
-
-    if (storageGet('like_' + item.id)) {
-      like.classList.add('liked');
-    }
+    if (storageGet('like_' + item.id)) like.classList.add('liked');
 
     like.onclick = async () => {
       const key = 'like_' + item.id;
-
       if (storageGet(key)) return;
-
-      storageSet(key,'1');
+      storageSet(key, '1');
       like.classList.add('liked');
       like.disabled = true;
-
-      await counter('like_' + item.id,true);
+      await counter('like_' + item.id, true);
     };
 
-    footer.append(read,meta);
-    body.append(badge,title,summary,like,footer);
-    card.append(image,body);
+    footer.append(read, meta);
+    body.append(badge, title, summary, like, footer);
+    card.append(image, body);
     fragment.append(card);
   });
 
@@ -845,8 +730,9 @@ function renderTicker() {
   track.replaceChildren();
 
   const headlines = [...liveNews]
-    .sort((a,b) => b.ts - a.ts)
-    .slice(0,15);
+    .filter(a => a.title && /[\u0600-\u06FF]/.test(a.title))
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, 15);
 
   if (!headlines.length) {
     track.textContent = 'لا توجد عناوين متاحة';
@@ -856,24 +742,19 @@ function renderTicker() {
 
   track.style.animation = '';
 
-  for (let copy=0;copy<2;copy++) {
+  for (let copy = 0; copy < 2; copy++) {
     const group = document.createElement('div');
     group.className = 'ticker-group';
-
-    if (copy === 1) {
-      group.setAttribute('aria-hidden','true');
-    }
+    if (copy === 1) group.setAttribute('aria-hidden', 'true');
 
     headlines.forEach(item => {
       const link = document.createElement('a');
       link.href = '#story-' + encodeURIComponent(item.id);
       link.textContent = '🔴 ' + item.title;
-
       link.onclick = event => {
         event.preventDefault();
         openArticle(item);
       };
-
       group.append(link);
     });
 
@@ -883,22 +764,14 @@ function renderTicker() {
 
 async function loadNews() {
   if (newsLoading) return;
-
   newsLoading = true;
 
   try {
     const rows = await getJson('news.json');
+    if (!Array.isArray(rows)) throw new Error('صيغة ملف الأخبار غير صحيحة');
 
-    if (!Array.isArray(rows)) {
-      throw new Error('صيغة ملف الأخبار غير صحيحة');
-    }
-
-    const normalized = uniqueNews(
-      rows.map(normalize).filter(Boolean)
-    );
-
-    normalized.sort((a,b) => b.ts - a.ts);
-
+    const normalized = uniqueNews(rows.map(normalize).filter(Boolean));
+    normalized.sort((a, b) => b.ts - a.ts);
     liveNews = normalized;
 
     if ($('archive').value === 'live') {
@@ -910,18 +783,15 @@ async function loadNews() {
 
     $('status').textContent =
       '✅ آخر فحص للأخبار: ' +
-      new Intl.DateTimeFormat('ar',{
-        timeZone:'Asia/Damascus',
-        hour:'2-digit',
-        minute:'2-digit'
+      new Intl.DateTimeFormat('ar', {
+        timeZone: 'Asia/Damascus',
+        hour: '2-digit',
+        minute: '2-digit'
       }).format(new Date()) +
       ' بتوقيت دمشق';
-
-  } catch(error) {
+  } catch (error) {
     console.error(error);
-
-    $('status').textContent =
-      '⚠️ تعذر تحميل الأخبار. تحقق من news.json';
+    $('status').textContent = '⚠️ تعذر تحميل الأخبار. تحقق من news.json';
   } finally {
     newsLoading = false;
   }
@@ -930,41 +800,35 @@ async function loadNews() {
 async function loadRates() {
   try {
     const data = await getJson('rates.json');
-
     $('usd').textContent = data.usd || 'غير متاح';
     $('eur').textContent = data.eur || 'غير متاح';
     $('gold').textContent = data.gold || 'غير متاح';
-
-  } catch(error) {
-    console.warn('Rates error',error);
+  } catch (error) {
+    console.warn('Rates error', error);
   }
 }
 
 async function loadArchive() {
   try {
     const dates = await getJson('archive/index.json');
-
     if (!Array.isArray(dates)) return;
-
     const select = $('archive');
-
     dates.forEach(date => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-
       const option = document.createElement('option');
       option.value = date;
       option.textContent = '📅 ' + date;
-
       select.append(option);
     });
-  } catch(error) {
-    console.warn('Archive unavailable',error);
+  } catch (error) {
+    console.warn('Archive unavailable', error);
   }
 }
 
 $('archive').onchange = async function() {
   const value = this.value;
   const id = ++requestId;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   if (value === 'live') {
     displayedNews = liveNews;
@@ -976,91 +840,81 @@ $('archive').onchange = async function() {
 
   try {
     const rows = await getJson('archive/' + value + '.json');
-
     if (id !== requestId) return;
-
-    if (!Array.isArray(rows)) {
-      throw new Error('Invalid archive');
-    }
-
-    displayedNews = uniqueNews(
-      rows.map(normalize).filter(Boolean)
-    );
-
+    if (!Array.isArray(rows)) throw new Error('Invalid archive');
+    displayedNews = uniqueNews(rows.map(normalize).filter(Boolean));
     renderNews();
-
   } catch {
     alert('تعذر تحميل الأرشيف');
   }
 };
 
-$('nav').addEventListener('click',event => {
+$('nav').addEventListener('click', event => {
   const button = event.target.closest('button[data-cat]');
-
   if (!button) return;
 
   activeCategory = button.dataset.cat;
-
   document.querySelectorAll('#nav button').forEach(btn => {
-    btn.classList.toggle('active',btn === button);
+    btn.classList.toggle('active', btn === button);
   });
 
+  window.scrollTo({ top: 0, behavior: 'smooth' });
   renderNews();
 });
 
-$('search').addEventListener('input',renderNews);
+$('search').addEventListener('input', renderNews);
 
-async function counter(key,increment=false) {
+async function counter(key, increment = false) {
   try {
-    const response = await fetch(
-      COUNTER +
-      encodeURIComponent(key) +
-      (increment ? '/up' : '')
-    );
-
+    const response = await fetch(COUNTER + '/v1/ghabanews24/' + encodeURIComponent(key) + (increment ? '/up' : ''));
     if (!response.ok) return null;
-
     const data = await response.json();
-
-    return Number.isFinite(Number(data.count))
-      ? Number(data.count)
-      : null;
-
+    return Number.isFinite(Number(data.count)) ? Number(data.count) : null;
   } catch {
     return null;
   }
 }
 
 async function loadVisits() {
-  const count = await counter('total_site_visits',true);
-
-  if (count !== null) {
-    $('visits').textContent = count.toLocaleString();
-  }
+  const count = await counter('total_site_visits', true);
+  if (count !== null) $('visits').textContent = count.toLocaleString();
 }
 
 async function openArticle(item) {
   currentArticle = item;
 
-  $('modal-category').textContent =
-    item.category + ' • ' + item.source;
-
+  $('modal-category').textContent = item.category + ' • ' + item.source;
   $('modal-title').textContent = item.title;
-
   $('modal-text').textContent =
-    item.summary ||
-    'لا يتوفر ملخص لهذا الخبر. يمكنك قراءة التفاصيل في المصدر الأصلي.';
+    item.summary || 'لا يتوفر ملخص لهذا الخبر. يمكنك قراءة التفاصيل في المصدر الأصلي.';
+
+  const trBtn = $('modal-translate');
+  trBtn.textContent = '🌐 ترجمة المقال للعربية';
+  trBtn.disabled = false;
+  trBtn.onclick = async () => {
+    trBtn.disabled = true;
+    trBtn.textContent = '⏳ جاري الترجمة...';
+    try {
+      for (const el of [$('modal-title'), $('modal-text')]) {
+        const q = el.textContent.trim();
+        if (q) {
+        const url ='https://translate.' + 'googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q);
+          const res = await fetch(url).then(r => r.json());
+          el.textContent = res[0].map(x => x[0]).join('');
+        }
+      }
+      trBtn.textContent = '✅ تمت الترجمة للعربية';
+    } catch {
+      trBtn.textContent = '⚠️ تعذرت الترجمة، حاول مجدداً';
+      trBtn.disabled = false;
+    }
+  };
 
   const image = $('modal-image');
   image.src = item.image;
-
-  image.onerror = () => {
-    image.onerror = null;
-    image.src = FALLBACK;
-  };
+  image.onerror = () => { image.onerror = null; image.src = FALLBACK; };
 
   const source = $('modal-source');
-
   if (item.url) {
     source.href = item.url;
     source.hidden = false;
@@ -1073,86 +927,57 @@ async function openArticle(item) {
   reactions.replaceChildren();
 
   [
-    ['like','👍 أعجبني'],
-    ['important','🔥 مهم'],
-    ['wow','😮 مفاجئ']
-  ].forEach(([type,label]) => {
+    ['like', '👍 أعجبني'],
+    ['important', '🔥 مهم'],
+    ['wow', '😮 مفاجئ']
+  ].forEach(([type, label]) => {
     const button = document.createElement('button');
     button.textContent = label;
-
     const key = 'reaction_' + item.id;
-
-    if (storageGet(key) === type) {
-      button.classList.add('selected');
-    }
+    if (storageGet(key) === type) button.classList.add('selected');
 
     button.onclick = () => {
-      storageSet(key,type);
-
-      reactions.querySelectorAll('button').forEach(btn => {
-        btn.classList.remove('selected');
-      });
-
+      storageSet(key, type);
+      reactions.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
       button.classList.add('selected');
     };
-
     reactions.append(button);
   });
 
   const share = document.createElement('button');
   share.textContent = '🔗 نسخ رابط الخبر';
-
   share.onclick = async () => {
-    const link =
-      location.href.split('#')[0] +
-      '#story-' +
-      encodeURIComponent(item.id);
-
+    const link = location.href.split('#')[0] + '#story-' + encodeURIComponent(item.id);
     try {
       await navigator.clipboard.writeText(link);
       share.textContent = '✅ تم نسخ الرابط';
     } catch {
-      prompt('انسخ الرابط:',link);
+      prompt('انسخ الرابط:', link);
     }
   };
-
   reactions.append(share);
 
   $('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 
   const hash = '#story-' + encodeURIComponent(item.id);
+  if (location.hash !== hash) history.pushState(null, '', hash);
 
-  if (location.hash !== hash) {
-    history.pushState(null,'',hash);
-  }
-
-  await counter(item.id,true);
+  await counter(item.id, true);
 }
 
 function closeArticle() {
   $('modal').classList.remove('open');
   document.body.style.overflow = '';
   currentArticle = null;
-
   if (location.hash.startsWith('#story-')) {
-    history.replaceState(
-      null,
-      '',
-      location.pathname + location.search
-    );
+    history.replaceState(null, '', location.pathname + location.search);
   }
 }
 
 $('close').onclick = closeArticle;
-
-$('modal').onclick = event => {
-  if (event.target === $('modal')) closeArticle();
-};
-
-document.addEventListener('keydown',event => {
-  if (event.key === 'Escape') closeArticle();
-});
+$('modal').onclick = event => { if (event.target === $('modal')) closeArticle(); };
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeArticle(); });
 
 function restoreArticle() {
   if (!location.hash.startsWith('#story-')) {
@@ -1163,47 +988,33 @@ function restoreArticle() {
     }
     return;
   }
-
   const id = decodeURIComponent(location.hash.slice(7));
-
   const item = liveNews.find(article => article.id === id);
-
-  if (item && currentArticle?.id !== id) {
-    openArticle(item);
-  }
+  if (item && currentArticle?.id !== id) openArticle(item);
 }
-
-window.addEventListener('popstate',restoreArticle);
+window.addEventListener('popstate', restoreArticle);
 
 function renderStars() {
   const saved = Number(storageGet('ghaba_rating')) || 0;
   const box = $('stars');
-
   box.replaceChildren();
 
-  for (let i=1;i<=5;i++) {
+  for (let i = 1; i <= 5; i++) {
     const button = document.createElement('button');
     button.textContent = '★';
-
     if (i <= saved) button.classList.add('active');
 
     button.onclick = async () => {
       const previous = Number(storageGet('ghaba_rating')) || 0;
-
-      storageSet('ghaba_rating',i);
+      storageSet('ghaba_rating', i);
       renderStars();
-
-      if (!previous) {
-        await counter('star_votes_count',true);
-      }
+      if (!previous) await counter('star_votes_count', true);
     };
-
     box.append(button);
   }
 
   if (saved) {
-    $('rating-message').textContent =
-      'شكراً لتقييمك: ' + saved + ' من 5 نجوم ⭐';
+    $('rating-message').textContent = 'شكراً لتقييمك: ' + saved + ' من 5 نجوم ⭐';
   }
 }
 
@@ -1227,373 +1038,16 @@ renderStars();
 setInterval(() => {
   loadNews();
   loadRates();
-},60000);
+}, 60000);
 
-setInterval(updateRelativeTimes,30000);
+setInterval(updateRelativeTimes, 30000);
 
-document.addEventListener('visibilitychange',() => {
+document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
     loadNews();
     loadRates();
   }
 });
- (function() {
-  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
-  if (mq) {
-    mq.setAttribute('scrollamount', '2');
-    mq.onmouseover = () => mq.stop();
-    mq.onmouseout = () => mq.start();
-  }
-  const st = document.createElement('style');
-  st.textContent = `.ticker-text { animation-duration: 75s !important; }`;
-  document.head.appendChild(st);
-})();
-(function() {
-  const h1 = document.querySelector('header h1');
-  if (h1 && !h1.dataset.logoFixed) {
-    h1.dataset.logoFixed = '1';
-    h1.innerHTML = '🌲 ' + h1.textContent.replace(/[🌿🌲🌳🍃]/g, '').trim();
-  }
-  const fallback = 'https://placehold.co';
-  setInterval(() => {
-    document.querySelectorAll('.card img, #modal-img').forEach(img => {
-      if (!img.src || img.src.endsWith('placehold.co')) img.src = fallback;
-      img.onerror = () => { img.src = fallback; };
-    });
-  }, 1000);
-})();
- (function() {
-  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
-  if (mq) {
-    mq.setAttribute('scrollamount', '2');
-    mq.onmouseover = () => mq.stop();
-    mq.onmouseout = () => mq.start();
-  }
-  const s = document.createElement('style');
-  s.textContent = `.ticker-text { animation-duration: 85s !important; }`;
-  document.head.appendChild(s);
-})();
- (function() {
-  // 1. تبطئة شريط العاجل لأقصى درجة مريحة للقراءة
-  const mq = document.getElementById('ghaba-marquee') || document.querySelector('marquee');
-  if (mq) {
-    mq.setAttribute('scrollamount', '1');
-    mq.setAttribute('scrolldelay', '35');
-    mq.onmouseover = () => mq.stop();
-    mq.onmouseout = () => mq.start();
-  }
-  const st = document.createElement('style');
-  st.textContent = `.ticker-text { animation-duration: 140s !important; }`;
-  document.head.appendChild(st);
-
-  // 2. تعريب الشريط العاجل ومنع ظهور أي خبر غير مترجم فيه
-  function fillArabicTicker() {
-    const tk = document.getElementById('ghaba-marquee') || document.querySelector('marquee') || document.getElementById('breaking-news');
-    const list = (typeof articles !== 'undefined' && Array.isArray(articles)) ? articles : [];
-    const arOnly = list.filter(a => a && a.title && /[\u0600-\u06FF]/.test(a.title));
-    if (tk && arOnly.length) {
-      tk.innerHTML = arOnly.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ');
-    }
-  }
-  setTimeout(fillArabicTicker, 1200);
-  setInterval(fillArabicTicker, 30000);
-})();
-(function() {
-  const navBar = document.getElementById('nav-bar') || document.querySelector('nav');
-  if (navBar) {
-    navBar.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-    navBar.addEventListener('change', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-})();
-(function() {
-  // 1. فرض تبطئة شريط العاجل لأقصى درجة مريحة وتغذيته بالعربية فقط
-  function fixTicker(list) {
-    const tkBox = document.querySelector('.ticker') || document.querySelector('.tk');
-    const arList = (list || []).filter(a => a && a.title && /[\u0600-\u06FF]/.test(a.title));
-    if (tkBox && arList.length) {
-      tkBox.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
-      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="40" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
-        ${arList.slice(0, 16).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
-      </marquee>`;
-    }
-  }
-
-  // 2. توزيع الصفحة الرئيسية (الرئيسية = خبر من كل قسم بالتناوب وليس قسماً واحداً)
-  function mixByCategory(list) {
-    const byCat = {};
-    list.forEach(a => { (byCat[a.category] = byCat[a.category] || []).push(a); });
-    const cats = Object.keys(byCat);
-    const out = [];
-    for (let i = 0; i < 40; i++) {
-      for (const c of cats) {
-        if (byCat[c][i]) out.push(byCat[c][i]);
-      }
-    }
-    return out;
-  }
-
-  // 3. إعادة تحميل الأخبار وتطبيق التوزيع والشريط والصعود للأعلى
-  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(data => {
-    if (!Array.isArray(data) || !data.length) return;
-    window.articles = data;
-    fixTicker(data);
-    const activeBtn = document.querySelector('nav button.active');
-    const isHome = !activeBtn || activeBtn.textContent.trim() === 'الرئيسية' || activeBtn.textContent.trim() === 'الكل';
-    if (isHome && typeof drawCards === 'function') {
-      drawCards(mixByCategory(data));
-    }
-  }).catch(() => {});
-
-  const nav = document.querySelector('nav');
-  if (nav) {
-    nav.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const txt = e.target.textContent.trim();
-        if ((txt === 'الرئيسية' || txt === 'الكل') && window.articles && typeof drawCards === 'function') {
-          setTimeout(() => drawCards(mixByCategory(window.articles)), 50);
-        }
-      }
-    });
-  }
-})();
-(function() {
-  function mixHome(list) {
-    const map = {};
-    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
-    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
-    const out = [];
-    for (let i = 0; i < 25; i++) {
-      for (const c of cats) {
-        if (map[c] && map[c][i]) out.push(map[c][i]);
-      }
-    }
-    return out;
-  }
-
-  function applyFixes(data) {
-    window.articles = data;
-    const arList = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
-    const tk = document.querySelector('.ticker') || document.querySelector('.tk');
-    if (tk && arList.length) {
-      tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
-      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
-        ${arList.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
-      </marquee>`;
-    }
-    const active = document.querySelector('nav button.active');
-    const isHome = !active || active.textContent.trim() === 'الرئيسية' || active.textContent.trim() === 'الكل';
-    if (isHome && typeof drawCards === 'function') {
-      drawCards(mixHome(data));
-    }
-  }
-
-  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(d => {
-    if (Array.isArray(d) && d.length) applyFixes(d);
-  }).catch(() => {});
-
-  fetch('rates.json?v=' + Date.now()).then(r => r.json()).then(r => {
-    const u = document.getElementById('usd-rate') || document.getElementById('u');
-    const e = document.getElementById('eur-rate') || document.getElementById('e');
-    const g = document.getElementById('gold-rate') || document.getElementById('g');
-    if (u && r.usd) u.textContent = r.usd;
-    if (e && r.eur) e.textContent = r.eur;
-    if (g && r.gold) g.textContent = r.gold;
-  }).catch(() => {});
-
-  const nav = document.querySelector('nav');
-  if (nav) {
-    nav.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const t = e.target.textContent.trim();
-        if ((t === 'الرئيسية' || t === 'الكل') && window.articles && typeof drawCards === 'function') {
-          setTimeout(() => drawCards(mixHome(window.articles)), 60);
-        }
-      }
-    });
-  }
-})();
-(function() {
-  // 1. بعثرة الأخبار بحيث لا تأتي أخبار مصدر واحد متتالية أبداً
-  function scatterSources(list) {
-    const bySrc = {};
-    list.forEach(a => {
-      const s = a.source || 'عام';
-      (bySrc[s] = bySrc[s] || []).push(a);
-    });
-    const srcs = Object.keys(bySrc).sort(() => Math.random() - 0.5);
-    const out = [];
-    let added = true;
-    let idx = 0;
-    while (added) {
-      added = false;
-      for (const s of srcs) {
-        if (bySrc[s][idx]) {
-          out.push(bySrc[s][idx]);
-          added = true;
-        }
-      }
-      idx++;
-    }
-    return out;
-  }
-
-  // 2. توزيع الصفحة الرئيسية (خبر من كل قسم + مصادر مبعثرة)
-  function buildHomeMix(list) {
-    const map = {};
-    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
-    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
-    cats.forEach(c => { if (map[c]) map[c] = scatterSources(map[c]); });
-    const out = [];
-    for (let i = 0; i < 30; i++) {
-      for (const c of cats) {
-        if (map[c] && map[c][i]) out.push(map[c][i]);
-      }
-    }
-    return out;
-  }
-
-  // 3. إزالة رسالة الخطأ وتغذية شريط العاجل العربي البطيء جداً
-  function renderClean(data) {
-    window.articles = data;
-    document.querySelectorAll('div, p, span').forEach(el => {
-      if (el.children.length === 0 && el.textContent.includes('تعذر تحميل الأخبار')) {
-        el.style.display = 'none';
-      }
-    });
-
-    const arList = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
-    const tk = document.querySelector('.ticker') || document.querySelector('.tk');
-    if (tk && arList.length) {
-      tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
-      <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
-        ${arList.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
-      </marquee>`;
-    }
-
-    const active = document.querySelector('nav button.active');
-    const cat = active ? active.textContent.trim() : 'الرئيسية';
-    if (typeof drawCards === 'function') {
-      if (cat === 'الرئيسية' || cat === 'الكل') drawCards(buildHomeMix(data));
-      else drawCards(scatterSources(data.filter(x => x.category === cat)));
-    }
-  }
-
-  fetch('news.json?v=' + Date.now()).then(r => r.json()).then(d => {
-    if (Array.isArray(d) && d.length) renderClean(d);
-  }).catch(() => {});
-
-  const nav = document.querySelector('nav');
-  if (nav) {
-    nav.addEventListener('click', (e) => {
-      if (e.target.tagName === 'BUTTON' && window.articles && typeof drawCards === 'function') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const cat = e.target.textContent.trim();
-        setTimeout(() => {
-          if (cat === 'الرئيسية' || cat === 'الكل') drawCards(buildHomeMix(window.articles));
-          else drawCards(scatterSources(window.articles.filter(x => x.category === cat)));
-        }, 60);
-      }
-    });
-  }
-})();
-
 </script>
-<script>
-(function() {
-  function scatter(list) {
-    const bySrc = {};
-    list.forEach(a => { const s = a.source || 'عام'; (bySrc[s] = bySrc[s] || []).push(a); });
-    const srcs = Object.keys(bySrc).sort(() => Math.random() - 0.5);
-    const out = [];
-    for (let i = 0; i < 30; i++) {
-      for (const s of srcs) if (bySrc[s][i]) out.push(bySrc[s][i]);
-    }
-    return out;
-  }
-
-  function homeMix(list) {
-    const map = {};
-    list.forEach(a => { (map[a.category] = map[a.category] || []).push(a); });
-    const cats = ["أخبار سوريا", "سياسة", "عالمي", "اقتصاد", "طب وصحة", "رياضة", "تكنولوجيا", "تريندات منوعات"];
-    cats.forEach(c => { if (map[c]) map[c] = scatter(map[c]); });
-    const out = [];
-    for (let i = 0; i < 25; i++) {
-      for (const c of cats) if (map[c] && map[c][i]) out.push(map[c][i]);
-    }
-    return out;
-  }
-
-  function startGhaba() {
-    document.querySelectorAll('*').forEach(el => {
-      if (el.children.length === 0 && el.textContent.includes('تعذر تحميل الأخبار')) el.remove();
-    });
-
-    fetch('news.json?t=' + Date.now()).then(r => r.json()).then(data => {
-      if (!Array.isArray(data) || !data.length) return;
-      window.articles = data;
-
-      const ar = data.filter(a => a.title && /[\u0600-\u06FF]/.test(a.title));
-      const tk = document.querySelector('.ticker') || document.querySelector('.tk');
-      if (tk && ar.length) {
-        tk.innerHTML = `<div class="ticker-label" style="background:#dc2626;color:#fff;padding:10px 14px;font-weight:800;white-space:nowrap;">عاجل الآن</div>
-        <marquee behavior="scroll" direction="right" scrollamount="1" scrolldelay="45" onmouseover="this.stop()" onmouseout="this.start()" style="flex:1;padding:10px;font-weight:700;font-size:14px;">
-          ${ar.slice(0, 15).map(a => `<span>🔴 ${a.title}</span>`).join(' &nbsp;&nbsp;•&nbsp;&nbsp; ')}
-        </marquee>`;
-      }
-
-      if (typeof drawCards === 'function') drawCards(homeMix(data));
-    }).catch(() => {});
-
-    const nav = document.querySelector('nav');
-    if (nav) {
-      nav.addEventListener('click', e => {
-        if (e.target.tagName === 'BUTTON' && window.articles && typeof drawCards === 'function') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          const c = e.target.textContent.trim();
-          setTimeout(() => {
-            drawCards((c === 'الرئيسية' || c === 'الكل') ? homeMix(window.articles) : scatter(window.articles.filter(x => x.category === c)));
-          }, 50);
-        }
-      });
-    }
-
-    // زر ترجمة المقالات الأجنبية داخل نافذة القراءة
-    setInterval(() => {
-      const mTitle = document.getElementById('modal-title') || document.getElementById('mt');
-      const mBody = document.getElementById('modal-body') || document.getElementById('mdsc');
-      if (mTitle && mBody && !document.getElementById('ghaba-tr-btn')) {
-        const btn = document.createElement('button');
-        btn.id = 'ghaba-tr-btn';
-        btn.textContent = '🌐 ترجمة المقال للعربية';
-        btn.style.cssText = 'background:#0b4f32;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;margin:10px 0;cursor:pointer;display:block;';
-        btn.onclick = async () => {
-          btn.textContent = 'جاري الترجمة...';
-          for (const el of [mTitle, mBody]) {
-            const q = el.textContent.trim();
-            if (q) {
-              const res = await fetch('https://googleapis.com' + '/translate_a/single?client=gtx&sl=auto&tl=ar&dt=t&q=' + encodeURIComponent(q)).then(r => r.json());
-              el.textContent = res[0].map(x => x[0]).join('');
-            }
-          }
-          btn.textContent = '✅ تمت الترجمة للعربية';
-        };
-        mTitle.parentNode.insertBefore(btn, mTitle.nextSibling);
-      }
-    }, 500);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startGhaba);
-  else startGhaba();
-})();
-</script>
-
 </body>
 </html>
